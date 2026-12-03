@@ -100,6 +100,17 @@ class MockSeed {
   Map<String, dynamic> get preferences =>
       _json['notificationPreferences'] as Map<String, dynamic>;
 
+  /// Dominios, dominios de otras instituciones y equipo de Operación (US30,
+  /// US31), tal como vienen en la semilla.
+  Map<String, dynamic> get tenant =>
+      _json['tenant'] as Map<String, dynamic>? ?? const {};
+
+  /// El calendario del campus (US35), con días relativos a hoy (Lima).
+  List<Map<String, dynamic>> get calendarEvents => [
+    for (final raw in _json['calendarEvents'] as List<dynamic>? ?? const [])
+      raw as Map<String, dynamic>,
+  ];
+
   /// Los estacionamientos que el simulador mueve (los demás quedan quietos,
   /// por ejemplo el de dato vencido).
   Set<int> get simulatedLotIds =>
@@ -164,6 +175,12 @@ class MockSeed {
       consoleUnavailable:
           (console?['unavailable'] as List<dynamic>?)?.cast<String>() ??
           const [],
+      opensAt: raw['opensAt'] as String?,
+      closesAt: raw['closesAt'] as String?,
+      accesses: [
+        for (final access in (raw['accesses'] as List<dynamic>?) ?? const [])
+          _buildAccess(access as Map<String, dynamic>),
+      ],
       forecast: _buildForecast(raw['forecast'] as Map<String, dynamic>),
       zones: [
         for (final zone in raw['zones'] as List<dynamic>)
@@ -171,6 +188,17 @@ class MockSeed {
       ],
     );
   }
+
+  MockAccess _buildAccess(Map<String, dynamic> raw) => MockAccess(
+    id: raw['id'] as int,
+    name: raw['name'] as String,
+    type: raw['type'] as String,
+    flowCountingEnabled: raw['flowCountingEnabled'] as bool,
+    passSensorIds:
+        (raw['passSensorIds'] as List<dynamic>?)?.cast<int>() ?? const [],
+    entries: (raw['entries'] as int?) ?? 0,
+    exits: (raw['exits'] as int?) ?? 0,
+  );
 
   MockZone _buildZone(Map<String, dynamic> raw) {
     return MockZone(

@@ -204,7 +204,8 @@ void main() {
     );
 
     test(
-      'la baja del token push es pública: sin Authorization y sin refresh',
+      'DELETE /device-tokens/{token} is public: no Authorization and no '
+      'refresh',
       () async {
         final tokens = _FakeTokens('T1')..nextToken = 'NEW';
         final adapter = FakeHttpAdapter(
@@ -213,7 +214,7 @@ void main() {
         final dio = build(adapter, tokens);
 
         await expectLater(
-          dio.post<dynamic>('/device-tokens/unregister', data: {'token': 'x'}),
+          dio.delete<dynamic>('/device-tokens/abc%3Adef'),
           throwsA(isA<DioException>()),
         );
 
@@ -222,6 +223,27 @@ void main() {
           isFalse,
         );
         expect(tokens.refreshCalls, 0);
+      },
+    );
+
+    test(
+      'other device-token routes keep the session: POST /device-tokens, '
+      'GET /device-tokens/{token} and nested paths carry Authorization',
+      () async {
+        final adapter = FakeHttpAdapter((_) => jsonResponse({}));
+        final dio = build(adapter, _FakeTokens('T1'));
+
+        await dio.post<dynamic>('/device-tokens', data: {'token': 'x'});
+        await dio.get<dynamic>('/device-tokens/abc');
+        await dio.delete<dynamic>('/device-tokens/abc/extra');
+        await dio.delete<dynamic>('/device-tokens/');
+        await dio.delete<dynamic>('/notification-subscriptions/3');
+
+        expect(
+          adapter.requests.map((r) => r.headers['Authorization']),
+          everyElement('Bearer T1'),
+        );
+        expect(adapter.requests, hasLength(5));
       },
     );
 

@@ -46,8 +46,9 @@ void main() {
         .widgetList<Switch>(find.byType(Switch))
         .map((w) => w.value)
         .toList();
-    // General, saturación, baja, datos, eventos y las tres franjas.
-    expect(switches, [true, true, false, true, false, true, true, false]);
+    // General, saturación, baja, datos y eventos; las franjas no tienen
+    // interruptor (se eliminan y se crean de nuevo).
+    expect(switches, [true, true, false, true, false]);
   });
 
   testWidgets('encender una alerta llega al servidor', (tester) async {
@@ -60,7 +61,9 @@ void main() {
     expect(world().notifications.eventAlerts, isTrue);
     // Lo demás no cambió: el PUT lleva todos los campos.
     expect(world().notifications.saturationAlerts, isTrue);
-    expect(world().notifications.locale, 'es-419');
+    // El idioma es el elegido en la app (inglés), no el que vino del
+    // servidor (docs/07).
+    expect(world().notifications.locale, 'en-US');
   });
 
   testWidgets('apagar las notificaciones desactiva las alertas', (
@@ -111,21 +114,6 @@ void main() {
       find.text("We can't alert you without the notifications permission."),
       findsOneWidget,
     );
-  });
-
-  testWidgets('pausar y reactivar una franja la conserva', (tester) async {
-    await start(tester);
-
-    await tester.tap(find.byType(Switch).at(5));
-    await tester.pumpAndSettle();
-    expect(world().notifications.subscriptions.first.active, isFalse);
-    expect(find.text('Paused'), findsNWidgets(2));
-    expect(world().notifications.subscriptions, hasLength(3));
-
-    await tester.tap(find.byType(Switch).at(5));
-    await tester.pumpAndSettle();
-    expect(world().notifications.subscriptions.first.active, isTrue);
-    expect(find.text('Paused'), findsOneWidget);
   });
 
   testWidgets('eliminar una franja es definitivo y conserva las demás', (

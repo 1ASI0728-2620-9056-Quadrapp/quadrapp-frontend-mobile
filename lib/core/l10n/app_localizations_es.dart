@@ -478,34 +478,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get nav_settings => 'Ajustes';
 
   @override
-  String get nav_shift => 'Turno';
-
-  @override
-  String get nav_lots => 'Lotes';
-
-  @override
   String get nav_devices => 'Dispositivos';
-
-  @override
-  String get ops_shiftSoonTitle => 'La consola de turno llega pronto';
-
-  @override
-  String get ops_shiftSoonMessage =>
-      'Pronto verás la capacidad, el flujo y la saturación prevista de tu estacionamiento.';
-
-  @override
-  String get ops_lotsSoonTitle => 'El resumen de lotes llega pronto';
-
-  @override
-  String get ops_lotsSoonMessage =>
-      'Pronto verás cada lote con su ocupación y su estado.';
-
-  @override
-  String get ops_devicesSoonTitle => 'Los dispositivos llegan pronto';
-
-  @override
-  String get ops_devicesSoonMessage =>
-      'Pronto verás la salud de cada sensor y gateway.';
 
   @override
   String get sede_choose => 'Elegir sede';
@@ -917,10 +890,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get space_unknown => 'Sin datos';
-
-  @override
-  String get settings_moreSoon =>
-      'Más ajustes, como las alertas y el idioma, llegan en una próxima actualización.';
 
   @override
   String get settings_role => 'Rol';
@@ -1529,11 +1498,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get alerts_slotPaused => 'Pausada';
 
   @override
-  String alerts_slotSwitchLabel(String lot, String days, String time) {
-    return 'Alertas de $lot, $days, $time';
-  }
-
-  @override
   String alerts_slotDeleteTooltip(String lot, String days, String time) {
     return 'Eliminar la franja de $lot, $days, $time';
   }
@@ -1585,14 +1549,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get alerts_noticeSaveFailed =>
       'No pudimos guardar tus preferencias. Inténtalo de nuevo.';
-
-  @override
-  String get alerts_noticeSlotFailed =>
-      'No pudimos actualizar la franja. Inténtalo de nuevo.';
-
-  @override
-  String get alerts_noticeSlotDuplicate =>
-      'Ya sigues esa franja, así que esta queda pausada.';
 
   @override
   String get alerts_noticeDeleteFailed =>
@@ -1778,4 +1734,1775 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eta_updatedNow => 'Tu llegada se acaba de actualizar';
+
+  @override
+  String get settings_language => 'Idioma';
+
+  @override
+  String get settings_languageEnglish => 'English';
+
+  @override
+  String get settings_languageSpanish => 'Español';
+
+  @override
+  String get settings_languageHelp =>
+      'Se aplica al instante y queda guardado en este teléfono, incluso al cerrar sesión.';
+
+  @override
+  String get map_title => 'Cómo llegar';
+
+  @override
+  String get map_openHint => 'Abre el mapa en pantalla completa';
+
+  @override
+  String map_semanticsLot(String lot) {
+    return 'Mapa de $lot';
+  }
+
+  @override
+  String map_semanticsRoute(String lot) {
+    return 'Mapa de la ruta desde tu ubicación hasta $lot';
+  }
+
+  @override
+  String get map_noteLot =>
+      'Mapa de Google. Solo muestra tu sede: no usamos tu ubicación.';
+
+  @override
+  String get map_noteLocation =>
+      'Mapa de Google. Para dibujar la ruta, Google recibe tu ubicación aproximada (unos 100 m). Quadrapp nunca la recibe.';
+
+  @override
+  String get map_unavailable => 'El mapa no está disponible en este momento.';
+
+  @override
+  String get home_privacyLineMap =>
+      'Quadrapp recibe solo los minutos de llegada. Tu ubicación aproximada va a Google para dibujar el mapa.';
+
+  @override
+  String get shift_title => 'Operación de turno';
+
+  @override
+  String shift_capacityTitle(int count) {
+    return 'Aforo · $count espacios';
+  }
+
+  @override
+  String get shift_free => 'Libres';
+
+  @override
+  String get shift_occupied => 'Ocupados';
+
+  @override
+  String get shift_unknown => 'Desconocidos';
+
+  @override
+  String shift_occupancyLine(int pct) {
+    return '$pct % ocupado · los desconocidos no cuentan como libres';
+  }
+
+  @override
+  String get shift_occupancyNoData =>
+      'Ningún espacio reporta ahora · los desconocidos no cuentan como libres';
+
+  @override
+  String shift_updated(String age) {
+    return 'Actualizado $age';
+  }
+
+  @override
+  String get shift_saturationTitle => 'Saturación prevista';
+
+  @override
+  String shift_saturationAt(int pct, String time) {
+    return 'Llegará a $pct % a las $time';
+  }
+
+  @override
+  String shift_saturationIn(int minutes) {
+    return 'En $minutes min · coordina el flujo en los accesos antes del pico.';
+  }
+
+  @override
+  String get shift_saturationSoon =>
+      'Inminente · coordina el flujo en los accesos ahora.';
+
+  @override
+  String get shift_saturationNone => 'No se prevé saturación por ahora';
+
+  @override
+  String get shift_saturationUnavailable =>
+      'El pronóstico no está disponible ahora. El estado actual sí está al día.';
+
+  @override
+  String get shift_alertsTitle => 'Alertas';
+
+  @override
+  String get shift_alertsSeeDevices => 'Ver dispositivos';
+
+  @override
+  String shift_alertGatewayDown(String id) {
+    return 'Gateway $id sin señal';
+  }
+
+  @override
+  String shift_alertGatewaySeen(String age) {
+    return 'Sus sensores quedan sin datos · última señal $age';
+  }
+
+  @override
+  String get shift_alertGatewayNever =>
+      'Sus sensores quedan sin datos · nunca reportó';
+
+  @override
+  String shift_alertSensorsDown(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sensores sin comunicación',
+      one: '1 sensor sin comunicación',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shift_alertSensorsDownHint =>
+      'Sus espacios figuran como desconocidos';
+
+  @override
+  String shift_alertLowBattery(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sensores con batería baja',
+      one: '1 sensor con batería baja',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shift_alertLowBatteryHint => 'Programa su mantenimiento';
+
+  @override
+  String get shift_alertsNone =>
+      'Todos los dispositivos reportan con normalidad';
+
+  @override
+  String get shift_alertsUnavailable =>
+      'No pudimos leer la salud de los dispositivos. Desliza hacia abajo para reintentar.';
+
+  @override
+  String shift_flowTitle(int minutes) {
+    return 'Flujo · últimos $minutes min';
+  }
+
+  @override
+  String shift_flowDetail(int entries, int exits) {
+    return 'Entradas $entries · Salidas $exits';
+  }
+
+  @override
+  String shift_flowNet(String value) {
+    return 'Saldo neto $value';
+  }
+
+  @override
+  String get shift_flowNone => 'Los accesos no cuentan entradas ni salidas';
+
+  @override
+  String get shift_flowUnavailable => 'El flujo no está disponible ahora';
+
+  @override
+  String get shift_errorTitle => 'No pudimos cargar la consola de turno';
+
+  @override
+  String get shift_forbidden => 'Tu cuenta no tiene acceso a esta consola.';
+
+  @override
+  String get shift_noLayoutTitle =>
+      'Este estacionamiento aún no tiene distribución publicada';
+
+  @override
+  String get shift_noLayoutMessage =>
+      'Publícala desde la consola web para ver aquí su operación.';
+
+  @override
+  String get shift_promptTitle => '¿Qué estacionamiento operas?';
+
+  @override
+  String get shift_promptMessage => 'Elígelo para ver su operación en vivo.';
+
+  @override
+  String get shift_loading => 'Cargando la consola de turno';
+
+  @override
+  String get nav_accesses => 'Accesos';
+
+  @override
+  String get nav_analytics => 'Analítica';
+
+  @override
+  String get nav_more => 'Más';
+
+  @override
+  String get lots_title => 'Estacionamientos';
+
+  @override
+  String lots_subtitle(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zonas',
+      one: '1 zona',
+    );
+    return '$name · gratuito · $_temp0';
+  }
+
+  @override
+  String get lots_filterAll => 'Todas';
+
+  @override
+  String get lots_filterOk => 'Operativas';
+
+  @override
+  String get lots_filterAttention => 'Atención';
+
+  @override
+  String lots_zoneOccupied(int pct) {
+    return '$pct % ocupado';
+  }
+
+  @override
+  String get lots_zoneNoData => 'Sin datos';
+
+  @override
+  String lots_zoneCounts(int total, int free, int occupied, int unknown) {
+    return '$total espacios · $free libres · $occupied ocupados · $unknown desc.';
+  }
+
+  @override
+  String get lots_zoneOk => 'Operativa';
+
+  @override
+  String lots_zoneAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Atención · $count desconocidos',
+      one: 'Atención · 1 desconocido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lots_zoneHint => 'Muestra sus espacios abajo';
+
+  @override
+  String get lots_emptyFilter => 'Ninguna zona coincide con este filtro';
+
+  @override
+  String get lots_noZones => 'Este estacionamiento aún no tiene zonas';
+
+  @override
+  String lots_spacesTitle(String zone) {
+    return 'Espacios · $zone';
+  }
+
+  @override
+  String lots_spacesSeeAll(int count) {
+    return 'Ver los $count';
+  }
+
+  @override
+  String get lots_spacesAll => 'Todos';
+
+  @override
+  String get lots_spaceUnknown => 'Desconocido';
+
+  @override
+  String get lots_spacesUnknownNote =>
+      'Un espacio desconocido no implica disponibilidad.';
+
+  @override
+  String get lots_spacesEmpty => 'Ningún espacio en este estado';
+
+  @override
+  String lots_spacesMore(int count) {
+    return '+$count más';
+  }
+
+  @override
+  String get lots_manage => 'Gestionar zonas y espacios';
+
+  @override
+  String get layout_title => 'Editar distribución';
+
+  @override
+  String layout_subtitle(String lot) {
+    return '$lot · zonas y espacios';
+  }
+
+  @override
+  String layout_draftChip(int version) {
+    return 'Borrador · versión $version';
+  }
+
+  @override
+  String layout_publishedChip(int version) {
+    return 'Versión $version publicada';
+  }
+
+  @override
+  String get layout_noLayoutChip => 'Sin distribución publicada';
+
+  @override
+  String get layout_undo => 'Deshacer';
+
+  @override
+  String get layout_undone => 'Se deshizo el último cambio';
+
+  @override
+  String get layout_planTitle => 'Plano del estacionamiento';
+
+  @override
+  String get layout_planHint =>
+      'Toca una zona para ver sus espacios y un espacio para editarlo.';
+
+  @override
+  String get layout_planEmpty =>
+      'Aún no hay zonas. Añade la primera para empezar.';
+
+  @override
+  String layout_zoneSpaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count espacios',
+      one: '1 espacio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get layout_zoneNew => 'Nueva';
+
+  @override
+  String get layout_zoneSelected => 'Elegida';
+
+  @override
+  String layout_spacesOf(String zone) {
+    return 'Espacios de $zone';
+  }
+
+  @override
+  String layout_showAll(int count) {
+    return 'Mostrar los $count';
+  }
+
+  @override
+  String layout_spaceTitle(String zone, String label) {
+    return '$zone · $label';
+  }
+
+  @override
+  String get layout_typeStandard => 'Estándar';
+
+  @override
+  String get layout_typeAccessible => 'Accesible';
+
+  @override
+  String get layout_spaceStandard => 'Espacio estándar';
+
+  @override
+  String get layout_spaceAccessible => 'Espacio accesible';
+
+  @override
+  String get layout_spaceEnabled => 'habilitado';
+
+  @override
+  String get layout_spaceDisabled => 'deshabilitado al publicar';
+
+  @override
+  String get layout_spaceNew => 'nuevo';
+
+  @override
+  String get layout_spaceEdited => 'editado';
+
+  @override
+  String get layout_editData => 'Editar datos';
+
+  @override
+  String get layout_disable => 'Deshabilitar espacio';
+
+  @override
+  String get layout_enable => 'Volver a habilitar';
+
+  @override
+  String get layout_noSpaceSelected =>
+      'Elige un espacio en el plano para editarlo o deshabilitarlo.';
+
+  @override
+  String get layout_publishTitle => 'Publicar distribución';
+
+  @override
+  String layout_zonesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zonas',
+      one: '1 zona',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String layout_publishReady(String zones, String spaces) {
+    return '$zones · $spaces. Sin errores de validación. Los cambios se aplican al publicar.';
+  }
+
+  @override
+  String layout_publishNothing(String zones, String spaces) {
+    return '$zones · $spaces. Aún no hay cambios por publicar.';
+  }
+
+  @override
+  String layout_publishAction(int version) {
+    return 'Publicar versión $version';
+  }
+
+  @override
+  String get layout_publishing => 'Publicando…';
+
+  @override
+  String layout_publishDialogTitle(int version) {
+    return '¿Publicar versión $version?';
+  }
+
+  @override
+  String get layout_publishDialogMessage =>
+      'Los cambios se aplican a todo el estacionamiento.';
+
+  @override
+  String get layout_rowZones => 'Zonas';
+
+  @override
+  String get layout_rowSpaces => 'Espacios';
+
+  @override
+  String get layout_rowDisabled => 'Deshabilitados';
+
+  @override
+  String layout_rowNoChanges(int count) {
+    return '$count · sin cambios';
+  }
+
+  @override
+  String get layout_publishDialogNote =>
+      'Los conductores verán la nueva distribución en su próxima actualización.';
+
+  @override
+  String get layout_keepEditing => 'Seguir editando';
+
+  @override
+  String get layout_publishConfirm => 'Publicar';
+
+  @override
+  String layout_published(int version) {
+    return 'Versión $version publicada';
+  }
+
+  @override
+  String get layout_conflict =>
+      'Alguien publicó una versión más nueva. Descarta tu borrador y vuelve a hacer los cambios.';
+
+  @override
+  String get layout_discard => 'Descartar borrador';
+
+  @override
+  String get layout_draftDiscarded =>
+      'La distribución cambió mientras tanto: tu borrador anterior se descartó.';
+
+  @override
+  String get layout_forbidden =>
+      'Solo un administrador de la universidad puede editar la distribución.';
+
+  @override
+  String get layout_publishError =>
+      'No se pudo publicar. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get layout_saveFailed =>
+      'El cambio se aplicó, pero no se pudo guardar en el teléfono.';
+
+  @override
+  String get layout_loading => 'Cargando la distribución';
+
+  @override
+  String get layout_errorTitle => 'No pudimos cargar la distribución';
+
+  @override
+  String layout_disableTitle(String label) {
+    return '¿Deshabilitar $label?';
+  }
+
+  @override
+  String layout_disableMessage(
+    String zone,
+    int before,
+    int after,
+    int version,
+  ) {
+    return 'Dejará de contarse en el aforo de $zone ($before → $after espacios). El cambio se aplica al publicar la versión $version y puedes revertirlo antes.';
+  }
+
+  @override
+  String get layout_disableConfirm => 'Deshabilitar';
+
+  @override
+  String get layout_cancel => 'Cancelar';
+
+  @override
+  String get layout_close => 'Cerrar';
+
+  @override
+  String get layout_addZone => 'Añadir zona';
+
+  @override
+  String get layout_addSpace => 'Añadir espacio';
+
+  @override
+  String get layout_editSpaceTitle => 'Editar espacio';
+
+  @override
+  String layout_sheetSubtitle(int version) {
+    return 'Se agrega al borrador versión $version y se aplica al publicar.';
+  }
+
+  @override
+  String get layout_zoneName => 'Nombre de la zona *';
+
+  @override
+  String get layout_level => 'Nivel';
+
+  @override
+  String get layout_levelHelp =>
+      'Ayuda a ubicar la zona en pabellones con varios niveles.';
+
+  @override
+  String get layout_levelSurface => 'Superficie';
+
+  @override
+  String layout_levelBasement(int n) {
+    return 'Sótano $n';
+  }
+
+  @override
+  String layout_levelFloor(int n) {
+    return 'Piso $n';
+  }
+
+  @override
+  String get layout_initialSpaces => 'Espacios iniciales';
+
+  @override
+  String get layout_initialSpacesHelp =>
+      'De 1 a 200. Los códigos se crean con el nombre de la zona.';
+
+  @override
+  String get layout_addZoneNote =>
+      'Los espacios nuevos aparecen como desconocidos hasta que la plataforma asocie sus sensores. Nunca cuentan como libres.';
+
+  @override
+  String get layout_addToDraft => 'Añadir al borrador';
+
+  @override
+  String get layout_zoneField => 'Zona *';
+
+  @override
+  String get layout_levelField => 'Nivel *';
+
+  @override
+  String get layout_label => 'Código del espacio *';
+
+  @override
+  String layout_labelHelp(String label) {
+    return 'Debe ser único en el estacionamiento. Sugerido: $label.';
+  }
+
+  @override
+  String get layout_type => 'Tipo de espacio';
+
+  @override
+  String get layout_enabledTitle => 'Habilitado';
+
+  @override
+  String get layout_enabledHelp => 'Cuenta en el aforo en cuanto se publique.';
+
+  @override
+  String get layout_addSpaceNote =>
+      'Sin sensor asociado se mostrará como desconocido, nunca como libre.';
+
+  @override
+  String get layout_saveSpace => 'Guardar cambios';
+
+  @override
+  String get layout_errorZoneName => 'Escribe el nombre de la zona.';
+
+  @override
+  String get layout_errorZoneNameLong => 'Usa hasta 60 caracteres.';
+
+  @override
+  String get layout_errorZoneTaken => 'Ya hay una zona con ese nombre.';
+
+  @override
+  String get layout_errorSpaces => 'Elige entre 1 y 200 espacios.';
+
+  @override
+  String get layout_errorZone => 'Elige una zona.';
+
+  @override
+  String get layout_errorLevel => 'Elige un nivel.';
+
+  @override
+  String get layout_errorLabel => 'Escribe el código del espacio.';
+
+  @override
+  String get layout_errorLabelLong => 'Usa hasta 20 caracteres.';
+
+  @override
+  String get layout_errorLabelTaken =>
+      'Ese código ya existe en el estacionamiento.';
+
+  @override
+  String get layout_errorGeneric => 'No se pudo aplicar el cambio.';
+
+  @override
+  String get accesses_title => 'Accesos vehiculares';
+
+  @override
+  String accesses_subtitle(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accesos',
+      one: '1 acceso',
+      zero: 'sin accesos',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String get accesses_tabFlow => 'Flujo en vivo';
+
+  @override
+  String get accesses_tabSettings => 'Configuración';
+
+  @override
+  String get accesses_loading => 'Cargando accesos…';
+
+  @override
+  String get accesses_errorTitle => 'No pudimos cargar los accesos';
+
+  @override
+  String get accesses_forbidden =>
+      'Tu cuenta no tiene acceso a los accesos vehiculares.';
+
+  @override
+  String accesses_flowTitle(int minutes) {
+    return 'Últimos $minutes minutos';
+  }
+
+  @override
+  String accesses_net(String value) {
+    return 'Neto $value';
+  }
+
+  @override
+  String accesses_netSpoken(String value) {
+    return 'Saldo neto $value: entradas menos salidas';
+  }
+
+  @override
+  String get accesses_entries => 'Entradas';
+
+  @override
+  String get accesses_exits => 'Salidas';
+
+  @override
+  String accesses_chartNow(String time) {
+    return '$time · ahora';
+  }
+
+  @override
+  String accesses_chartSpoken(String from, String to, int max, String time) {
+    return 'Movimientos por minuto de $from a $to. Minuto con más movimiento: $max a las $time.';
+  }
+
+  @override
+  String get accesses_flowNone =>
+      'Ningún acceso de este estacionamiento cuenta entradas y salidas.';
+
+  @override
+  String get accesses_flowUnavailable =>
+      'El flujo no está disponible en este momento.';
+
+  @override
+  String get accesses_listTitle => 'Accesos del estacionamiento';
+
+  @override
+  String get accesses_emptyTitle => 'Aún no hay accesos';
+
+  @override
+  String get accesses_emptyMessage =>
+      'Este estacionamiento todavía no tiene accesos registrados.';
+
+  @override
+  String accesses_entriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entradas',
+      one: '1 entrada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accesses_exitsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salidas',
+      one: '1 salida',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accesses_noCurrentData => 'Sin datos vigentes';
+
+  @override
+  String get accesses_statusOperational => 'Operativo';
+
+  @override
+  String get accesses_statusUnreachable => 'Sin señal';
+
+  @override
+  String get accesses_statusNotCounting => 'Sin conteo';
+
+  @override
+  String get accesses_typeEntry => 'Solo entrada';
+
+  @override
+  String get accesses_typeExit => 'Solo salida';
+
+  @override
+  String get accesses_typeBoth => 'Entrada y salida';
+
+  @override
+  String get accesses_countingOn =>
+      'Cuenta entradas y salidas con un sensor direccional';
+
+  @override
+  String get accesses_countingOff =>
+      'No cuenta flujo: necesita un sensor que distinga la dirección';
+
+  @override
+  String get accesses_setupTitle => 'Accesos registrados';
+
+  @override
+  String get accesses_settingsTitle => 'Configuración propia';
+
+  @override
+  String get accesses_edit => 'Editar';
+
+  @override
+  String get accesses_editSpoken =>
+      'Editar la configuración del estacionamiento';
+
+  @override
+  String get accesses_readOnly => 'Solo lectura';
+
+  @override
+  String get accesses_schedule => 'Horario del estacionamiento';
+
+  @override
+  String accesses_scheduleValue(String opens, String closes) {
+    return '$opens–$closes';
+  }
+
+  @override
+  String get accesses_noSchedule => 'Sin horario';
+
+  @override
+  String get accesses_mode => 'Modalidad';
+
+  @override
+  String get accesses_free => 'Gratuito';
+
+  @override
+  String get accesses_threshold => 'Alerta de ocupación';
+
+  @override
+  String accesses_percent(int value) {
+    return '$value %';
+  }
+
+  @override
+  String get accesses_settingsNote =>
+      'Estos ajustes solo afectan a este estacionamiento.';
+
+  @override
+  String get accesses_readOnlyNote =>
+      'Solo un administrador puede cambiar estos ajustes.';
+
+  @override
+  String get accesses_sheetTitle => 'Configuración del estacionamiento';
+
+  @override
+  String accesses_sheetSubtitle(String name) {
+    return 'Solo afecta a $name.';
+  }
+
+  @override
+  String get accesses_opensAt => 'Apertura *';
+
+  @override
+  String get accesses_closesAt => 'Cierre *';
+
+  @override
+  String get accesses_pickTime => 'Elegir';
+
+  @override
+  String get accesses_modeHelp =>
+      'Fija por política: el estacionamiento no cobra.';
+
+  @override
+  String get accesses_thresholdHelp => 'Avisar al turno cuando supere';
+
+  @override
+  String get accesses_thresholdNote =>
+      'Recibirás una alerta del turno al superar este valor.';
+
+  @override
+  String get accesses_errorSchedule => 'Elige la apertura y el cierre.';
+
+  @override
+  String get accesses_errorClosesBefore =>
+      'El cierre debe ser después de la apertura.';
+
+  @override
+  String get accesses_save => 'Guardar cambios';
+
+  @override
+  String get accesses_saving => 'Guardando…';
+
+  @override
+  String get accesses_saved => 'Configuración guardada';
+
+  @override
+  String get accesses_saveForbidden =>
+      'Solo un administrador puede cambiar esta configuración.';
+
+  @override
+  String get accesses_saveInvalid =>
+      'El servidor no aceptó la configuración. Revísala e inténtalo de nuevo.';
+
+  @override
+  String get accesses_saveError =>
+      'No pudimos guardar. Inténtalo de nuevo en un momento.';
+
+  @override
+  String get accesses_needsDirectional => 'Necesita un sensor direccional';
+
+  @override
+  String get analytics_title => 'Analítica y precisión';
+
+  @override
+  String analytics_subtitle(String name, String phrase) {
+    return '$name · $phrase';
+  }
+
+  @override
+  String get analytics_evaluationToday => 'evaluación de hoy';
+
+  @override
+  String analytics_evaluationDays(int days) {
+    return 'evaluación de los últimos $days días';
+  }
+
+  @override
+  String get analytics_loading => 'Cargando la analítica…';
+
+  @override
+  String get analytics_errorTitle => 'No pudimos cargar la analítica';
+
+  @override
+  String get analytics_forbidden => 'Tu rol no tiene acceso a la analítica.';
+
+  @override
+  String get analytics_partial =>
+      'Parte de la analítica no llegó. Se muestra lo que hay.';
+
+  @override
+  String get analytics_periodToday => 'Hoy';
+
+  @override
+  String get analytics_period7 => '7 días';
+
+  @override
+  String get analytics_period30 => '30 días';
+
+  @override
+  String get analytics_wholeLot => 'Todo el estacionamiento';
+
+  @override
+  String analytics_occupancyTitle(String scope) {
+    return 'Ocupación · $scope';
+  }
+
+  @override
+  String get analytics_filterZone => 'Zona';
+
+  @override
+  String get analytics_occupancyUnavailable =>
+      'No pudimos cargar la ocupación de este periodo.';
+
+  @override
+  String get analytics_noRecordsTitle => 'No hay registros en este periodo';
+
+  @override
+  String get analytics_noRecordsMessage =>
+      'Aún no hay datos de ocupación para estas fechas. Prueba con otro periodo.';
+
+  @override
+  String get analytics_noRecordsZoneMessage =>
+      'Esta zona no tiene registros en estas fechas. Prueba con otro periodo o con todo el estacionamiento.';
+
+  @override
+  String analytics_dataUntil(String time) {
+    return 'Datos hasta el $time';
+  }
+
+  @override
+  String analytics_chartSpokenHourly(
+    int first,
+    int latest,
+    int peak,
+    String peakTime,
+  ) {
+    return 'Gráfica de la ocupación de hoy: empezó en $first %, ahora está en $latest %, máximo $peak % a las $peakTime.';
+  }
+
+  @override
+  String analytics_chartSpokenDaily(int average, int peak, String peakDay) {
+    return 'Gráfica de la ocupación por día: promedio $average %, máximo $peak % el $peakDay.';
+  }
+
+  @override
+  String analytics_chartSpokenForecast(int pct, String time) {
+    return 'Pronóstico: $pct % a las $time.';
+  }
+
+  @override
+  String get analytics_legendObserved => 'Observada';
+
+  @override
+  String get analytics_legendDailyAverage => 'Promedio del día';
+
+  @override
+  String get analytics_legendForecast => 'Pronóstico';
+
+  @override
+  String analytics_legendThreshold(int pct) {
+    return 'Alerta $pct %';
+  }
+
+  @override
+  String get analytics_forecastUnavailable =>
+      'El pronóstico no está disponible ahora.';
+
+  @override
+  String analytics_risk(
+    int threshold,
+    String window,
+    int confidence,
+    String generated,
+  ) {
+    return 'Riesgo: más del $threshold % · $window · confianza $confidence % · pronóstico de las $generated';
+  }
+
+  @override
+  String analytics_noRisk(int threshold) {
+    return 'Sin riesgo de superar el $threshold % en la próxima hora.';
+  }
+
+  @override
+  String analytics_dailySummary(int average, int peak, String day) {
+    return 'Promedio $average % · máximo $peak % el $day';
+  }
+
+  @override
+  String get analytics_peaksUnavailable =>
+      'No pudimos calcular las horas pico.';
+
+  @override
+  String get analytics_peaksInsufficient =>
+      'Aún no hay historial suficiente para identificar las horas pico.';
+
+  @override
+  String analytics_peaks(String list) {
+    return 'Horas pico: $list';
+  }
+
+  @override
+  String analytics_peakWindow(String window, int pct) {
+    return '$window ($pct % en promedio)';
+  }
+
+  @override
+  String get analytics_accuracyTitle => 'Precisión del pronóstico';
+
+  @override
+  String get analytics_accuracyUnavailable =>
+      'No pudimos cargar la precisión del pronóstico.';
+
+  @override
+  String get analytics_accuracyNotComputable =>
+      'Este periodo no permite calcular la precisión: no hay suficientes pronósticos y ocupación observada.';
+
+  @override
+  String analytics_accuracySubtitle(String period, String version) {
+    return 'Evaluación · $period · modelo $version';
+  }
+
+  @override
+  String get analytics_global => 'global';
+
+  @override
+  String analytics_globalSpoken(int pct) {
+    return '$pct % de los pronósticos dentro del margen en total';
+  }
+
+  @override
+  String get analytics_accuracyHelp =>
+      'Porcentaje de pronósticos dentro del margen configurado, por horizonte.';
+
+  @override
+  String analytics_maeGlobal(String value) {
+    return 'Error absoluto medio: $value puntos';
+  }
+
+  @override
+  String analytics_previousModel(String version, int pct, String diff) {
+    return 'Modelo anterior $version: $pct % ($diff puntos ahora)';
+  }
+
+  @override
+  String analytics_horizon(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get analytics_horizonNotComputable => 'Sin datos suficientes';
+
+  @override
+  String analytics_mae(String value) {
+    return 'Error medio $value pts';
+  }
+
+  @override
+  String analytics_horizonSpoken(String label, int pct) {
+    return '$label: $pct % dentro del margen';
+  }
+
+  @override
+  String get analytics_belowGood => 'Por debajo del 80 %';
+
+  @override
+  String get analytics_zoneSheetTitle => 'Filtrar por zona';
+
+  @override
+  String get analytics_zoneSheetSubtitle =>
+      'La gráfica muestra solo esa zona. Las horas pico y la precisión son de todo el estacionamiento.';
+
+  @override
+  String get analytics_exportOpen => 'Exportar reporte';
+
+  @override
+  String get analytics_exportTitle => 'Exportar reporte';
+
+  @override
+  String analytics_exportSubtitle(String name) {
+    return 'Analítica y precisión · $name';
+  }
+
+  @override
+  String get analytics_exportPeriod => 'Periodo';
+
+  @override
+  String get analytics_custom => 'Personalizado';
+
+  @override
+  String analytics_customRange(String from, String to) {
+    return 'Del $from al $to';
+  }
+
+  @override
+  String get analytics_exportContent => 'Contenido';
+
+  @override
+  String get analytics_sectionOccupancy => 'Ocupación y pronóstico';
+
+  @override
+  String get analytics_sectionAccuracy => 'Precisión del pronóstico';
+
+  @override
+  String get analytics_sectionAlerts => 'Alertas del periodo';
+
+  @override
+  String get analytics_exportNoContent => 'Elige al menos un contenido.';
+
+  @override
+  String get analytics_exportFormat => 'Formato';
+
+  @override
+  String get analytics_pdf => 'PDF';
+
+  @override
+  String get analytics_csv => 'CSV';
+
+  @override
+  String get analytics_exportNote =>
+      'Te enviaremos el archivo a tu correo institucional.';
+
+  @override
+  String get analytics_export => 'Exportar';
+
+  @override
+  String get analytics_exporting => 'Pidiendo el reporte…';
+
+  @override
+  String analytics_exportSent(String email) {
+    return 'Te enviaremos el reporte a $email.';
+  }
+
+  @override
+  String get analytics_exportForbidden => 'Tu rol no puede exportar reportes.';
+
+  @override
+  String get analytics_exportInvalid => 'Revisa el periodo y el contenido.';
+
+  @override
+  String get analytics_exportError =>
+      'No pudimos pedir el reporte. Inténtalo de nuevo en un momento.';
+
+  @override
+  String get devices_title => 'Dispositivos';
+
+  @override
+  String devices_subtitle(String name) {
+    return '$name · consulta en modo lectura';
+  }
+
+  @override
+  String get devices_loading => 'Cargando los dispositivos…';
+
+  @override
+  String get devices_errorTitle => 'No pudimos cargar los dispositivos';
+
+  @override
+  String get devices_forbidden => 'Tu rol no tiene acceso a los dispositivos.';
+
+  @override
+  String get devices_emptyTitle => 'Aún no hay dispositivos';
+
+  @override
+  String get devices_emptyMessage =>
+      'El soporte de Quadrapp registra los sensores y gateways de este estacionamiento. Si deberían estar aquí, repórtalo.';
+
+  @override
+  String devices_healthTitle(String name) {
+    return 'Salud de $name';
+  }
+
+  @override
+  String get devices_readOnly => 'Solo lectura';
+
+  @override
+  String devices_sensorsActive(int down) {
+    String _temp0 = intl.Intl.pluralLogic(
+      down,
+      locale: localeName,
+      other: 'sensores activos · $down sin comunicación',
+      one: 'sensores activos · 1 sin comunicación',
+      zero: 'sensores activos · todos reportan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String devices_sensorsActiveSpoken(int ok, int down) {
+    return '$ok sensores activos, $down sin comunicación';
+  }
+
+  @override
+  String devices_gatewaysOnline(int down) {
+    String _temp0 = intl.Intl.pluralLogic(
+      down,
+      locale: localeName,
+      other: 'gateways en línea · $down sin señal',
+      one: 'gateways en línea · 1 sin señal',
+      zero: 'gateways en línea · todos con señal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String devices_gatewaysOnlineSpoken(int ok, int down) {
+    return '$ok gateways en línea, $down sin señal';
+  }
+
+  @override
+  String devices_lowBatteryCount(int count, int pct) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sensores con batería por debajo del $pct %.',
+      one: '1 sensor con batería por debajo del $pct %.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String devices_readAgo(String age) {
+    return 'Leído $age';
+  }
+
+  @override
+  String get devices_tabIncidents => 'Avisos';
+
+  @override
+  String get devices_tabSensors => 'Sensores';
+
+  @override
+  String get devices_tabGateways => 'Gateways';
+
+  @override
+  String get devices_allGoodTitle => 'Todo reporta con normalidad';
+
+  @override
+  String get devices_allGoodMessage =>
+      'Ningún gateway ni sensor pide atención ahora.';
+
+  @override
+  String devices_gatewayTitle(String id) {
+    return 'Gateway $id';
+  }
+
+  @override
+  String get devices_gatewayDown =>
+      'Sin comunicación: sus sensores quedan sin datos. Repórtalo a soporte.';
+
+  @override
+  String get devices_gatewayLowBattery =>
+      'Batería baja: coordina su mantenimiento con soporte.';
+
+  @override
+  String devices_spotlightTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sensores que piden atención ($count)',
+      one: 'Sensor que pide atención',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String devices_seeAllSensors(int count) {
+    return 'Ver los $count';
+  }
+
+  @override
+  String get devices_search => 'Buscar';
+
+  @override
+  String get devices_searchHint => 'Identificador o espacio';
+
+  @override
+  String get devices_filterAll => 'Todos';
+
+  @override
+  String get devices_filterAttention => 'Piden atención';
+
+  @override
+  String get devices_filterOperational => 'Operativos';
+
+  @override
+  String get devices_filterDecommissioned => 'De baja';
+
+  @override
+  String devices_sensorsShown(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sensores',
+      one: '1 sensor',
+      zero: 'Ningún sensor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get devices_noSensorsMatch => 'Ningún sensor coincide';
+
+  @override
+  String get devices_noGateways => 'Este estacionamiento no tiene gateways';
+
+  @override
+  String get devices_showMore => 'Mostrar más';
+
+  @override
+  String get devices_statusOperational => 'Activo';
+
+  @override
+  String get devices_statusLowBattery => 'Batería baja';
+
+  @override
+  String get devices_statusUnreachable => 'Sin señal';
+
+  @override
+  String get devices_statusDecommissioned => 'De baja';
+
+  @override
+  String get devices_typeSpaceSensor => 'Sensor de espacio';
+
+  @override
+  String get devices_typePassSensor => 'Sensor de acceso';
+
+  @override
+  String get devices_typeGateway => 'Gateway';
+
+  @override
+  String devices_space(String label) {
+    return 'espacio $label';
+  }
+
+  @override
+  String devices_battery(int pct) {
+    return 'Batería $pct %';
+  }
+
+  @override
+  String get devices_mainsPower => 'Alimentación de red';
+
+  @override
+  String devices_lastSeen(String age) {
+    return 'comunicación $age';
+  }
+
+  @override
+  String get devices_neverReported => 'nunca reportó';
+
+  @override
+  String get devices_report => 'Reportar problema';
+
+  @override
+  String get devices_reportNote =>
+      'El reporte se envía al soporte de Quadrapp con el estacionamiento y la incidencia.';
+
+  @override
+  String get devices_reportTitle => 'Reportar problema';
+
+  @override
+  String get devices_reportSubtitle =>
+      'Se envía a soporte con el estacionamiento y la incidencia.';
+
+  @override
+  String get devices_reportIncident => 'Incidencia relacionada';
+
+  @override
+  String get devices_reportGeneral => 'Problema general del estacionamiento';
+
+  @override
+  String get devices_reportCategory => 'Tipo de problema';
+
+  @override
+  String get devices_categoryNoComm => 'Sin comunicación';
+
+  @override
+  String get devices_categoryWrongData => 'Datos incorrectos';
+
+  @override
+  String get devices_categoryLowBattery => 'Batería baja';
+
+  @override
+  String get devices_categoryOther => 'Otro';
+
+  @override
+  String get devices_reportDetail => 'Descripción (opcional)';
+
+  @override
+  String get devices_reportDetailHint => 'Cuéntanos qué observas en el campus…';
+
+  @override
+  String get devices_reportSend => 'Enviar reporte';
+
+  @override
+  String get devices_reportSending => 'Enviando el reporte…';
+
+  @override
+  String get devices_reportSent => 'Reporte enviado a soporte.';
+
+  @override
+  String get devices_reportForbidden => 'Tu rol no puede enviar reportes.';
+
+  @override
+  String get devices_reportInvalid => 'Revisa la incidencia y la descripción.';
+
+  @override
+  String get devices_reportError =>
+      'No pudimos enviar el reporte. Inténtalo de nuevo en un momento.';
+
+  @override
+  String get more_title => 'Más';
+
+  @override
+  String more_subtitle(String name) {
+    return 'Administración de $name';
+  }
+
+  @override
+  String get more_loading => 'Cargando la administración…';
+
+  @override
+  String get more_errorTitle => 'No pudimos cargar la administración';
+
+  @override
+  String get more_forbidden => 'Tu rol no puede hacer esto.';
+
+  @override
+  String get more_partial =>
+      'Parte de la administración no llegó. Se muestra lo que hay.';
+
+  @override
+  String get more_saveError =>
+      'No pudimos guardar. Inténtalo de nuevo en un momento.';
+
+  @override
+  String get more_saving => 'Guardando…';
+
+  @override
+  String get more_devicesHint =>
+      'Salud de sensores y gateways · reportar problemas';
+
+  @override
+  String get more_calendarTitle => 'Calendario del campus';
+
+  @override
+  String get more_addEvent => '+ Evento';
+
+  @override
+  String get more_calendarUnavailable => 'No pudimos cargar el calendario.';
+
+  @override
+  String get more_noEvents =>
+      'No hay periodos ni eventos en los próximos 90 días.';
+
+  @override
+  String get more_calendarNote =>
+      'Los periodos y eventos ajustan la previsión de ocupación.';
+
+  @override
+  String more_showAllEvents(int count) {
+    return 'Ver todos ($count)';
+  }
+
+  @override
+  String get more_typeEvent => 'Evento del campus';
+
+  @override
+  String get more_typeClasses => 'Clases';
+
+  @override
+  String get more_typeExams => 'Exámenes';
+
+  @override
+  String get more_typeRecess => 'Receso';
+
+  @override
+  String get more_impactLow => 'Bajo';
+
+  @override
+  String get more_impactMedium => 'Medio';
+
+  @override
+  String get more_impactHigh => 'Alto';
+
+  @override
+  String get more_wholeCampus => 'Todo el campus';
+
+  @override
+  String more_wholeLot(String name) {
+    return '$name · todo el estacionamiento';
+  }
+
+  @override
+  String more_dateRange(String from, String to) {
+    return 'del $from al $to';
+  }
+
+  @override
+  String get more_newEventTitle => 'Nuevo evento';
+
+  @override
+  String get more_newEventSubtitle =>
+      'Los eventos ajustan la previsión de ocupación del campus.';
+
+  @override
+  String get more_eventType => 'Tipo';
+
+  @override
+  String get more_eventName => 'Nombre del evento *';
+
+  @override
+  String get more_eventNameHint => 'Feria de empleo';
+
+  @override
+  String get more_eventDate => 'Fecha *';
+
+  @override
+  String get more_eventFrom => 'Desde *';
+
+  @override
+  String get more_eventTo => 'Hasta *';
+
+  @override
+  String get more_eventStart => 'Inicio';
+
+  @override
+  String get more_eventEnd => 'Fin';
+
+  @override
+  String get more_eventScope => 'Zona afectada';
+
+  @override
+  String get more_eventImpact => 'Impacto esperado en la demanda';
+
+  @override
+  String get more_eventWhen => 'Cuándo';
+
+  @override
+  String get more_saveEvent => 'Guardar evento';
+
+  @override
+  String get more_eventSaved =>
+      'Evento guardado. El pronóstico lo tendrá en cuenta.';
+
+  @override
+  String get more_eventInvalid => 'Revisa las fechas y la zona afectada.';
+
+  @override
+  String get more_errorNameMissing => 'Escribe el nombre del evento.';
+
+  @override
+  String more_errorNameTooLong(int max) {
+    return 'Usa hasta $max caracteres.';
+  }
+
+  @override
+  String get more_errorEndsBefore => 'El fin debe ser posterior al inicio.';
+
+  @override
+  String get more_cancelEvent => 'Cancelar evento';
+
+  @override
+  String get more_cancelling => 'Cancelando…';
+
+  @override
+  String get more_keepEvent => 'Conservarlo';
+
+  @override
+  String get more_cancelEventConfirmTitle => '¿Cancelar este evento?';
+
+  @override
+  String get more_cancelEventConfirmMessage =>
+      'El pronóstico dejará de considerarlo y se recalcularán las franjas afectadas.';
+
+  @override
+  String get more_cancelEventNote =>
+      'Cancelarlo regenera el pronóstico de las franjas afectadas.';
+
+  @override
+  String get more_eventCancelled => 'Evento cancelado.';
+
+  @override
+  String get more_domainsTitle => 'Dominios institucionales';
+
+  @override
+  String get more_addDomain => 'Añadir';
+
+  @override
+  String get more_domainsUnavailable => 'No pudimos cargar los dominios.';
+
+  @override
+  String get more_noDomains => 'Aún no hay dominios de correo habilitados.';
+
+  @override
+  String get more_domainVerified => 'Verificado';
+
+  @override
+  String get more_domainPending => 'Pendiente';
+
+  @override
+  String more_removeDomain(String domain) {
+    return 'Retirar $domain';
+  }
+
+  @override
+  String get more_adminOnlyDomains =>
+      'Solo un administrador gestiona los dominios.';
+
+  @override
+  String get more_addDomainTitle => 'Añadir dominio';
+
+  @override
+  String get more_addDomainSubtitle =>
+      'Los correos de este dominio podrán entrar y se asociarán a tu universidad.';
+
+  @override
+  String get more_domainField => 'Dominio *';
+
+  @override
+  String get more_domainHint => 'posgrado.universidad.edu';
+
+  @override
+  String get more_domainHelper => 'Sin @. Ejemplo: alumnos.universidad.edu';
+
+  @override
+  String get more_domainPendingNote =>
+      'Quedará como Pendiente hasta que se verifique. Mientras tanto nadie podrá entrar con ese dominio.';
+
+  @override
+  String get more_addDomainSubmit => 'Añadir dominio';
+
+  @override
+  String get more_domainInvalid =>
+      'Escribe un dominio como alumnos.universidad.edu.';
+
+  @override
+  String get more_domainTaken => 'Ese dominio pertenece a otra institución.';
+
+  @override
+  String get more_domainDuplicate => 'Tu universidad ya tiene ese dominio.';
+
+  @override
+  String get more_domainAdded =>
+      'Dominio añadido. Quedará pendiente hasta que se verifique.';
+
+  @override
+  String get more_removeDomainTitle => '¿Retirar este dominio?';
+
+  @override
+  String get more_removeDomainMessage =>
+      'Nadie nuevo podrá registrarse con él. Las cuentas ya verificadas se conservan.';
+
+  @override
+  String get more_removeDomainConfirm => 'Retirar';
+
+  @override
+  String get more_domainRemoved => 'Dominio retirado.';
+
+  @override
+  String get more_teamTitle => 'Equipo e invitaciones';
+
+  @override
+  String get more_teamUnavailable => 'No pudimos cargar el equipo.';
+
+  @override
+  String more_teamSummary(int members, int pending) {
+    String _temp0 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members miembros',
+      one: '1 miembro',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      pending,
+      locale: localeName,
+      other: '$pending invitaciones pendientes',
+      one: '1 invitación pendiente',
+      zero: 'sin invitaciones pendientes',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get more_you => 'tú';
+
+  @override
+  String get more_roleAdmin => 'Administrador';
+
+  @override
+  String get more_roleOperator => 'Operador';
+
+  @override
+  String get more_roleAdminHelp =>
+      'Gestiona distribución, accesos, dominios y equipo.';
+
+  @override
+  String get more_roleOperatorHelp => 'Opera el turno y atiende las alertas.';
+
+  @override
+  String get more_invitationPending => 'Invitación pendiente';
+
+  @override
+  String get more_invitationExpired => 'Invitación vencida';
+
+  @override
+  String get more_adminOnlyTeam => 'Solo un administrador invita personas.';
+
+  @override
+  String get more_invite => 'Invitar administrador u operador';
+
+  @override
+  String get more_inviteTitle => 'Invitar al equipo';
+
+  @override
+  String get more_inviteSubtitle =>
+      'Recibirá un enlace en su correo institucional.';
+
+  @override
+  String get more_inviteEmail => 'Correo institucional *';
+
+  @override
+  String get more_inviteEmailHint => 'persona@universidad.edu';
+
+  @override
+  String get more_inviteRole => 'Rol';
+
+  @override
+  String get more_inviteNote =>
+      'Aparecerá como «Invitación pendiente» hasta que acepte.';
+
+  @override
+  String get more_inviteSend => 'Enviar invitación';
+
+  @override
+  String get more_inviteSending => 'Enviando la invitación…';
+
+  @override
+  String get more_inviteSent => 'Invitación enviada.';
+
+  @override
+  String get more_inviteEmailInvalid => 'Escribe un correo válido.';
+
+  @override
+  String get more_inviteEmailDomain =>
+      'Usa un correo de un dominio verificado de tu universidad.';
+
+  @override
+  String get more_inviteEmailTaken =>
+      'Esa persona ya tiene cuenta o una invitación vigente.';
 }

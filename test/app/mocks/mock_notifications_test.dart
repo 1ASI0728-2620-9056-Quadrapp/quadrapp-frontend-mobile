@@ -12,7 +12,6 @@ import 'package:quadrapp_mobile/contexts/notifications/application/usecases/devi
 import 'package:quadrapp_mobile/contexts/notifications/application/usecases/list_alert_subscriptions.dart';
 import 'package:quadrapp_mobile/contexts/notifications/application/usecases/notification_preferences_usecases.dart';
 import 'package:quadrapp_mobile/contexts/notifications/application/usecases/remove_alert_subscription.dart';
-import 'package:quadrapp_mobile/contexts/notifications/application/usecases/set_alert_subscription_active.dart';
 import 'package:quadrapp_mobile/contexts/notifications/domain/entities/device_activation.dart';
 import 'package:quadrapp_mobile/contexts/notifications/domain/entities/push_message.dart';
 import 'package:quadrapp_mobile/contexts/notifications/domain/value_objects/alert_language.dart';
@@ -58,7 +57,6 @@ class Suite {
     );
     list = ListAlertSubscriptions(subscriptions);
     remove = RemoveAlertSubscription(subscriptions);
-    setActive = SetAlertSubscriptionActive(subscriptions);
     getPreferences = GetNotificationPreferences(preferences);
     savePreferences = SaveNotificationPreferences(preferences);
     this.activate = activate;
@@ -79,7 +77,6 @@ class Suite {
   late final CreateAlertSubscription create;
   late final ListAlertSubscriptions list;
   late final RemoveAlertSubscription remove;
-  late final SetAlertSubscriptionActive setActive;
   late final GetNotificationPreferences getPreferences;
   late final SaveNotificationPreferences savePreferences;
   late final UnregisterDeviceToken unregister;
@@ -179,55 +176,6 @@ void main() {
         expect((await suite.remove(seeded.first.id)).isSuccess, isTrue);
       },
     );
-
-    test(
-      'desactivar y reactivar conserva la franja; una que no existe da 404',
-      () async {
-        final suite = newSuite();
-        final seeded = (await suite.list(const NoParams())).valueOrNull!;
-
-        final off = await suite.setActive(
-          SetAlertSubscriptionActiveParams(id: seeded.first.id, active: false),
-        );
-        expect(off.valueOrNull?.active, isFalse);
-        expect((await suite.list(const NoParams())).valueOrNull, hasLength(3));
-
-        final on = await suite.setActive(
-          SetAlertSubscriptionActiveParams(id: seeded.first.id, active: true),
-        );
-        expect(on.valueOrNull?.active, isTrue);
-
-        final gone = await suite.setActive(
-          const SetAlertSubscriptionActiveParams(
-            id: AlertSubscriptionId(99),
-            active: true,
-          ),
-        );
-        expect(gone.failureOrNull, isA<NotFoundFailure>());
-      },
-    );
-
-    test('reactivar una franja idéntica a otra activa da 409', () async {
-      final suite = newSuite();
-      final seeded = (await suite.list(const NoParams())).valueOrNull!;
-      // La tercera (inactiva) se vuelve idéntica a una activa: se crea la misma
-      // franja y luego se reactiva la inactiva.
-      final inactive = seeded.last;
-      await suite.create(
-        CreateAlertSubscriptionParams(
-          lotId: inactive.lotId,
-          days: {for (final day in inactive.days) day.isoNumber},
-          from: inactive.slot.from,
-          to: inactive.slot.to,
-        ),
-      );
-
-      final result = await suite.setActive(
-        SetAlertSubscriptionActiveParams(id: inactive.id, active: true),
-      );
-
-      expect(result.failureOrNull, isA<ValidationFailure>());
-    });
 
     test(
       'guardar preferencias reemplaza todo y el idioma viaja como en-US',

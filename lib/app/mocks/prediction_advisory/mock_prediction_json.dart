@@ -134,7 +134,8 @@ Map<String, Object?> mockAdviceJson(
   };
 }
 
-/// `GET /forecasts/{lotId}/next-availability` con el formato de docs/07.
+/// `GET /parking-lots/{parkingLotId}/forecasts/next-availability` con el
+/// formato de docs/07.
 Map<String, Object?> mockNextAvailabilityJson(MockWorld world, MockLot lot) {
   final serverTime = _iso(world.clock.now());
   if (lot.count('FREE') > 0) {

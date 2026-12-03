@@ -38,7 +38,7 @@ class DeviceDto {
   Map<String, dynamic> toJson() => _$DeviceDtoToJson(this);
 }
 
-/// `GET /devices/health?lotId=`.
+/// `GET /devices/health?parkingLotId=`.
 @JsonSerializable(explicitToJson: true)
 class DeviceHealthDto {
   const DeviceHealthDto({required this.serverTime, required this.devices});

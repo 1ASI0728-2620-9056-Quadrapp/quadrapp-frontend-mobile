@@ -46,14 +46,6 @@ Map<String, dynamic> _$AlertSubscriptionRequestDtoToJson(
   'to': instance.to,
 };
 
-AlertSubscriptionActiveRequestDto _$AlertSubscriptionActiveRequestDtoFromJson(
-  Map<String, dynamic> json,
-) => AlertSubscriptionActiveRequestDto(active: json['active'] as bool);
-
-Map<String, dynamic> _$AlertSubscriptionActiveRequestDtoToJson(
-  AlertSubscriptionActiveRequestDto instance,
-) => <String, dynamic>{'active': instance.active};
-
 NotificationPreferencesDto _$NotificationPreferencesDtoFromJson(
   Map<String, dynamic> json,
 ) => NotificationPreferencesDto(
@@ -75,14 +67,6 @@ Map<String, dynamic> _$NotificationPreferencesDtoToJson(
   'eventAlerts': instance.eventAlerts,
   'locale': instance.locale,
 };
-
-DeviceTokenUnregisterRequestDto _$DeviceTokenUnregisterRequestDtoFromJson(
-  Map<String, dynamic> json,
-) => DeviceTokenUnregisterRequestDto(token: json['token'] as String);
-
-Map<String, dynamic> _$DeviceTokenUnregisterRequestDtoToJson(
-  DeviceTokenUnregisterRequestDto instance,
-) => <String, dynamic>{'token': instance.token};
 
 DeviceTokenRequestDto _$DeviceTokenRequestDtoFromJson(
   Map<String, dynamic> json,

@@ -1,0 +1,51 @@
+# Builds the release APK against the production API and publishes it as a GitHub Release.
+# Run it from the Actions tab (workflow_dispatch) or by pushing a tag such as v0.2.0.
+name: Android release APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to create (for example v0.2.0)
+        required: true
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  API_BASE_URL: https://api.54-198-188-252.sslip.io/api/v1
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test
+      - name: Build release APK
+        run: >
+          flutter build apk --release --android-skip-build-dependency-validation
+          --dart-define=USE_MOCKS=false --dart-define=API_BASE_URL=$API_BASE_URL
+      - name: Rename APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk quadrapp.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quadrapp-apk
+          path: quadrapp.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: Quadrapp ${{ github.event.inputs.tag || github.ref_name }}
+          body: Android APK of Quadrapp (drivers and university administrators), connected to the production API.
+          files: quadrapp.apk
+          make_latest: true

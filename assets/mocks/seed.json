@@ -5,6 +5,27 @@
     { "id": 1, "email": "conductor@upc.edu.pe", "fullName": "Camila Rojas", "role": "DRIVER" },
     { "id": 2, "email": "administrador@upc.edu.pe", "role": "ADMIN" }
   ],
+  "tenant": {
+    "domains": [
+      { "id": 1, "domain": "upc.edu.pe", "verifiedDaysAgo": 400 },
+      { "id": 2, "domain": "alumnos.upc.edu.pe", "verifiedDaysAgo": 120 },
+      { "id": 3, "domain": "posgrado.upc.edu.pe" }
+    ],
+    "otherInstitutionDomains": ["pucp.edu.pe", "ulima.edu.pe"],
+    "team": [
+      { "id": 3, "email": "laura.mendez@upc.edu.pe", "fullName": "Laura Méndez", "role": "ADMIN", "status": "ACTIVE" },
+      { "id": 4, "email": "carlos.rivas@upc.edu.pe", "fullName": "Carlos Rivas", "role": "OPERATOR", "status": "ACTIVE" },
+      { "id": 5, "email": "jorge.salas@upc.edu.pe", "fullName": "Jorge Salas", "role": "OPERATOR", "status": "ACTIVE" },
+      { "id": 6, "email": "mariana.soto@upc.edu.pe", "fullName": "Mariana Soto", "role": "OPERATOR", "status": "INVITED", "invitationExpiresInDays": 5 },
+      { "id": 7, "email": "diego.paz@upc.edu.pe", "role": "OPERATOR", "status": "INVITED", "invitationExpiresInDays": -2 }
+    ]
+  },
+  "calendarEvents": [
+    { "id": 1, "type": "CLASSES", "name": "Clases del ciclo", "impact": "MEDIUM", "startDay": -60, "endDay": 45 },
+    { "id": 2, "type": "EXAMS", "name": "Exámenes parciales", "impact": "HIGH", "startDay": 3, "endDay": 7 },
+    { "id": 3, "type": "CAMPUS_EVENT", "name": "Feria universitaria", "impact": "MEDIUM", "startDay": 5, "startTime": "09:00", "endTime": "17:00", "lotId": 1, "zoneId": 13 },
+    { "id": 4, "type": "RECESS", "name": "Día sin clases", "impact": "LOW", "startDay": 10, "endDay": 10 }
+  ],
   "parkingLots": [
     {
       "id": 1,
@@ -15,6 +36,8 @@
       "layoutVersion": 4,
       "staleAfterSeconds": 180,
       "saturationThresholdPct": 90,
+      "opensAt": "07:00",
+      "closesAt": "22:00",
       "occupancy": { "ageSeconds": 20 },
       "forecast": {
         "method": "PRIMARY_MODEL",
@@ -23,6 +46,10 @@
         "nextAvailability": null
       },
       "console": { "flow": { "entries": 12, "exits": 9, "windowMin": 15 }, "unavailable": [] },
+      "accesses": [
+        { "id": 101, "name": "Acceso Norte", "type": "BIDIRECTIONAL", "flowCountingEnabled": true, "passSensorIds": [10002], "entries": 5, "exits": 4 },
+        { "id": 102, "name": "Acceso Sur", "type": "BIDIRECTIONAL", "flowCountingEnabled": true, "passSensorIds": [10003], "entries": 7, "exits": 5 }
+      ],
       "devices": [
         { "id": 10001, "hardwareId": "GW-L1-01", "type": "GATEWAY", "status": "OPERATIONAL", "lastSeenAgeSeconds": 20, "expectedReportIntervalSec": 60 },
         { "id": 10002, "hardwareId": "PASS-L1-01", "type": "PASS_SENSOR", "status": "OPERATIONAL", "batteryPct": 82, "lastSeenAgeSeconds": 8, "expectedReportIntervalSec": 60, "directional": true },
@@ -331,6 +358,8 @@
       "layoutVersion": 2,
       "staleAfterSeconds": 180,
       "saturationThresholdPct": 90,
+      "opensAt": "07:00",
+      "closesAt": "23:00",
       "occupancy": { "ageSeconds": 35 },
       "forecast": {
         "method": "PRIMARY_MODEL",
@@ -339,6 +368,10 @@
         "nextAvailability": { "minMinutes": 8, "maxMinutes": 15, "confidence": 0.55 }
       },
       "console": { "flow": { "entries": 4, "exits": 1, "windowMin": 15 }, "unavailable": [] },
+      "accesses": [
+        { "id": 201, "name": "Puerta Av. Salaverry", "type": "ENTRY", "flowCountingEnabled": true, "passSensorIds": [20002], "entries": 4, "exits": 0 },
+        { "id": 202, "name": "Salida Los Pinos", "type": "EXIT", "flowCountingEnabled": true, "passSensorIds": [20003], "entries": 0, "exits": 1 }
+      ],
       "devices": [
         { "id": 20001, "hardwareId": "GW-L2-01", "type": "GATEWAY", "status": "OPERATIONAL", "lastSeenAgeSeconds": 20, "expectedReportIntervalSec": 60 },
         { "id": 20002, "hardwareId": "PASS-L2-01", "type": "PASS_SENSOR", "status": "OPERATIONAL", "batteryPct": 85, "lastSeenAgeSeconds": 32, "expectedReportIntervalSec": 60, "directional": true },
@@ -553,6 +586,7 @@
         "nextAvailability": null
       },
       "console": { "flow": null, "unavailable": [] },
+      "accesses": [],
       "devices": [
         { "id": 30001, "hardwareId": "GW-L3-01", "type": "GATEWAY", "status": "UNREACHABLE", "lastSeenAgeSeconds": 18000, "expectedReportIntervalSec": 60 }
       ],
@@ -567,6 +601,8 @@
       "layoutVersion": 3,
       "staleAfterSeconds": 180,
       "saturationThresholdPct": 85,
+      "opensAt": "08:00",
+      "closesAt": "16:00",
       "occupancy": { "ageSeconds": 1500 },
       "forecast": {
         "method": "PRIMARY_MODEL",
@@ -575,6 +611,9 @@
         "nextAvailability": null
       },
       "console": { "flow": null, "unavailable": ["saturation"] },
+      "accesses": [
+        { "id": 401, "name": "Portón Villa", "type": "BIDIRECTIONAL", "flowCountingEnabled": false }
+      ],
       "devices": [
         { "id": 40001, "hardwareId": "GW-L4-01", "type": "GATEWAY", "status": "OPERATIONAL", "lastSeenAgeSeconds": 1500, "expectedReportIntervalSec": 60 },
         { "id": 40002, "hardwareId": "QS-L4-A-01", "type": "SPACE_SENSOR", "status": "OPERATIONAL", "batteryPct": 60, "lastSeenAgeSeconds": 1496, "expectedReportIntervalSec": 1800, "spaceId": 4001 },

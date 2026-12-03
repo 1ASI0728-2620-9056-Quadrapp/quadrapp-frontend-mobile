@@ -150,42 +150,6 @@ void main() {
       });
     });
 
-    test('PATCH activa o desactiva con solo { active }', () async {
-      final adapter = FakeHttpAdapter(
-        (_) => jsonResponse(subscriptionJson(id: 3, active: false)),
-      );
-
-      final result = await subscriptionsOn(
-        adapter,
-      ).setActive(const AlertSubscriptionId(3), active: false);
-
-      expect(result.valueOrNull?.active, isFalse);
-      expect(adapter.requests.single.method, 'PATCH');
-      expect(adapter.requests.single.path, '/notification-subscriptions/3');
-      expect(adapter.requests.single.data, {'active': false});
-    });
-
-    test(
-      'reactivar una franja duplicada (409) trae el error por campo',
-      () async {
-        final adapter = FakeHttpAdapter(
-          (_) => jsonResponse({
-            'status': 409,
-            'title': 'Conflict',
-            'errors': {
-              'slot': ['duplicate'],
-            },
-          }, status: 409),
-        );
-
-        final failure = (await subscriptionsOn(
-          adapter,
-        ).setActive(const AlertSubscriptionId(3), active: true)).failureOrNull;
-
-        expect(failure, isA<ValidationFailure>());
-      },
-    );
-
     test('la lista trae las franjas activas e inactivas', () async {
       final adapter = FakeHttpAdapter(
         (_) => jsonResponse([
@@ -266,7 +230,8 @@ void main() {
     });
 
     test(
-      'baja: POST con el token en el cuerpo, nunca en la URL; 404 es éxito',
+      'unregister sends DELETE /device-tokens/{token} with the token '
+      'URL-encoded in the path and no body; 404 counts as success',
       () async {
         final adapter = FakeHttpAdapter(
           (_) =>
@@ -279,10 +244,13 @@ void main() {
 
         expect(result.isSuccess, isTrue);
         final request = adapter.requests.single;
-        expect(request.method, 'POST');
-        expect(request.path, '/device-tokens/unregister');
-        expect(request.data, {'token': 'abc:def/1'});
-        expect(request.uri.toString(), isNot(contains('abc')));
+        expect(request.method, 'DELETE');
+        expect(request.path, '/device-tokens/abc%3Adef%2F1');
+        expect(
+          request.uri.toString(),
+          'https://api.test/api/v1/device-tokens/abc%3Adef%2F1',
+        );
+        expect(request.data, isNull);
         expect(request.queryParameters, isEmpty);
       },
     );

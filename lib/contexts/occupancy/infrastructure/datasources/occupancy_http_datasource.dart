@@ -5,14 +5,14 @@ import 'package:quadrapp_mobile/core/identifiers/identifiers.dart';
 import 'package:quadrapp_mobile/core/network/parse_exception.dart';
 
 /// La ocupación de un estacionamiento armada con las rutas del backend:
-/// - `GET /parking-lots/{id}/occupancy` → `OccupancySummaryResource`
+/// - `GET /parking-lots/{parkingLotId}/occupancy` → `OccupancySummaryResource`
 ///   (`totalSpaces`, `freeCount`, `occupiedCount`, `unknownCount`, `takenAt`);
-/// - `GET /parking-lots/{id}/zones` y `GET /zones/{id}/occupancy` → el conteo
-///   por zona;
-/// - `GET /parking-lots/{id}` → `staleAfterSeconds`.
+/// - `GET /parking-lots/{parkingLotId}/zones` y `GET /zones/{id}/occupancy` →
+///   el conteo por zona;
+/// - `GET /parking-lots/{parkingLotId}` → `staleAfterSeconds`.
 ///
-/// - `GET /parking-lots/{id}/spaces/status` → el estado de cada espacio
-///   activo (`spaceId`, `status`, `unknownReason`), para el mapa y los
+/// - `GET /parking-lots/{parkingLotId}/space-statuses` → el estado de cada
+///   espacio activo (`spaceId`, `status`, `unknownReason`), para el mapa y los
 ///   conteos por nivel. Un backend sin esa ruta (404 solo en ella) deja
 ///   `spaces` vacío y los pabellones usan el conteo por zona del servidor.
 ///
@@ -66,7 +66,7 @@ class OccupancyHttpDataSource implements OccupancyRemoteDataSource {
   /// `SpaceStatusResource[]`; una lista vacía si el backend no tiene la ruta.
   Future<Object?> _spaceStatuses(String base) async {
     try {
-      return await _get('$base/spaces/status');
+      return await _get('$base/space-statuses');
     } on DioException catch (error) {
       if (error.response?.statusCode == 404) {
         // ¿El estacionamiento no existe? Entonces el resumen también da 404.

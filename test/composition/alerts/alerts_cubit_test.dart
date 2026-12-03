@@ -22,8 +22,6 @@ class _MockList extends Mock implements ListAlertSubscriptions {}
 
 class _MockCreate extends Mock implements CreateAlertSubscription {}
 
-class _MockSetActive extends Mock implements SetAlertSubscriptionActive {}
-
 class _MockRemove extends Mock implements RemoveAlertSubscription {}
 
 class _MockActivate extends Mock implements ActivateDeviceNotifications {}
@@ -33,7 +31,6 @@ void main() {
   late _MockSave savePreferences;
   late _MockList list;
   late _MockCreate create;
-  late _MockSetActive setActive;
   late _MockRemove remove;
   late _MockActivate activate;
   late List<AlertsNotice> notices;
@@ -44,12 +41,6 @@ void main() {
     registerFallbackValue(s.preferences);
     registerFallbackValue(const NoParams());
     registerFallbackValue(const AlertSubscriptionId(1));
-    registerFallbackValue(
-      const SetAlertSubscriptionActiveParams(
-        id: AlertSubscriptionId(1),
-        active: true,
-      ),
-    );
     registerFallbackValue(
       CreateAlertSubscriptionParams(
         lotId: const LotId(1),
@@ -65,7 +56,6 @@ void main() {
     savePreferences = _MockSave();
     list = _MockList();
     create = _MockCreate();
-    setActive = _MockSetActive();
     remove = _MockRemove();
     activate = _MockActivate();
     when(
@@ -87,7 +77,6 @@ void main() {
       savePreferences: savePreferences,
       listSubscriptions: list,
       createSubscription: create,
-      setActive: setActive,
       removeSubscription: remove,
       activateDevice: activate,
     );
@@ -386,53 +375,6 @@ void main() {
         expect(dataOf().subscriptions, hasLength(3));
         await settle();
         expect(notices, isEmpty);
-      },
-    );
-
-    test('pausar una franja la conserva y las demás no cambian', () async {
-      final first = s.sampleSubscriptions().first;
-      when(() => setActive(any())).thenAnswer(
-        (_) async => Success(first.copyWith(active: false)),
-      );
-
-      await cubit.setSubscriptionActive(first, active: false);
-
-      final all = dataOf().subscriptions!;
-      expect(all, hasLength(3));
-      expect(all.first.active, isFalse);
-      expect(all[1], s.sampleSubscriptions()[1]);
-    });
-
-    test('si el servidor no la cambia, vuelve atrás y avisa', () async {
-      final first = s.sampleSubscriptions().first;
-      when(
-        () => setActive(any()),
-      ).thenAnswer((_) async => const Err(NetworkFailure()));
-
-      await cubit.setSubscriptionActive(first, active: false);
-
-      expect(dataOf().subscriptions?.first.active, isTrue);
-      await settle();
-      expect(notices, [AlertsNotice.slotFailed]);
-    });
-
-    test(
-      'reactivar una franja repetida (409) vuelve atrás y lo dice',
-      () async {
-        final paused = s.sampleSubscriptions().last;
-        when(() => setActive(any())).thenAnswer(
-          (_) async => const Err(
-            ValidationFailure('x', {
-              'slot': ['duplicate'],
-            }),
-          ),
-        );
-
-        await cubit.setSubscriptionActive(paused, active: true);
-
-        expect(dataOf().subscriptions?.last.active, isFalse);
-        await settle();
-        expect(notices, [AlertsNotice.slotDuplicate]);
       },
     );
 

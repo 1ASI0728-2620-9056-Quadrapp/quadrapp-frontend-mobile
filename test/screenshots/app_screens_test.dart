@@ -6,8 +6,11 @@ library;
 //   flutter test --tags screenshots --run-skipped --update-goldens
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quadrapp_mobile/composition/language/language_cubit.dart';
 import 'package:quadrapp_mobile/contexts/iam/domain/repositories/session_store.dart';
+import 'package:quadrapp_mobile/contexts/iam/domain/value_objects/user_role.dart';
 import 'package:quadrapp_mobile/contexts/parking_configuration/domain/repositories/selected_lot_store.dart';
+import 'package:quadrapp_mobile/core/design_system/design_system.dart';
 import 'package:quadrapp_mobile/core/identifiers/identifiers.dart';
 
 import '../contexts/iam/support.dart';
@@ -25,6 +28,8 @@ void main() {
     Shot shot,
     String path, {
     int? selectedLot = 1,
+    UserRole role = UserRole.driver,
+    AppLanguage? language,
     Future<void> Function(WidgetTester tester)? before,
   }) async {
     final size = Size(shot.size.width.toDouble(), shot.size.height.toDouble());
@@ -52,7 +57,8 @@ void main() {
 
     final harness = await AppHarness.create(
       seed: (locator) async {
-        await locator<SessionStore>().save(sampleStored());
+        await locator<SessionStore>().save(sampleStored(role: role));
+        if (language != null) await locator<LanguageCubit>().select(language);
         if (selectedLot != null) {
           await locator<SelectedLotStore>().save(LotId(selectedLot));
         }
@@ -235,5 +241,256 @@ void main() {
         ),
       );
     });
+  }
+
+  // Operación: la consola de turno con las sedes de prueba (docs/07):
+  // Monterrico normal, San Isidro llena, Villa con el dato vencido y sin
+  // flujo, y San Miguel sin distribución. En español, como el diseño.
+  // Operación: Estacionamientos (las zonas y los espacios de la elegida).
+  for (final (name, lot) in <(String, int)>[
+    ('ops_zones', 1),
+    ('ops_zones_stale', 4),
+  ]) {
+    for (final shot in [
+      const Shot(tall, Brightness.light, 1),
+      standardShots[2],
+    ]) {
+      testWidgets('$name ${shot.label}', (tester) async {
+        await withRealShadows(
+          () => shoot(
+            tester,
+            name,
+            shot,
+            '/ops/zones',
+            selectedLot: lot,
+            role: UserRole.admin,
+            language: AppLanguage.es,
+          ),
+        );
+      });
+    }
+  }
+  // Operación: Editar distribución y sus ventanas (Monterrico).
+  for (final (name, before) in <(String, Future<void> Function(WidgetTester)?)>[
+    ('ops_layout', null),
+    (
+      'ops_layout_zone_sheet',
+      (tester) async => tester.tap(find.text('Añadir zona')),
+    ),
+    (
+      'ops_layout_space_sheet',
+      (tester) async => tester.tap(find.text('Añadir espacio')),
+    ),
+    (
+      'ops_layout_draft',
+      (tester) async {
+        await tester.tap(find.text('A-02'));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Deshabilitar espacio'));
+        await tester.tap(find.text('Deshabilitar espacio'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(FilledButton, 'Deshabilitar'));
+      },
+    ),
+    (
+      'ops_layout_publish',
+      (tester) async {
+        await tester.tap(find.text('A-02'));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Deshabilitar espacio'));
+        await tester.tap(find.text('Deshabilitar espacio'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(FilledButton, 'Deshabilitar'));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Publicar versión 5'));
+        await tester.tap(find.text('Publicar versión 5'));
+      },
+    ),
+  ]) {
+    testWidgets('$name ${small.width}', (tester) async {
+      await withRealShadows(
+        () => shoot(
+          tester,
+          name,
+          const Shot(tall, Brightness.light, 1),
+          '/ops/zones/layout',
+          role: UserRole.admin,
+          language: AppLanguage.es,
+          before: before,
+        ),
+      );
+    });
+  }
+  // Operación: Accesos vehiculares (Monterrico con flujo, Villa sin conteo,
+  // San Miguel sin accesos) y la ventana de configuración.
+  for (final (name, lot, before)
+      in <(String, int, Future<void> Function(WidgetTester)?)>[
+        ('ops_accesses', 1, null),
+        ('ops_accesses_nocount', 4, null),
+        ('ops_accesses_empty', 3, null),
+        (
+          'ops_accesses_settings',
+          1,
+          (tester) async => tester.tap(find.text('Configuración')),
+        ),
+        (
+          'ops_accesses_sheet',
+          1,
+          (tester) async {
+            await tester.tap(find.text('Configuración'));
+            await tester.pumpAndSettle();
+            await tester.tap(find.text('Editar'));
+          },
+        ),
+      ]) {
+    testWidgets('$name ${small.width}', (tester) async {
+      await withRealShadows(
+        () => shoot(
+          tester,
+          name,
+          const Shot(tall, Brightness.light, 1),
+          '/ops/accesses',
+          selectedLot: lot,
+          role: UserRole.admin,
+          language: AppLanguage.es,
+          before: before,
+        ),
+      );
+    });
+  }
+  // Operación: Analítica y precisión (Monterrico en 30 días y hoy, Villa con
+  // horizontes no calculables, San Miguel sin registros), el filtro de zona y
+  // la ventana de exportación.
+  for (final (name, lot, before)
+      in <(String, int, Future<void> Function(WidgetTester)?)>[
+        ('ops_analytics', 1, null),
+        (
+          'ops_analytics_today',
+          1,
+          (tester) async => tester.tap(find.text('Hoy')),
+        ),
+        ('ops_analytics_villa', 4, null),
+        ('ops_analytics_empty', 3, null),
+        (
+          'ops_analytics_zone',
+          1,
+          (tester) async => tester.tap(find.text('Zona')),
+        ),
+        (
+          'ops_analytics_export',
+          1,
+          (tester) async {
+            await tester.ensureVisible(find.text('Exportar reporte'));
+            await tester.tap(find.text('Exportar reporte'));
+          },
+        ),
+      ]) {
+    testWidgets('$name ${small.width}', (tester) async {
+      await withRealShadows(
+        () => shoot(
+          tester,
+          name,
+          const Shot(tall, Brightness.light, 1),
+          '/ops/analytics',
+          selectedLot: lot,
+          role: UserRole.admin,
+          language: AppLanguage.es,
+          before: before,
+        ),
+      );
+    });
+  }
+  // Operación: Más (administrador y operador) con sus ventanas, y
+  // Dispositivos con sus vistas y «Reportar problema».
+  for (final (name, path, role, before)
+      in <(String, String, UserRole, Future<void> Function(WidgetTester)?)>[
+        ('ops_more', '/ops/more', UserRole.admin, null),
+        ('ops_more_operator', '/ops/more', UserRole.operator, null),
+        (
+          'ops_more_event',
+          '/ops/more',
+          UserRole.admin,
+          (tester) async => tester.tap(find.text('+ Evento')),
+        ),
+        (
+          'ops_more_event_detail',
+          '/ops/more',
+          UserRole.admin,
+          (tester) async => tester.tap(find.text('Feria universitaria')),
+        ),
+        (
+          'ops_more_domain',
+          '/ops/more',
+          UserRole.admin,
+          (tester) async => tester.tap(find.text('Añadir')),
+        ),
+        (
+          'ops_more_invite',
+          '/ops/more',
+          UserRole.admin,
+          (tester) async {
+            final button = find.text('Invitar administrador u operador');
+            await tester.ensureVisible(button);
+            await tester.pumpAndSettle();
+            await tester.tap(button);
+          },
+        ),
+        ('ops_devices', '/ops/more/devices', UserRole.admin, null),
+        (
+          'ops_devices_sensors',
+          '/ops/more/devices',
+          UserRole.operator,
+          (tester) async => tester.tap(find.text('Sensores')),
+        ),
+        (
+          'ops_devices_report',
+          '/ops/more/devices',
+          UserRole.admin,
+          (tester) async {
+            final button = find.widgetWithText(QaButton, 'Reportar problema');
+            await tester.ensureVisible(button);
+            await tester.pumpAndSettle();
+            await tester.tap(button);
+          },
+        ),
+      ]) {
+    testWidgets('$name ${small.width}', (tester) async {
+      await withRealShadows(
+        () => shoot(
+          tester,
+          name,
+          const Shot(tall, Brightness.light, 1),
+          path,
+          role: role,
+          language: AppLanguage.es,
+          before: before,
+        ),
+      );
+    });
+  }
+  for (final (name, lot) in <(String, int)>[
+    ('ops_shift', 1),
+    ('ops_shift_full', 2),
+    ('ops_shift_stale', 4),
+    ('ops_shift_nodata', 3),
+  ]) {
+    for (final shot in [
+      const Shot(tall, Brightness.light, 1),
+      standardShots[2],
+    ]) {
+      testWidgets('$name ${shot.label}', (tester) async {
+        await withRealShadows(
+          () => shoot(
+            tester,
+            name,
+            shot,
+            '/ops/shift',
+            selectedLot: lot,
+            role: UserRole.admin,
+            language: AppLanguage.es,
+          ),
+        );
+      });
+    }
   }
 }

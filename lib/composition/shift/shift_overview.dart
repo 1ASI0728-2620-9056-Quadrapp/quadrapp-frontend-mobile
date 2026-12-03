@@ -36,8 +36,9 @@ class ShiftSaturation extends Equatable {
 enum ShiftSection { saturation, flow }
 
 /// El estado de operación de un estacionamiento durante el turno (US29,
-/// TS17), compuesto por `GET /console/overview`. No es una entidad de un
-/// contexto: combina ocupación, flujo y pronóstico para la consola de turno.
+/// TS17), compuesto por `GET /parking-lots/{parkingLotId}/overview`. No es una
+/// entidad de un contexto: combina ocupación, flujo y pronóstico para la
+/// consola de turno.
 class ShiftOverview extends Equatable {
   const ShiftOverview({
     required this.lotId,

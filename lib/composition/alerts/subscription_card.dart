@@ -6,24 +6,23 @@ import 'package:quadrapp_mobile/core/design_system/design_system.dart';
 import 'package:quadrapp_mobile/core/l10n/app_localizations.dart';
 
 /// Una fila de «Tus franjas» (va dentro de la tarjeta de la lista, separada
-/// por divisores, como «Avísame cuando»): la sede, los días y la hora, con su
-/// interruptor (pausarla la conserva, US33 esc. 3) y el botón de eliminarla
-/// (la baja definitiva, con confirmación). Una franja pausada lo dice con una
-/// etiqueta y se ve atenuada: nunca solo con el color.
+/// por divisores, como «Avísame cuando»): la sede, los días y la hora, con el
+/// botón de eliminarla (la baja, con confirmación; US33 esc. 3). El contrato
+/// no permite pausar una franja: se elimina y se crea de nuevo. Una franja que
+/// el servidor ya trae pausada lo dice con una etiqueta y se ve atenuada:
+/// nunca solo con el color.
 ///
-/// Con el texto grande, el interruptor y el botón pasan debajo del texto.
+/// Con el texto grande, el botón pasa debajo del texto.
 class SubscriptionCard extends StatelessWidget {
   const SubscriptionCard({
     required this.subscription,
     required this.lotName,
-    required this.onActiveChanged,
     required this.onDelete,
     super.key,
   });
 
   final AlertSubscription subscription;
   final String lotName;
-  final ValueChanged<bool> onActiveChanged;
   final VoidCallback onDelete;
 
   @override
@@ -84,25 +83,15 @@ class SubscriptionCard extends StatelessWidget {
       ],
     );
 
-    final actions = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Semantics(
-          container: true,
-          label: l10n.alerts_slotSwitchLabel(lotName, days, time),
-          child: Switch(value: active, onChanged: onActiveChanged),
-        ),
-        IconButton(
-          tooltip: l10n.alerts_slotDeleteTooltip(lotName, days, time),
-          onPressed: onDelete,
-          icon: const Icon(Icons.delete_outline_rounded),
-          color: colors.onSurfaceMuted,
-          constraints: const BoxConstraints.tightFor(
-            width: QaSpacing.minTapTarget,
-            height: QaSpacing.minTapTarget,
-          ),
-        ),
-      ],
+    final actions = IconButton(
+      tooltip: l10n.alerts_slotDeleteTooltip(lotName, days, time),
+      onPressed: onDelete,
+      icon: const Icon(Icons.delete_outline_rounded),
+      color: colors.onSurfaceMuted,
+      constraints: const BoxConstraints.tightFor(
+        width: QaSpacing.minTapTarget,
+        height: QaSpacing.minTapTarget,
+      ),
     );
 
     return Padding(

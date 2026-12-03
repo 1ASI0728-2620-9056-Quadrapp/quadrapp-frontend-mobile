@@ -9,7 +9,6 @@ export 'application/usecases/list_alert_subscriptions.dart';
 export 'application/usecases/notification_preferences_usecases.dart';
 export 'application/usecases/pending_token_removal_usecases.dart';
 export 'application/usecases/remove_alert_subscription.dart';
-export 'application/usecases/set_alert_subscription_active.dart';
 export 'application/usecases/watch_push_messages.dart';
 export 'domain/entities/alert_subscription.dart';
 export 'domain/entities/device_activation.dart';

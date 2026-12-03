@@ -14,6 +14,7 @@ import 'package:quadrapp_mobile/core/identifiers/identifiers.dart';
 import 'package:quadrapp_mobile/core/result/result.dart';
 
 import '../../helpers/fake_clock.dart';
+import '../../helpers/fake_http_adapter.dart';
 import '../../helpers/recording_logger.dart';
 
 Map<String, dynamic> overviewJson({
@@ -216,6 +217,25 @@ void main() {
         (await reader.read(const LotId(1))).failureOrNull,
         isA<NetworkFailure>(),
       );
+    });
+  });
+
+  group('ShiftOverviewHttpDataSource', () {
+    test('reads GET /parking-lots/{parkingLotId}/overview without a lot '
+        'query parameter', () async {
+      final adapter = FakeHttpAdapter((_) => jsonResponse(overviewJson()));
+
+      final dto = await ShiftOverviewHttpDataSource(
+        dioWith(adapter),
+      ).fetch(const LotId(7));
+
+      final request = adapter.requests.single;
+      expect(request.method, 'GET');
+      expect(request.path, '/parking-lots/7/overview');
+      expect(request.queryParameters, isEmpty);
+      expect(request.data, isNull);
+      expect(dto.lotId, 1);
+      expect(dto.free, 45);
     });
   });
 }

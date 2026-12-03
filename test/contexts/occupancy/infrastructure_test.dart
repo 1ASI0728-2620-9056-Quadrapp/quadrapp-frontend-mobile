@@ -233,7 +233,7 @@ void main() {
       '/zones/11/occupancy' => jsonResponse(
         summary('ZONE', 11, total: 2, free: 1, occupied: 1, unknown: 0),
       ),
-      '/parking-lots/1/spaces/status' => jsonResponse(spaceStatuses),
+      '/parking-lots/1/space-statuses' => jsonResponse(spaceStatuses),
       _ => jsonResponse({'title': 'Not found'}, status: 404),
     };
 
@@ -273,10 +273,10 @@ void main() {
       expect(logger.messages, isEmpty);
     });
 
-    test('un backend sin /spaces/status deja los espacios vacíos y conserva '
+    test('un backend sin /space-statuses deja los espacios vacíos y conserva '
         'los conteos', () async {
       final adapter = FakeHttpAdapter(
-        (options) => options.path == '/parking-lots/1/spaces/status'
+        (options) => options.path == '/parking-lots/1/space-statuses'
             ? jsonResponse({'title': 'Not found'}, status: 404)
             : backend(options),
       );
@@ -290,7 +290,7 @@ void main() {
 
     test('un estado de espacio sin status es ParseException', () async {
       final adapter = FakeHttpAdapter(
-        (options) => options.path == '/parking-lots/1/spaces/status'
+        (options) => options.path == '/parking-lots/1/space-statuses'
             ? jsonResponse([
                 {'spaceId': 1, 'zoneId': 10, 'levelId': 100},
               ])
