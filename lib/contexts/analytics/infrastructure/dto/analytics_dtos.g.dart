@@ -84,7 +84,7 @@ Map<String, dynamic> _$AccuracyResultDtoToJson(AccuracyResultDto instance) =>
 
 ReportRequestDto _$ReportRequestDtoFromJson(Map<String, dynamic> json) =>
     ReportRequestDto(
-      lotId: (json['lotId'] as num).toInt(),
+      lotId: (json['parkingLotId'] as num).toInt(),
       from: DateTime.parse(json['from'] as String),
       to: DateTime.parse(json['to'] as String),
       sections: (json['sections'] as List<dynamic>)
@@ -95,7 +95,7 @@ ReportRequestDto _$ReportRequestDtoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$ReportRequestDtoToJson(ReportRequestDto instance) =>
     <String, dynamic>{
-      'lotId': instance.lotId,
+      'parkingLotId': instance.lotId,
       'from': instance.from.toIso8601String(),
       'to': instance.to.toIso8601String(),
       'sections': instance.sections,
