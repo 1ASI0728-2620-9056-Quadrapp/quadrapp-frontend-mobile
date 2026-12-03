@@ -5,10 +5,10 @@ import 'package:quadrapp_mobile/composition/shift/shift_overview_dto.dart';
 import 'package:quadrapp_mobile/composition/shift/shift_overview_remote_datasource.dart';
 import 'package:quadrapp_mobile/core/identifiers/identifiers.dart';
 
-/// `GET /console/overview` desde [MockWorld]: arma el JSON con el formato de
-/// docs/07 y lo lee con el mismo DTO que el datasource HTTP. Solo atiende a un
-/// rol de Operación (403 a un conductor, TS17 esc. 2); un estacionamiento sin
-/// distribución publicada responde 404.
+/// `GET /parking-lots/{parkingLotId}/overview` desde [MockWorld]: arma el JSON
+/// con el formato de docs/07 y lo lee con el mismo DTO que el datasource HTTP.
+/// Solo atiende a un rol de Operación (403 a un conductor, TS17 esc. 2); un
+/// estacionamiento sin distribución publicada responde 404.
 class MockShiftOverviewRemoteDataSource
     implements ShiftOverviewRemoteDataSource {
   const MockShiftOverviewRemoteDataSource(this._world, this._callerRole);

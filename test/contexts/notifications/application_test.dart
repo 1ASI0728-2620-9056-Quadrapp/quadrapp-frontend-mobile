@@ -8,7 +8,6 @@ import 'package:quadrapp_mobile/contexts/notifications/application/usecases/devi
 import 'package:quadrapp_mobile/contexts/notifications/application/usecases/list_alert_subscriptions.dart';
 import 'package:quadrapp_mobile/contexts/notifications/application/usecases/notification_preferences_usecases.dart';
 import 'package:quadrapp_mobile/contexts/notifications/application/usecases/remove_alert_subscription.dart';
-import 'package:quadrapp_mobile/contexts/notifications/application/usecases/set_alert_subscription_active.dart';
 import 'package:quadrapp_mobile/contexts/notifications/application/usecases/watch_push_messages.dart';
 import 'package:quadrapp_mobile/contexts/notifications/domain/entities/alert_subscription.dart';
 import 'package:quadrapp_mobile/contexts/notifications/domain/entities/device_activation.dart';
@@ -72,16 +71,6 @@ class _InMemorySubscriptions implements AlertSubscriptionRepository {
     );
     items.add(created);
     return Success(created);
-  }
-
-  @override
-  Future<Result<AlertSubscription>> setActive(
-    AlertSubscriptionId id, {
-    required bool active,
-  }) async {
-    final index = items.indexWhere((s) => s.id == id);
-    if (index < 0) return const Err(NotFoundFailure());
-    return Success(items[index] = items[index].copyWith(active: active));
   }
 
   @override
@@ -401,50 +390,6 @@ void main() {
       )).valueOrNull;
       expect(remaining, [second]);
     });
-
-    test(
-      'desactivar conserva la franja y las demás no cambian (US33 esc. 3)',
-      () async {
-        final server = _InMemorySubscriptions();
-        final create = CreateAlertSubscription(
-          subscriptions: server,
-          activateDevice: activate,
-        );
-        final first = (await create(
-          CreateAlertSubscriptionParams(
-            lotId: const LotId(1),
-            days: const {1, 2},
-            from: time(7, 30),
-            to: time(9, 0),
-          ),
-        )).valueOrNull!.subscription;
-        final second = (await create(
-          CreateAlertSubscriptionParams(
-            lotId: const LotId(2),
-            days: const {3},
-            from: time(13, 0),
-            to: time(14, 30),
-          ),
-        )).valueOrNull!.subscription;
-
-        final off = await SetAlertSubscriptionActive(server)(
-          SetAlertSubscriptionActiveParams(id: first.id, active: false),
-        );
-
-        expect(off.valueOrNull?.active, isFalse);
-        final all = (await ListAlertSubscriptions(server)(
-          const NoParams(),
-        )).valueOrNull!;
-        // La franja desactivada sigue en la lista y la otra no cambió.
-        expect(all.map((s) => s.id), [first.id, second.id]);
-        expect(all.last, second);
-
-        final on = await SetAlertSubscriptionActive(server)(
-          SetAlertSubscriptionActiveParams(id: first.id, active: true),
-        );
-        expect(on.valueOrNull?.active, isTrue);
-      },
-    );
 
     test('sin suscripciones la lista está vacía (no es un error)', () async {
       final result = await ListAlertSubscriptions(_InMemorySubscriptions())(

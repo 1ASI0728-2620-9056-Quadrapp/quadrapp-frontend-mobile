@@ -44,7 +44,7 @@ class SignOutReport extends Equatable {
 ///
 /// En este orden:
 /// 1. Lee el token push registrado **antes** de limpiar ningún almacén.
-/// 2. Da de baja ese token en el servidor (`POST /device-tokens/unregister`).
+/// 2. Da de baja ese token en el servidor (`DELETE /device-tokens/{token}`).
 ///    Sin red, 5xx o 429, lo deja como baja pendiente (`device.`, sobrevive a
 ///    la limpieza) y se reintenta al arrancar y al volver a primer plano.
 /// 3. Revoca la sesión (`POST /auth/logout`, de mejor esfuerzo; se omite si la

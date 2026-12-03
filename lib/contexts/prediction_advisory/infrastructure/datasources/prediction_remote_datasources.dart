@@ -5,8 +5,8 @@ import 'package:quadrapp_mobile/core/identifiers/identifiers.dart';
 /// formatos, mismas garantías.
 // ignore: one_member_abstracts
 abstract interface class ForecastRemoteDataSource {
-  /// `GET /forecasts?lotId=&horizon=`. Un horizonte sin pronóstico responde
-  /// 404.
+  /// `GET /parking-lots/{parkingLotId}/forecasts?horizon=`. Un horizonte sin
+  /// pronóstico responde 404.
   Future<ForecastDto> fetch(LotId lotId, int horizonMinutes);
 }
 
@@ -20,6 +20,6 @@ abstract interface class ArrivalAdviceRemoteDataSource {
 /// Origen remoto de la próxima liberación (HTTP o mock).
 // ignore: one_member_abstracts
 abstract interface class NextAvailabilityRemoteDataSource {
-  /// `GET /forecasts/{lotId}/next-availability`.
+  /// `GET /parking-lots/{parkingLotId}/forecasts/next-availability`.
   Future<NextAvailabilityDto> fetch(LotId lotId);
 }

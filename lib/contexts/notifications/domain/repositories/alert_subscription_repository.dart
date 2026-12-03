@@ -9,12 +9,6 @@ abstract interface class AlertSubscriptionRepository {
 
   Future<Result<AlertSubscription>> create(AlertSubscriptionDraft draft);
 
-  /// Activa o desactiva una suscripción sin perderla (US33 esc. 3).
-  Future<Result<AlertSubscription>> setActive(
-    AlertSubscriptionId id, {
-    required bool active,
-  });
-
   /// Da de baja una suscripción y conserva las demás (US33 esc. 3). Que ya no
   /// exista cuenta como éxito.
   Future<Result<void>> remove(AlertSubscriptionId id);

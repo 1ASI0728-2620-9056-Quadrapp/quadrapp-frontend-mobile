@@ -26,8 +26,6 @@ enum AlertsNotice {
   permissionBlocked,
   activationFailed,
   saveFailed,
-  slotFailed,
-  slotDuplicate,
   deleteFailed,
   deleted,
   created,

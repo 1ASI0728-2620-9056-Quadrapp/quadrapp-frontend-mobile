@@ -84,32 +84,6 @@ class MockAlertSubscriptionRemoteDataSource
   }
 
   @override
-  Future<AlertSubscriptionDto> setActive(
-    AlertSubscriptionId id,
-    AlertSubscriptionActiveRequestDto request,
-  ) async {
-    await _world.gate();
-    final found = _state.subscriptions
-        .where((sub) => sub.id == id.value)
-        .firstOrNull;
-    if (found == null) throw mockHttpError(404, title: 'Not Found');
-    // Reactivar una franja idéntica a otra activa choca con ella (409).
-    if (request.active && !found.active) {
-      final duplicate = _state.active.any(
-        (sub) =>
-            sub.lotId == found.lotId &&
-            sub.from == found.from &&
-            sub.to == found.to &&
-            sub.days.toSet().difference(found.days.toSet()).isEmpty &&
-            found.days.toSet().difference(sub.days.toSet()).isEmpty,
-      );
-      if (duplicate) _invalid('slot', 'duplicate', status: 409);
-    }
-    found.active = request.active;
-    return AlertSubscriptionDto.fromJson(found.toJson());
-  }
-
-  @override
   Future<void> remove(AlertSubscriptionId id) async {
     await _world.gate();
     final before = _state.subscriptions.length;
@@ -170,9 +144,9 @@ class MockDeviceTokenRemoteDataSource implements DeviceTokenRemoteDataSource {
   }
 
   @override
-  Future<void> unregister(DeviceTokenUnregisterRequestDto request) async {
+  Future<void> unregister(String token) async {
     await _world.gate();
-    if (!_world.notifications.deviceTokens.remove(request.token)) {
+    if (!_world.notifications.deviceTokens.remove(token)) {
       throw mockHttpError(404, title: 'Not Found');
     }
   }

@@ -3,7 +3,7 @@ import 'package:quadrapp_mobile/core/identifiers/identifiers.dart';
 
 /// Origen remoto del inventario de dispositivos (HTTP o mock).
 abstract interface class DeviceRemoteDataSource {
-  /// `GET /devices/health?lotId=`.
+  /// `GET /devices/health?parkingLotId=`.
   Future<DeviceHealthDto> health(LotId lotId);
 
   /// `POST /devices`.

@@ -66,7 +66,7 @@ class _FakeDevices implements DeviceTokenRepository {
 
   @override
   Future<Result<void>> unregister(PushToken token) async {
-    calls.add('POST /device-tokens/unregister');
+    calls.add('DELETE /device-tokens/{token}');
     if (throwOnUnregister) throw StateError('bug inesperado');
     unregistered = token;
     return unregisterResult;
@@ -140,7 +140,7 @@ void main() {
 
       final report = (await signOut(const SignOutParams())).valueOrNull!;
 
-      expect(calls, ['POST /device-tokens/unregister', 'POST /auth/logout']);
+      expect(calls, ['DELETE /device-tokens/{token}', 'POST /auth/logout']);
       // Leyó el token ANTES de limpiar: la baja usó el que estaba guardado.
       expect(devices.unregistered, notifications.pushToken('fcm:mio'));
       expect(report.pushToken, DeviceTokenRemoval.removed);
@@ -226,7 +226,7 @@ void main() {
           const SignOutParams(reason: SignOutReason.sessionExpired),
         )).valueOrNull!;
 
-        expect(calls, ['POST /device-tokens/unregister']);
+        expect(calls, ['DELETE /device-tokens/{token}']);
         expect(report.sessionRevoked, isFalse);
         expect(report.pushToken, DeviceTokenRemoval.removed);
         expect(await sessions.read(), isNull);
@@ -279,13 +279,13 @@ void main() {
           signOut(const SignOutParams(reason: SignOutReason.sessionExpired)),
         ]);
 
-        expect(calls, ['POST /device-tokens/unregister', 'POST /auth/logout']);
+        expect(calls, ['DELETE /device-tokens/{token}', 'POST /auth/logout']);
         expect(results[1], same(results[0]));
         // Terminado el primero, el siguiente cierre vuelve a ejecutarse.
         await seedDevice();
         calls.clear();
         await signOut(const SignOutParams());
-        expect(calls, ['POST /device-tokens/unregister', 'POST /auth/logout']);
+        expect(calls, ['DELETE /device-tokens/{token}', 'POST /auth/logout']);
       },
     );
   });

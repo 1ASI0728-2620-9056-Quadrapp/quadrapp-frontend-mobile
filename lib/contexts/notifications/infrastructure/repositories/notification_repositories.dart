@@ -43,19 +43,6 @@ class AlertSubscriptionRepositoryImpl implements AlertSubscriptionRepository {
       );
 
   @override
-  Future<Result<AlertSubscription>> setActive(
-    AlertSubscriptionId id, {
-    required bool active,
-  }) => guardResult(
-    () async => _mapper.toSubscription(
-      await _remote.setActive(
-        id,
-        AlertSubscriptionActiveRequestDto(active: active),
-      ),
-    ),
-  );
-
-  @override
   Future<Result<void>> remove(AlertSubscriptionId id) async =>
       _goneIsSuccess(await guardResult(() => _remote.remove(id)));
 }
@@ -103,10 +90,6 @@ class DeviceTokenRepositoryImpl implements DeviceTokenRepository {
 
   @override
   Future<Result<void>> unregister(PushToken token) async => _goneIsSuccess(
-    await guardResult(
-      () => _remote.unregister(
-        DeviceTokenUnregisterRequestDto(token: token.value),
-      ),
-    ),
+    await guardResult(() => _remote.unregister(token.value)),
   );
 }

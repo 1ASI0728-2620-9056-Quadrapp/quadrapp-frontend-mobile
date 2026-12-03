@@ -10,6 +10,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:quadrapp_mobile/composition/alerts/alerts_cubit.dart';
 import 'package:quadrapp_mobile/composition/alerts/alerts_state.dart';
 import 'package:quadrapp_mobile/composition/alerts/alerts_tab_page.dart';
+import 'package:quadrapp_mobile/composition/alerts/subscription_card.dart';
 import 'package:quadrapp_mobile/composition/sede/sede_cubit.dart';
 import 'package:quadrapp_mobile/composition/sede/sede_state.dart';
 import 'package:quadrapp_mobile/contexts/notifications/notifications.dart';
@@ -67,9 +68,6 @@ void main() {
     ).thenAnswer((_) async {});
     when(
       () => alerts.setPushEnabled(enabled: any(named: 'enabled')),
-    ).thenAnswer((_) async {});
-    when(
-      () => alerts.setSubscriptionActive(any(), active: any(named: 'active')),
     ).thenAnswer((_) async {});
     when(() => alerts.removeSubscription(any())).thenAnswer((_) async {});
     when(() => sede.load()).thenAnswer((_) async {});
@@ -318,13 +316,20 @@ void main() {
       verify(() => alerts.setPushEnabled(enabled: false)).called(1);
     });
 
-    testWidgets('pausar una franja llama al cubit', (tester) async {
+    testWidgets('a slot row offers delete but no pause switch (the contract '
+        'has no PATCH: a slot is deleted and created again)', (tester) async {
       await pumpPage(tester, ViewData(s.overview()));
-      await tester.tap(find.byType(Switch).at(5));
 
-      verify(
-        () => alerts.setSubscriptionActive(any(), active: false),
-      ).called(1);
+      final rows = find.byType(SubscriptionCard);
+      expect(rows, findsWidgets);
+      expect(
+        find.descendant(of: rows, matching: find.byType(Switch)),
+        findsNothing,
+      );
+      expect(
+        find.descendant(of: rows, matching: find.byType(IconButton)),
+        findsNWidgets(rows.evaluate().length),
+      );
     });
 
     testWidgets('eliminar pide confirmar y nombra la franja', (tester) async {

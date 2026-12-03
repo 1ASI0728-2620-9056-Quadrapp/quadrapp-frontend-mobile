@@ -1,8 +1,8 @@
 import 'package:quadrapp_mobile/app/mocks/mock_world.dart';
 
 /// Ocupación de [lot] con el formato exacto de docs/07 (`GET
-/// /parking-lots/{lotId}/occupancy`). Con [detailed] `false` es la sección
-/// `occupancy` de `GET /mobile/home` (sin zonas ni espacios).
+/// /parking-lots/{parkingLotId}/occupancy`). Con [detailed] `false` no trae
+/// zonas ni espacios.
 Map<String, Object?> mockOccupancyJson(
   MockWorld world,
   MockLot lot, {
