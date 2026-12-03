@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:quadrapp_mobile/core/error/failure.dart';
+import 'package:quadrapp_mobile/core/network/forbidden_exception.dart';
 import 'package:quadrapp_mobile/core/network/parse_exception.dart';
 import 'package:quadrapp_mobile/core/network/problem_details.dart';
 import 'package:quadrapp_mobile/core/result/result.dart';
@@ -67,6 +68,7 @@ Failure failureFromError(Object error) {
   return switch (error) {
     DioException() => failureFromDio(error),
     ParseException(:final message) => ParseFailure(message),
+    ForbiddenException(:final message) => ForbiddenFailure(message),
     CheckedFromJsonException(:final message) => ParseFailure(message),
     TypeError() || FormatException() => ParseFailure(error.toString()),
     SocketException() => const NetworkFailure(),

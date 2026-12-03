@@ -130,6 +130,7 @@
   "iam_errorEmailFormat": "El formato del correo no es válido. Revísalo e inténtalo de nuevo.",
   "iam_errorNetwork": "Sin conexión. Revisa tu conexión e inténtalo de nuevo.",
   "iam_errorGeneric": "Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento.",
+  "iam_errorAccountNotSupported": "Esta cuenta no tiene acceso a la aplicación móvil.",
   "iam_retry": "Reintentar",
   "iam_sessionExpired": "Tu sesión venció. Inicia sesión de nuevo para continuar.",
   "iam_verifyTitle": "Verifica tu correo",

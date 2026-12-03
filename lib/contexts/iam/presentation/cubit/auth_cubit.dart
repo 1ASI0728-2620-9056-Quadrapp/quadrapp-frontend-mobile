@@ -19,8 +19,8 @@ final class AuthUnknown extends AuthState {
   const AuthUnknown();
 }
 
-/// Hay una sesión vigente (con cualquier rol: la app siempre muestra la
-/// experiencia de conductor).
+/// Hay una sesión vigente con un rol de la app (conductor, operador o
+/// administrador); el router elige la vista según el rol.
 final class Authenticated extends AuthState {
   const Authenticated(this.session);
 

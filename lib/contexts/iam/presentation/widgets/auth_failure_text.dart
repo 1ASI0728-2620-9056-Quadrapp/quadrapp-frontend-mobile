@@ -27,6 +27,10 @@ AuthFailureText verifyFailureText(AppLocalizations l10n, Failure failure) =>
         message: l10n.iam_errorCodeInvalid,
         canRetry: false,
       ),
+      ForbiddenFailure() => (
+        message: l10n.iam_errorAccountNotSupported,
+        canRetry: false,
+      ),
       ValidationFailure() => (
         message: l10n.iam_errorCodeIncomplete,
         canRetry: false,

@@ -32,7 +32,7 @@ class SignInWithOtpParams extends Equatable {
 /// - 401: el código es incorrecto, venció o agotó sus intentos
 ///   (`UnauthorizedFailure`); la app pide uno nuevo.
 /// - Con un código válido, guarda el refresh token (almacén seguro) y el
-///   usuario, y deja el access token solo en memoria. Se acepta cualquier rol.
+///   usuario, y deja el access token solo en memoria. Solo llegan roles de la app: el datasource rechaza los demás.
 class SignInWithOtp implements UseCase<Session, SignInWithOtpParams> {
   const SignInWithOtp({
     required this._auth,
