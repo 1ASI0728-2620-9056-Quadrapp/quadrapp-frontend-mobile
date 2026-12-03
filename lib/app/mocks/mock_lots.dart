@@ -11,11 +11,15 @@ class MockSpace {
     required this.posY,
     required this.status,
     this.unknownReason,
+    this.type = 'STANDARD',
   });
 
   final int id;
   final int levelId;
-  final String label;
+
+  /// Mutables: la publicación de la distribución puede cambiarlos (US17).
+  String label;
+  String type;
   final double posX;
   final double posY;
   String status;
@@ -101,6 +105,9 @@ class MockLot {
     this.saturationThresholdPct = 90,
     this.flow,
     this.consoleUnavailable = const [],
+    this.accesses = const [],
+    this.opensAt,
+    this.closesAt,
   });
 
   final int id;
@@ -111,13 +118,21 @@ class MockLot {
   final double? latitude;
   final double? longitude;
 
-  /// 0 = sin distribución publicada (US04 esc. 2).
-  final int layoutVersion;
+  /// 0 = sin distribución publicada (US04 esc. 2). Sube al publicar (US17).
+  int layoutVersion;
   final List<MockZone> zones;
   final int staleAfterSeconds;
 
-  /// `saturation_threshold_pct` de docs/06.
-  final int saturationThresholdPct;
+  /// `saturation_threshold_pct` de docs/06. Cambia con `PATCH
+  /// /parking-lots/{lotId}` (US19).
+  int saturationThresholdPct;
+
+  /// `opens_at` y `closes_at` de docs/06 (`HH:mm`); `null` sin horario.
+  String? opensAt;
+  String? closesAt;
+
+  /// Los accesos vehiculares del estacionamiento (US19).
+  final List<MockAccess> accesses;
   final MockForecastSeed forecast;
 
   /// Flujo de entradas y salidas del periodo; `null` sin conteo habilitado.

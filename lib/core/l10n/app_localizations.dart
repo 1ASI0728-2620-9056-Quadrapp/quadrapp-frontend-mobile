@@ -878,59 +878,11 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get nav_settings;
 
-  /// Bottom bar (operations): the shift console.
-  ///
-  /// In en, this message translates to:
-  /// **'Shift'**
-  String get nav_shift;
-
-  /// Bottom bar (operations): the parking lots.
-  ///
-  /// In en, this message translates to:
-  /// **'Lots'**
-  String get nav_lots;
-
   /// Bottom bar (operations): sensors and gateways.
   ///
   /// In en, this message translates to:
   /// **'Devices'**
   String get nav_devices;
-
-  /// Placeholder title of the Shift tab.
-  ///
-  /// In en, this message translates to:
-  /// **'Shift console coming soon'**
-  String get ops_shiftSoonTitle;
-
-  /// Placeholder message of the Shift tab.
-  ///
-  /// In en, this message translates to:
-  /// **'Soon you\'ll see capacity, flow and the expected saturation of your lot.'**
-  String get ops_shiftSoonMessage;
-
-  /// Placeholder title of the Lots tab.
-  ///
-  /// In en, this message translates to:
-  /// **'Lots overview coming soon'**
-  String get ops_lotsSoonTitle;
-
-  /// Placeholder message of the Lots tab.
-  ///
-  /// In en, this message translates to:
-  /// **'Soon you\'ll see every lot with its occupancy and status.'**
-  String get ops_lotsSoonMessage;
-
-  /// Placeholder title of the Devices tab.
-  ///
-  /// In en, this message translates to:
-  /// **'Devices coming soon'**
-  String get ops_devicesSoonTitle;
-
-  /// Placeholder message of the Devices tab.
-  ///
-  /// In en, this message translates to:
-  /// **'Soon you\'ll see the health of every sensor and gateway.'**
-  String get ops_devicesSoonMessage;
 
   /// Chip text when no campus is chosen yet.
   ///
@@ -1591,12 +1543,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No data'**
   String get space_unknown;
-
-  /// Honest note under the account card.
-  ///
-  /// In en, this message translates to:
-  /// **'More settings, like alerts and language, arrive in a later update.'**
-  String get settings_moreSoon;
 
   /// Label of the account role.
   ///
@@ -3005,6 +2951,2770 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your arrival time was just updated'**
   String get eta_updatedNow;
+
+  /// Title of the language setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settings_language;
+
+  /// Name of English, always written in English.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get settings_languageEnglish;
+
+  /// Name of Spanish, always written in Spanish.
+  ///
+  /// In en, this message translates to:
+  /// **'Español'**
+  String get settings_languageSpanish;
+
+  /// Help under the language choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies right away and stays on this phone, even after you sign out.'**
+  String get settings_languageHelp;
+
+  /// Title of the map card on Home.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting there'**
+  String get map_title;
+
+  /// Screen reader hint of the map card.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the map full screen'**
+  String get map_openHint;
+
+  /// Screen reader label of the map with the campus only.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of {lot}'**
+  String map_semanticsLot(String lot);
+
+  /// Screen reader label of the map with the route.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of the route from your location to {lot}'**
+  String map_semanticsRoute(String lot);
+
+  /// Privacy note under the map without the driver's location.
+  ///
+  /// In en, this message translates to:
+  /// **'Map by Google. It only shows your campus: your location isn\'t used.'**
+  String get map_noteLot;
+
+  /// Privacy note under the map with the route from the driver's location.
+  ///
+  /// In en, this message translates to:
+  /// **'Map by Google. To draw the route, Google gets your approximate location (about 100 m). Quadrapp never receives it.'**
+  String get map_noteLocation;
+
+  /// Shown instead of the map without connection.
+  ///
+  /// In en, this message translates to:
+  /// **'The map isn\'t available right now.'**
+  String get map_unavailable;
+
+  /// Privacy line when the Home map shows the route from the driver's location.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadrapp receives only arrival minutes. Your approximate location goes to Google to draw the map.'**
+  String get home_privacyLineMap;
+
+  /// Heading of the Operations shift console (US29).
+  ///
+  /// In en, this message translates to:
+  /// **'Shift operations'**
+  String get shift_title;
+
+  /// Title of the capacity card.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity · {count} spaces'**
+  String shift_capacityTitle(int count);
+
+  /// Free spaces KPI label.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get shift_free;
+
+  /// Occupied spaces KPI label.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupied'**
+  String get shift_occupied;
+
+  /// Unknown spaces KPI label (never free).
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get shift_unknown;
+
+  /// Occupancy without unknown spaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% occupied · unknown spaces never count as free'**
+  String shift_occupancyLine(int pct);
+
+  /// Capacity card when no space has data.
+  ///
+  /// In en, this message translates to:
+  /// **'No space is reporting right now · unknown spaces never count as free'**
+  String get shift_occupancyNoData;
+
+  /// Freshness of the shift data; age is already 'X s ago'.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {age}'**
+  String shift_updated(String age);
+
+  /// Title of the saturation card (US29 sc. 2).
+  ///
+  /// In en, this message translates to:
+  /// **'Expected saturation'**
+  String get shift_saturationTitle;
+
+  /// Expected saturation moment.
+  ///
+  /// In en, this message translates to:
+  /// **'Reaches {pct}% at {time}'**
+  String shift_saturationAt(int pct, String time);
+
+  /// Minutes until expected saturation, with advice.
+  ///
+  /// In en, this message translates to:
+  /// **'In {minutes} min · plan the flow at the accesses before the peak.'**
+  String shift_saturationIn(int minutes);
+
+  /// Expected saturation is now or past.
+  ///
+  /// In en, this message translates to:
+  /// **'Imminent · plan the flow at the accesses now.'**
+  String get shift_saturationSoon;
+
+  /// Forecast does not expect saturation.
+  ///
+  /// In en, this message translates to:
+  /// **'No saturation expected for now'**
+  String get shift_saturationNone;
+
+  /// Partial response: forecast missing (TS17 sc. 3).
+  ///
+  /// In en, this message translates to:
+  /// **'The forecast isn\'t available right now. The current status is still up to date.'**
+  String get shift_saturationUnavailable;
+
+  /// Title of the device alerts card.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get shift_alertsTitle;
+
+  /// Link to the Devices tab.
+  ///
+  /// In en, this message translates to:
+  /// **'See devices'**
+  String get shift_alertsSeeDevices;
+
+  /// An unreachable gateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Gateway {id} offline'**
+  String shift_alertGatewayDown(String id);
+
+  /// Gateway alert detail; age is 'X min ago'.
+  ///
+  /// In en, this message translates to:
+  /// **'Its sensors report no data · last signal {age}'**
+  String shift_alertGatewaySeen(String age);
+
+  /// Gateway alert detail when it never reported.
+  ///
+  /// In en, this message translates to:
+  /// **'Its sensors report no data · never reported'**
+  String get shift_alertGatewayNever;
+
+  /// Unreachable space or pass sensors.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sensor offline} other{{count} sensors offline}}'**
+  String shift_alertSensorsDown(int count);
+
+  /// Detail of unreachable sensors.
+  ///
+  /// In en, this message translates to:
+  /// **'Their spaces show as unknown'**
+  String get shift_alertSensorsDownHint;
+
+  /// Low battery sensors.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sensor with low battery} other{{count} sensors with low battery}}'**
+  String shift_alertLowBattery(int count);
+
+  /// Detail of low battery sensors.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule their maintenance'**
+  String get shift_alertLowBatteryHint;
+
+  /// No device needs attention.
+  ///
+  /// In en, this message translates to:
+  /// **'All devices are reporting normally'**
+  String get shift_alertsNone;
+
+  /// Device health missing.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t read the device health. Pull down to retry.'**
+  String get shift_alertsUnavailable;
+
+  /// Title of the flow card.
+  ///
+  /// In en, this message translates to:
+  /// **'Flow · last {minutes} min'**
+  String shift_flowTitle(int minutes);
+
+  /// Entries and exits in the window.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries {entries} · Exits {exits}'**
+  String shift_flowDetail(int entries, int exits);
+
+  /// Screen reader text for the net flow.
+  ///
+  /// In en, this message translates to:
+  /// **'Net balance {value}'**
+  String shift_flowNet(String value);
+
+  /// Lot without flow counting.
+  ///
+  /// In en, this message translates to:
+  /// **'The accesses don\'t count entries or exits'**
+  String get shift_flowNone;
+
+  /// Partial response: flow missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The flow isn\'t available right now'**
+  String get shift_flowUnavailable;
+
+  /// Recoverable error title.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the shift console'**
+  String get shift_errorTitle;
+
+  /// 403 from the server (TS17 sc. 2).
+  ///
+  /// In en, this message translates to:
+  /// **'Your account doesn\'t have access to this console.'**
+  String get shift_forbidden;
+
+  /// 404: no published layout.
+  ///
+  /// In en, this message translates to:
+  /// **'This lot has no published layout yet'**
+  String get shift_noLayoutTitle;
+
+  /// How to fix a lot without layout.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish it from the web console to see its operation here.'**
+  String get shift_noLayoutMessage;
+
+  /// Lot prompt in Operations.
+  ///
+  /// In en, this message translates to:
+  /// **'Which parking lot do you run?'**
+  String get shift_promptTitle;
+
+  /// Lot prompt message in Operations.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose it to see its operation live.'**
+  String get shift_promptMessage;
+
+  /// Screen reader text while loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the shift console'**
+  String get shift_loading;
+
+  /// Operations tab: vehicle accesses.
+  ///
+  /// In en, this message translates to:
+  /// **'Gates'**
+  String get nav_accesses;
+
+  /// Operations tab: analytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get nav_analytics;
+
+  /// Operations tab: university administration.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get nav_more;
+
+  /// Heading of the Operations zones tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking lots'**
+  String get lots_title;
+
+  /// Lot, that it is free and how many zones.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · free parking · {count, plural, =1{1 zone} other{{count} zones}}'**
+  String lots_subtitle(String name, int count);
+
+  /// Zone filter: all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get lots_filterAll;
+
+  /// Zone filter: zones without unknown spaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Operating'**
+  String get lots_filterOk;
+
+  /// Zone filter: zones with unknown spaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Attention'**
+  String get lots_filterAttention;
+
+  /// Zone occupancy without unknown spaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% occupied'**
+  String lots_zoneOccupied(int pct);
+
+  /// Zone without any space reporting.
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get lots_zoneNoData;
+
+  /// Zone counts.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} spaces · {free} free · {occupied} occupied · {unknown} unknown'**
+  String lots_zoneCounts(int total, int free, int occupied, int unknown);
+
+  /// Zone without unknown spaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Operating'**
+  String get lots_zoneOk;
+
+  /// Zone with unknown spaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Attention · 1 unknown space} other{Attention · {count} unknown spaces}}'**
+  String lots_zoneAttention(int count);
+
+  /// Screen reader hint of a zone card.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows its spaces below'**
+  String get lots_zoneHint;
+
+  /// Filter hides every zone.
+  ///
+  /// In en, this message translates to:
+  /// **'No zone matches this filter'**
+  String get lots_emptyFilter;
+
+  /// Published layout without zones.
+  ///
+  /// In en, this message translates to:
+  /// **'This parking lot doesn\'t have zones yet'**
+  String get lots_noZones;
+
+  /// Title of the spaces card.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaces · {zone}'**
+  String lots_spacesTitle(String zone);
+
+  /// Opens the zone with every space.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count}'**
+  String lots_spacesSeeAll(int count);
+
+  /// Space filter: all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get lots_spacesAll;
+
+  /// Unknown space state (never free).
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get lots_spaceUnknown;
+
+  /// Note under the spaces grid.
+  ///
+  /// In en, this message translates to:
+  /// **'An unknown space doesn\'t mean it\'s available.'**
+  String get lots_spacesUnknownNote;
+
+  /// Space filter shows nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No spaces in this state'**
+  String get lots_spacesEmpty;
+
+  /// Spaces not shown in the grid.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String lots_spacesMore(int count);
+
+  /// Opens the layout editor (admin only).
+  ///
+  /// In en, this message translates to:
+  /// **'Manage zones and spaces'**
+  String get lots_manage;
+
+  /// Layout editor title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit layout'**
+  String get layout_title;
+
+  /// Layout editor subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{lot} · zones and spaces'**
+  String layout_subtitle(String lot);
+
+  /// Chip: there are unpublished changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft · version {version}'**
+  String layout_draftChip(int version);
+
+  /// Chip: no changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} published'**
+  String layout_publishedChip(int version);
+
+  /// Chip: lot without layout.
+  ///
+  /// In en, this message translates to:
+  /// **'No published layout'**
+  String get layout_noLayoutChip;
+
+  /// Undo the last draft change.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get layout_undo;
+
+  /// Snackbar after undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Last change undone'**
+  String get layout_undone;
+
+  /// Plan card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking plan'**
+  String get layout_planTitle;
+
+  /// Plan hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a zone to see its spaces, and a space to edit it.'**
+  String get layout_planHint;
+
+  /// Plan without zones.
+  ///
+  /// In en, this message translates to:
+  /// **'No zones yet. Add the first one to start.'**
+  String get layout_planEmpty;
+
+  /// Spaces of a zone in the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 space} other{{count} spaces}}'**
+  String layout_zoneSpaces(int count);
+
+  /// Badge of a draft zone.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get layout_zoneNew;
+
+  /// Screen reader: selected zone.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get layout_zoneSelected;
+
+  /// Title above the space chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaces in {zone}'**
+  String layout_spacesOf(String zone);
+
+  /// Shows every space chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count}'**
+  String layout_showAll(int count);
+
+  /// Selected space card title.
+  ///
+  /// In en, this message translates to:
+  /// **'{zone} · {label}'**
+  String layout_spaceTitle(String zone, String label);
+
+  /// Space type.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get layout_typeStandard;
+
+  /// Space type.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessible'**
+  String get layout_typeAccessible;
+
+  /// Selected space type line.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard space'**
+  String get layout_spaceStandard;
+
+  /// Selected space type line.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessible space'**
+  String get layout_spaceAccessible;
+
+  /// Selected space state.
+  ///
+  /// In en, this message translates to:
+  /// **'enabled'**
+  String get layout_spaceEnabled;
+
+  /// Selected space state.
+  ///
+  /// In en, this message translates to:
+  /// **'disabled when published'**
+  String get layout_spaceDisabled;
+
+  /// Selected space is a draft space.
+  ///
+  /// In en, this message translates to:
+  /// **'new'**
+  String get layout_spaceNew;
+
+  /// Selected space was edited in the draft.
+  ///
+  /// In en, this message translates to:
+  /// **'edited'**
+  String get layout_spaceEdited;
+
+  /// Opens the edit space sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get layout_editData;
+
+  /// Disables the selected space.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable space'**
+  String get layout_disable;
+
+  /// Reverts a disable before publishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable again'**
+  String get layout_enable;
+
+  /// No space selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a space in the plan to edit or disable it.'**
+  String get layout_noSpaceSelected;
+
+  /// Publish card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish layout'**
+  String get layout_publishTitle;
+
+  /// Zones count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 zone} other{{count} zones}}'**
+  String layout_zonesCount(int count);
+
+  /// Publish card with changes.
+  ///
+  /// In en, this message translates to:
+  /// **'{zones} · {spaces}. No validation errors. Changes apply when you publish.'**
+  String layout_publishReady(String zones, String spaces);
+
+  /// Publish card without changes.
+  ///
+  /// In en, this message translates to:
+  /// **'{zones} · {spaces}. No changes to publish yet.'**
+  String layout_publishNothing(String zones, String spaces);
+
+  /// Publish button.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish version {version}'**
+  String layout_publishAction(int version);
+
+  /// Publish button while sending.
+  ///
+  /// In en, this message translates to:
+  /// **'Publishing…'**
+  String get layout_publishing;
+
+  /// Publish dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish version {version}?'**
+  String layout_publishDialogTitle(int version);
+
+  /// Publish dialog message.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes apply to the whole parking lot.'**
+  String get layout_publishDialogMessage;
+
+  /// Publish summary row.
+  ///
+  /// In en, this message translates to:
+  /// **'Zones'**
+  String get layout_rowZones;
+
+  /// Publish summary row.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaces'**
+  String get layout_rowSpaces;
+
+  /// Publish summary row.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get layout_rowDisabled;
+
+  /// Summary value without changes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} · no changes'**
+  String layout_rowNoChanges(int count);
+
+  /// Publish dialog note.
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers will see the new layout on their next update.'**
+  String get layout_publishDialogNote;
+
+  /// Publish dialog cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get layout_keepEditing;
+
+  /// Publish dialog confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get layout_publishConfirm;
+
+  /// Snackbar after publishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} published'**
+  String layout_published(int version);
+
+  /// Publish 409: base version changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone published a newer version. Discard your draft and make the changes again.'**
+  String get layout_conflict;
+
+  /// Discards the draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard draft'**
+  String get layout_discard;
+
+  /// Stored draft no longer matches.
+  ///
+  /// In en, this message translates to:
+  /// **'The layout changed in the meantime: your previous draft was discarded.'**
+  String get layout_draftDiscarded;
+
+  /// Publish 403.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a university administrator can edit the layout.'**
+  String get layout_forbidden;
+
+  /// Publish failed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t publish. Check your connection and try again.'**
+  String get layout_publishError;
+
+  /// Draft could not be stored.
+  ///
+  /// In en, this message translates to:
+  /// **'The change was applied but couldn\'t be saved on this phone.'**
+  String get layout_saveFailed;
+
+  /// Screen reader while loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the layout'**
+  String get layout_loading;
+
+  /// Load error title.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the layout'**
+  String get layout_errorTitle;
+
+  /// Disable dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable {label}?'**
+  String layout_disableTitle(String label);
+
+  /// Disable dialog message.
+  ///
+  /// In en, this message translates to:
+  /// **'It will stop counting toward the capacity of {zone} ({before} → {after} spaces). The change applies when you publish version {version} and you can revert it before.'**
+  String layout_disableMessage(String zone, int before, int after, int version);
+
+  /// Disable dialog confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable'**
+  String get layout_disableConfirm;
+
+  /// Cancel a sheet or dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get layout_cancel;
+
+  /// Close a sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get layout_close;
+
+  /// Add zone button and sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add zone'**
+  String get layout_addZone;
+
+  /// Add space button and sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add space'**
+  String get layout_addSpace;
+
+  /// Edit space sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit space'**
+  String get layout_editSpaceTitle;
+
+  /// Sheet subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to draft version {version} and applied when you publish.'**
+  String layout_sheetSubtitle(int version);
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone name *'**
+  String get layout_zoneName;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get layout_level;
+
+  /// Field help.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps locate the zone in buildings with several levels.'**
+  String get layout_levelHelp;
+
+  /// Level option.
+  ///
+  /// In en, this message translates to:
+  /// **'Surface'**
+  String get layout_levelSurface;
+
+  /// Level option.
+  ///
+  /// In en, this message translates to:
+  /// **'Basement {n}'**
+  String layout_levelBasement(int n);
+
+  /// Level option.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor {n}'**
+  String layout_levelFloor(int n);
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial spaces'**
+  String get layout_initialSpaces;
+
+  /// Field help.
+  ///
+  /// In en, this message translates to:
+  /// **'From 1 to 200. Codes are created from the zone name.'**
+  String get layout_initialSpacesHelp;
+
+  /// Add zone note.
+  ///
+  /// In en, this message translates to:
+  /// **'New spaces show as unknown until the platform links their sensors. They never count as free.'**
+  String get layout_addZoneNote;
+
+  /// Add zone confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to draft'**
+  String get layout_addToDraft;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone *'**
+  String get layout_zoneField;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Level *'**
+  String get layout_levelField;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Space code *'**
+  String get layout_label;
+
+  /// Field help.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be unique in the parking lot. Suggested: {label}.'**
+  String layout_labelHelp(String label);
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Space type'**
+  String get layout_type;
+
+  /// Switch title.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get layout_enabledTitle;
+
+  /// Switch help.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts toward capacity as soon as it is published.'**
+  String get layout_enabledHelp;
+
+  /// Add space note.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a linked sensor it shows as unknown, never as free.'**
+  String get layout_addSpaceNote;
+
+  /// Edit space confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get layout_saveSpace;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the zone name.'**
+  String get layout_errorZoneName;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use up to 60 characters.'**
+  String get layout_errorZoneNameLong;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'There is already a zone with that name.'**
+  String get layout_errorZoneTaken;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose between 1 and 200 spaces.'**
+  String get layout_errorSpaces;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a zone.'**
+  String get layout_errorZone;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a level.'**
+  String get layout_errorLevel;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the space code.'**
+  String get layout_errorLabel;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use up to 20 characters.'**
+  String get layout_errorLabelLong;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'That code already exists in the parking lot.'**
+  String get layout_errorLabelTaken;
+
+  /// Validation fallback.
+  ///
+  /// In en, this message translates to:
+  /// **'The change couldn\'t be applied.'**
+  String get layout_errorGeneric;
+
+  /// Gates screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle gates'**
+  String get accesses_title;
+
+  /// Lot and number of gates.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {count, plural, =0{no gates} =1{1 gate} other{{count} gates}}'**
+  String accesses_subtitle(String name, int count);
+
+  /// Segment: live flow.
+  ///
+  /// In en, this message translates to:
+  /// **'Live flow'**
+  String get accesses_tabFlow;
+
+  /// Segment: settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get accesses_tabSettings;
+
+  /// Screen reader text while loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading gates…'**
+  String get accesses_loading;
+
+  /// Error title.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the gates'**
+  String get accesses_errorTitle;
+
+  /// 403.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account doesn\'t have access to the gates.'**
+  String get accesses_forbidden;
+
+  /// Flow card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {minutes} minutes'**
+  String accesses_flowTitle(int minutes);
+
+  /// Net flow (entries minus exits), e.g. +3.
+  ///
+  /// In en, this message translates to:
+  /// **'Net {value}'**
+  String accesses_net(String value);
+
+  /// Screen reader text for the net flow.
+  ///
+  /// In en, this message translates to:
+  /// **'Net balance {value}: entries minus exits'**
+  String accesses_netSpoken(String value);
+
+  /// Entries tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries'**
+  String get accesses_entries;
+
+  /// Exits tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Exits'**
+  String get accesses_exits;
+
+  /// Label under the last bar (current minute).
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · now'**
+  String accesses_chartNow(String time);
+
+  /// Screen reader summary of the per-minute chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Movements per minute from {from} to {to}. Busiest minute: {max} at {time}.'**
+  String accesses_chartSpoken(String from, String to, int max, String time);
+
+  /// No flow counting.
+  ///
+  /// In en, this message translates to:
+  /// **'No gate in this parking lot counts entries and exits.'**
+  String get accesses_flowNone;
+
+  /// Partial response: flow missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The flow isn\'t available right now.'**
+  String get accesses_flowUnavailable;
+
+  /// Gates list title.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking lot gates'**
+  String get accesses_listTitle;
+
+  /// Lot without gates.
+  ///
+  /// In en, this message translates to:
+  /// **'No gates yet'**
+  String get accesses_emptyTitle;
+
+  /// Lot without gates.
+  ///
+  /// In en, this message translates to:
+  /// **'This parking lot has no registered gates yet.'**
+  String get accesses_emptyMessage;
+
+  /// Entries of a gate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry} other{{count} entries}}'**
+  String accesses_entriesCount(int count);
+
+  /// Exits of a gate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 exit} other{{count} exits}}'**
+  String accesses_exitsCount(int count);
+
+  /// Gate whose sensor isn't reporting.
+  ///
+  /// In en, this message translates to:
+  /// **'No current data'**
+  String get accesses_noCurrentData;
+
+  /// Gate status.
+  ///
+  /// In en, this message translates to:
+  /// **'Operational'**
+  String get accesses_statusOperational;
+
+  /// Gate status.
+  ///
+  /// In en, this message translates to:
+  /// **'No signal'**
+  String get accesses_statusUnreachable;
+
+  /// Gate status.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counting'**
+  String get accesses_statusNotCounting;
+
+  /// Gate type.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry only'**
+  String get accesses_typeEntry;
+
+  /// Gate type.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit only'**
+  String get accesses_typeExit;
+
+  /// Gate type.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry and exit'**
+  String get accesses_typeBoth;
+
+  /// Flow counting enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts entries and exits with a directional sensor'**
+  String get accesses_countingOn;
+
+  /// Flow counting disabled (US19 sc. 3).
+  ///
+  /// In en, this message translates to:
+  /// **'Doesn\'t count flow: it needs a sensor that tells the direction'**
+  String get accesses_countingOff;
+
+  /// Settings tab: gates.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered gates'**
+  String get accesses_setupTitle;
+
+  /// Settings card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Lot settings'**
+  String get accesses_settingsTitle;
+
+  /// Edit settings link.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get accesses_edit;
+
+  /// Screen reader label of the edit link.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the parking lot settings'**
+  String get accesses_editSpoken;
+
+  /// Tag for operators.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only'**
+  String get accesses_readOnly;
+
+  /// Settings row.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get accesses_schedule;
+
+  /// Opening hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{opens}–{closes}'**
+  String accesses_scheduleValue(String opens, String closes);
+
+  /// Lot without opening hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get accesses_noSchedule;
+
+  /// Settings row.
+  ///
+  /// In en, this message translates to:
+  /// **'Pricing'**
+  String get accesses_mode;
+
+  /// Parking is always free.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get accesses_free;
+
+  /// Settings row.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupancy alert'**
+  String get accesses_threshold;
+
+  /// A percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String accesses_percent(int value);
+
+  /// Settings card note.
+  ///
+  /// In en, this message translates to:
+  /// **'These settings only affect this parking lot.'**
+  String get accesses_settingsNote;
+
+  /// Settings card note for operators.
+  ///
+  /// In en, this message translates to:
+  /// **'Only an administrator can change these settings.'**
+  String get accesses_readOnlyNote;
+
+  /// Settings sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking lot settings'**
+  String get accesses_sheetTitle;
+
+  /// Settings sheet subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Only affects {name}.'**
+  String accesses_sheetSubtitle(String name);
+
+  /// Time field.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening *'**
+  String get accesses_opensAt;
+
+  /// Time field.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing *'**
+  String get accesses_closesAt;
+
+  /// Time field without a value.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get accesses_pickTime;
+
+  /// Locked pricing field help.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed by policy: parking is free.'**
+  String get accesses_modeHelp;
+
+  /// Slider description.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert the shift when it goes over'**
+  String get accesses_thresholdHelp;
+
+  /// Slider help.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get a shift alert when occupancy goes over this value.'**
+  String get accesses_thresholdNote;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the opening and the closing time.'**
+  String get accesses_errorSchedule;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing must be after opening.'**
+  String get accesses_errorClosesBefore;
+
+  /// Primary button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get accesses_save;
+
+  /// Loading label.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get accesses_saving;
+
+  /// Snackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings saved'**
+  String get accesses_saved;
+
+  /// 403 when saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Only an administrator can change these settings.'**
+  String get accesses_saveForbidden;
+
+  /// 400 when saving.
+  ///
+  /// In en, this message translates to:
+  /// **'The server didn\'t accept these settings. Check them and try again.'**
+  String get accesses_saveInvalid;
+
+  /// Generic save error.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t save. Try again in a moment.'**
+  String get accesses_saveError;
+
+  /// Gate without flow counting (US19 sc. 3).
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a directional sensor'**
+  String get accesses_needsDirectional;
+
+  /// Analytics heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics and accuracy'**
+  String get analytics_title;
+
+  /// Lot and evaluated period.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {phrase}'**
+  String analytics_subtitle(String name, String phrase);
+
+  /// Subtitle phrase.
+  ///
+  /// In en, this message translates to:
+  /// **'today\'s evaluation'**
+  String get analytics_evaluationToday;
+
+  /// Subtitle phrase.
+  ///
+  /// In en, this message translates to:
+  /// **'evaluation of the last {days} days'**
+  String analytics_evaluationDays(int days);
+
+  /// Screen reader text while loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading analytics…'**
+  String get analytics_loading;
+
+  /// Error title.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the analytics'**
+  String get analytics_errorTitle;
+
+  /// 403 message.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role doesn\'t have access to analytics.'**
+  String get analytics_forbidden;
+
+  /// Partial response banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of the analytics didn\'t load. Showing what arrived.'**
+  String get analytics_partial;
+
+  /// Period segment.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get analytics_periodToday;
+
+  /// Period segment.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get analytics_period7;
+
+  /// Period segment.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get analytics_period30;
+
+  /// No zone filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole parking lot'**
+  String get analytics_wholeLot;
+
+  /// Occupancy card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupancy · {scope}'**
+  String analytics_occupancyTitle(String scope);
+
+  /// Button that opens the zone filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone'**
+  String get analytics_filterZone;
+
+  /// Occupancy missing.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the occupancy for this period.'**
+  String get analytics_occupancyUnavailable;
+
+  /// US21 sc. 3.
+  ///
+  /// In en, this message translates to:
+  /// **'No records in this period'**
+  String get analytics_noRecordsTitle;
+
+  /// US21 sc. 3.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s no occupancy data for these dates yet. Try another period.'**
+  String get analytics_noRecordsMessage;
+
+  /// US21 sc. 3 with a zone.
+  ///
+  /// In en, this message translates to:
+  /// **'This zone has no records for these dates. Try another period or the whole parking lot.'**
+  String get analytics_noRecordsZoneMessage;
+
+  /// How recent the history is.
+  ///
+  /// In en, this message translates to:
+  /// **'Data up to {time}'**
+  String analytics_dataUntil(String time);
+
+  /// Screen reader summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s occupancy chart: it started at {first}%, it\'s at {latest}% now, highest {peak}% at {peakTime}.'**
+  String analytics_chartSpokenHourly(
+    int first,
+    int latest,
+    int peak,
+    String peakTime,
+  );
+
+  /// Screen reader summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily occupancy chart: average {average}%, highest {peak}% on {peakDay}.'**
+  String analytics_chartSpokenDaily(int average, int peak, String peakDay);
+
+  /// Screen reader summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast: {pct}% at {time}.'**
+  String analytics_chartSpokenForecast(int pct, String time);
+
+  /// Legend.
+  ///
+  /// In en, this message translates to:
+  /// **'Observed'**
+  String get analytics_legendObserved;
+
+  /// Legend.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily average'**
+  String get analytics_legendDailyAverage;
+
+  /// Legend.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast'**
+  String get analytics_legendForecast;
+
+  /// Legend: the lot occupancy alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert {pct}%'**
+  String analytics_legendThreshold(int pct);
+
+  /// Forecast missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The forecast isn\'t available right now.'**
+  String get analytics_forecastUnavailable;
+
+  /// Forecast risk window.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk: over {threshold}% · {window} · confidence {confidence}% · forecast from {generated}'**
+  String analytics_risk(
+    int threshold,
+    String window,
+    int confidence,
+    String generated,
+  );
+
+  /// No forecast risk.
+  ///
+  /// In en, this message translates to:
+  /// **'No risk of going over {threshold}% in the next hour.'**
+  String analytics_noRisk(int threshold);
+
+  /// Daily chart summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Average {average}% · highest {peak}% on {day}'**
+  String analytics_dailySummary(int average, int peak, String day);
+
+  /// Peaks missing.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find the peak hours.'**
+  String get analytics_peaksUnavailable;
+
+  /// US22 sc. 3.
+  ///
+  /// In en, this message translates to:
+  /// **'There isn\'t enough history yet to find the peak hours.'**
+  String get analytics_peaksInsufficient;
+
+  /// US22 sc. 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak hours: {list}'**
+  String analytics_peaks(String list);
+
+  /// A peak window.
+  ///
+  /// In en, this message translates to:
+  /// **'{window} ({pct}% on average)'**
+  String analytics_peakWindow(String window, int pct);
+
+  /// Accuracy card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast accuracy'**
+  String get analytics_accuracyTitle;
+
+  /// Accuracy missing.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the forecast accuracy.'**
+  String get analytics_accuracyUnavailable;
+
+  /// US34 sc. 3.
+  ///
+  /// In en, this message translates to:
+  /// **'This period doesn\'t allow calculating the accuracy: there aren\'t enough forecasts and observed occupancy.'**
+  String get analytics_accuracyNotComputable;
+
+  /// Accuracy card subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluation · {period} · model {version}'**
+  String analytics_accuracySubtitle(String period, String version);
+
+  /// Under the overall percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'overall'**
+  String get analytics_global;
+
+  /// Screen reader text.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% of forecasts within the margin overall'**
+  String analytics_globalSpoken(int pct);
+
+  /// Accuracy explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of forecasts within the configured margin, by horizon.'**
+  String get analytics_accuracyHelp;
+
+  /// US34 sc. 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean absolute error: {value} points'**
+  String analytics_maeGlobal(String value);
+
+  /// US34 sc. 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous model {version}: {pct}% ({diff} points now)'**
+  String analytics_previousModel(String version, int pct, String diff);
+
+  /// Forecast horizon.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String analytics_horizon(int minutes);
+
+  /// Horizon without accuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data'**
+  String get analytics_horizonNotComputable;
+
+  /// Horizon mean absolute error.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean error {value} pts'**
+  String analytics_mae(String value);
+
+  /// Screen reader text.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {pct}% within the margin'**
+  String analytics_horizonSpoken(String label, int pct);
+
+  /// Screen reader warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Below 80%'**
+  String get analytics_belowGood;
+
+  /// Zone sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by zone'**
+  String get analytics_zoneSheetTitle;
+
+  /// Zone sheet subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The chart shows only that zone. Peak hours and accuracy are for the whole parking lot.'**
+  String get analytics_zoneSheetSubtitle;
+
+  /// Opens the export sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Export report'**
+  String get analytics_exportOpen;
+
+  /// Export sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Export report'**
+  String get analytics_exportTitle;
+
+  /// Export sheet subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics and accuracy · {name}'**
+  String analytics_exportSubtitle(String name);
+
+  /// Export field.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get analytics_exportPeriod;
+
+  /// Custom period.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get analytics_custom;
+
+  /// Chosen custom range.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} to {to}'**
+  String analytics_customRange(String from, String to);
+
+  /// Export field.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get analytics_exportContent;
+
+  /// Report section.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupancy and forecast'**
+  String get analytics_sectionOccupancy;
+
+  /// Report section.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast accuracy'**
+  String get analytics_sectionAccuracy;
+
+  /// Report section.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts in the period'**
+  String get analytics_sectionAlerts;
+
+  /// Export validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one content.'**
+  String get analytics_exportNoContent;
+
+  /// Export field.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get analytics_exportFormat;
+
+  /// Format.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get analytics_pdf;
+
+  /// Format.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV'**
+  String get analytics_csv;
+
+  /// Export note.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll email the file to your institutional address.'**
+  String get analytics_exportNote;
+
+  /// Export button.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get analytics_export;
+
+  /// Export loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Requesting the report…'**
+  String get analytics_exporting;
+
+  /// Export confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re sending the report to {email}.'**
+  String analytics_exportSent(String email);
+
+  /// Export 403.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role can\'t export reports.'**
+  String get analytics_exportForbidden;
+
+  /// Export 400.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the period and the content.'**
+  String get analytics_exportInvalid;
+
+  /// Export generic error.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t request the report. Try again in a moment.'**
+  String get analytics_exportError;
+
+  /// Devices heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get devices_title;
+
+  /// Devices subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · read-only view'**
+  String devices_subtitle(String name);
+
+  /// Screen reader text while loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading devices…'**
+  String get devices_loading;
+
+  /// Error title.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the devices'**
+  String get devices_errorTitle;
+
+  /// 403 message.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role doesn\'t have access to the devices.'**
+  String get devices_forbidden;
+
+  /// Empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'No devices yet'**
+  String get devices_emptyTitle;
+
+  /// Empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadrapp support registers the sensors and gateways of this parking lot. If they should be here, report it.'**
+  String get devices_emptyMessage;
+
+  /// Health card title.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} health'**
+  String devices_healthTitle(String name);
+
+  /// Read-only mark.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only'**
+  String get devices_readOnly;
+
+  /// Under the active sensors count.
+  ///
+  /// In en, this message translates to:
+  /// **'{down, plural, =0{active sensors · all reporting} other{active sensors · {down} not reporting}}'**
+  String devices_sensorsActive(int down);
+
+  /// Screen reader text.
+  ///
+  /// In en, this message translates to:
+  /// **'{ok} active sensors, {down} not reporting'**
+  String devices_sensorsActiveSpoken(int ok, int down);
+
+  /// Under the online gateways count.
+  ///
+  /// In en, this message translates to:
+  /// **'{down, plural, =0{gateways online · all with signal} other{gateways online · {down} without signal}}'**
+  String devices_gatewaysOnline(int down);
+
+  /// Screen reader text.
+  ///
+  /// In en, this message translates to:
+  /// **'{ok} gateways online, {down} without signal'**
+  String devices_gatewaysOnlineSpoken(int ok, int down);
+
+  /// Low battery line.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sensor with battery below {pct}%.} other{{count} sensors with battery below {pct}%.}}'**
+  String devices_lowBatteryCount(int count, int pct);
+
+  /// How recent the inventory is.
+  ///
+  /// In en, this message translates to:
+  /// **'Read {age}'**
+  String devices_readAgo(String age);
+
+  /// Segment.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get devices_tabIncidents;
+
+  /// Segment.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensors'**
+  String get devices_tabSensors;
+
+  /// Segment.
+  ///
+  /// In en, this message translates to:
+  /// **'Gateways'**
+  String get devices_tabGateways;
+
+  /// No incidents.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is reporting'**
+  String get devices_allGoodTitle;
+
+  /// No incidents.
+  ///
+  /// In en, this message translates to:
+  /// **'No gateway or sensor needs attention right now.'**
+  String get devices_allGoodMessage;
+
+  /// Gateway incident title.
+  ///
+  /// In en, this message translates to:
+  /// **'Gateway {id}'**
+  String devices_gatewayTitle(String id);
+
+  /// Gateway down.
+  ///
+  /// In en, this message translates to:
+  /// **'No communication: its sensors have no data. Report it to support.'**
+  String get devices_gatewayDown;
+
+  /// Gateway low battery.
+  ///
+  /// In en, this message translates to:
+  /// **'Low battery: schedule its maintenance with support.'**
+  String get devices_gatewayLowBattery;
+
+  /// Spotlight card title.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Sensor that needs attention} other{Sensors that need attention ({count})}}'**
+  String devices_spotlightTitle(int count);
+
+  /// Opens the sensors tab.
+  ///
+  /// In en, this message translates to:
+  /// **'See the {count}'**
+  String devices_seeAllSensors(int count);
+
+  /// Search field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get devices_search;
+
+  /// Search hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Identifier or space'**
+  String get devices_searchHint;
+
+  /// Filter.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get devices_filterAll;
+
+  /// Filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Need attention'**
+  String get devices_filterAttention;
+
+  /// Filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Operational'**
+  String get devices_filterOperational;
+
+  /// Filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Decommissioned'**
+  String get devices_filterDecommissioned;
+
+  /// Result count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No sensors} =1{1 sensor} other{{count} sensors}}'**
+  String devices_sensorsShown(int count);
+
+  /// Empty filter.
+  ///
+  /// In en, this message translates to:
+  /// **'No sensors match'**
+  String get devices_noSensorsMatch;
+
+  /// Empty gateways.
+  ///
+  /// In en, this message translates to:
+  /// **'This parking lot has no gateways'**
+  String get devices_noGateways;
+
+  /// Shows more rows.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get devices_showMore;
+
+  /// Device status.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get devices_statusOperational;
+
+  /// Device status.
+  ///
+  /// In en, this message translates to:
+  /// **'Low battery'**
+  String get devices_statusLowBattery;
+
+  /// Device status.
+  ///
+  /// In en, this message translates to:
+  /// **'No signal'**
+  String get devices_statusUnreachable;
+
+  /// Device status.
+  ///
+  /// In en, this message translates to:
+  /// **'Decommissioned'**
+  String get devices_statusDecommissioned;
+
+  /// Device type.
+  ///
+  /// In en, this message translates to:
+  /// **'Space sensor'**
+  String get devices_typeSpaceSensor;
+
+  /// Device type.
+  ///
+  /// In en, this message translates to:
+  /// **'Gate sensor'**
+  String get devices_typePassSensor;
+
+  /// Device type.
+  ///
+  /// In en, this message translates to:
+  /// **'Gateway'**
+  String get devices_typeGateway;
+
+  /// Associated space.
+  ///
+  /// In en, this message translates to:
+  /// **'space {label}'**
+  String devices_space(String label);
+
+  /// Battery level.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery {pct}%'**
+  String devices_battery(int pct);
+
+  /// No battery.
+  ///
+  /// In en, this message translates to:
+  /// **'Mains power'**
+  String get devices_mainsPower;
+
+  /// Last communication.
+  ///
+  /// In en, this message translates to:
+  /// **'last seen {age}'**
+  String devices_lastSeen(String age);
+
+  /// No communication yet.
+  ///
+  /// In en, this message translates to:
+  /// **'never reported'**
+  String get devices_neverReported;
+
+  /// Opens the report sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get devices_report;
+
+  /// Report note.
+  ///
+  /// In en, this message translates to:
+  /// **'The report goes to Quadrapp support with the parking lot and the incident.'**
+  String get devices_reportNote;
+
+  /// Sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get devices_reportTitle;
+
+  /// Sheet subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes to support with the parking lot and the incident.'**
+  String get devices_reportSubtitle;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Related incident'**
+  String get devices_reportIncident;
+
+  /// No device.
+  ///
+  /// In en, this message translates to:
+  /// **'General problem of the parking lot'**
+  String get devices_reportGeneral;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Type of problem'**
+  String get devices_reportCategory;
+
+  /// Category.
+  ///
+  /// In en, this message translates to:
+  /// **'No communication'**
+  String get devices_categoryNoComm;
+
+  /// Category.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong data'**
+  String get devices_categoryWrongData;
+
+  /// Category.
+  ///
+  /// In en, this message translates to:
+  /// **'Low battery'**
+  String get devices_categoryLowBattery;
+
+  /// Category.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get devices_categoryOther;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get devices_reportDetail;
+
+  /// Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what you see on campus…'**
+  String get devices_reportDetailHint;
+
+  /// Submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get devices_reportSend;
+
+  /// Loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending report…'**
+  String get devices_reportSending;
+
+  /// Confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent to support.'**
+  String get devices_reportSent;
+
+  /// Report 403.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role can\'t send reports.'**
+  String get devices_reportForbidden;
+
+  /// Report 400.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the incident and the description.'**
+  String get devices_reportInvalid;
+
+  /// Report error.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t send the report. Try again in a moment.'**
+  String get devices_reportError;
+
+  /// More heading.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more_title;
+
+  /// More subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Administration of {name}'**
+  String more_subtitle(String name);
+
+  /// Screen reader text while loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading administration…'**
+  String get more_loading;
+
+  /// Error title.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the administration'**
+  String get more_errorTitle;
+
+  /// 403 message.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role can\'t do this.'**
+  String get more_forbidden;
+
+  /// Partial banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of the administration didn\'t load. Showing what arrived.'**
+  String get more_partial;
+
+  /// Generic save error.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t save. Try again in a moment.'**
+  String get more_saveError;
+
+  /// Loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get more_saving;
+
+  /// Devices entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Health of sensors and gateways · report problems'**
+  String get more_devicesHint;
+
+  /// Card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Campus calendar'**
+  String get more_calendarTitle;
+
+  /// Opens the new event sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Event'**
+  String get more_addEvent;
+
+  /// Calendar missing.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the calendar.'**
+  String get more_calendarUnavailable;
+
+  /// Empty calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'No periods or events in the next 90 days.'**
+  String get more_noEvents;
+
+  /// Calendar note.
+  ///
+  /// In en, this message translates to:
+  /// **'Periods and events adjust the occupancy forecast.'**
+  String get more_calendarNote;
+
+  /// Shows all events.
+  ///
+  /// In en, this message translates to:
+  /// **'See all ({count})'**
+  String more_showAllEvents(int count);
+
+  /// Event type.
+  ///
+  /// In en, this message translates to:
+  /// **'Campus event'**
+  String get more_typeEvent;
+
+  /// Event type.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get more_typeClasses;
+
+  /// Event type.
+  ///
+  /// In en, this message translates to:
+  /// **'Exams'**
+  String get more_typeExams;
+
+  /// Event type.
+  ///
+  /// In en, this message translates to:
+  /// **'Recess'**
+  String get more_typeRecess;
+
+  /// Impact.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get more_impactLow;
+
+  /// Impact.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get more_impactMedium;
+
+  /// Impact.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get more_impactHigh;
+
+  /// Scope.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole campus'**
+  String get more_wholeCampus;
+
+  /// Scope.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · whole parking lot'**
+  String more_wholeLot(String name);
+
+  /// Period dates.
+  ///
+  /// In en, this message translates to:
+  /// **'from {from} to {to}'**
+  String more_dateRange(String from, String to);
+
+  /// Sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'New event'**
+  String get more_newEventTitle;
+
+  /// Sheet subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Events adjust the campus occupancy forecast.'**
+  String get more_newEventSubtitle;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get more_eventType;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Event name *'**
+  String get more_eventName;
+
+  /// Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Job fair'**
+  String get more_eventNameHint;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Date *'**
+  String get more_eventDate;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'From *'**
+  String get more_eventFrom;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'To *'**
+  String get more_eventTo;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get more_eventStart;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get more_eventEnd;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Affected area'**
+  String get more_eventScope;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected impact on demand'**
+  String get more_eventImpact;
+
+  /// Detail row.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get more_eventWhen;
+
+  /// Submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save event'**
+  String get more_saveEvent;
+
+  /// Confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Event saved. The forecast will take it into account.'**
+  String get more_eventSaved;
+
+  /// Event 400.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the dates and the affected area.'**
+  String get more_eventInvalid;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the event name.'**
+  String get more_errorNameMissing;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use up to {max} characters.'**
+  String more_errorNameTooLong(int max);
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'The end must be after the start.'**
+  String get more_errorEndsBefore;
+
+  /// Cancel action.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel event'**
+  String get more_cancelEvent;
+
+  /// Loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling…'**
+  String get more_cancelling;
+
+  /// Dialog cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get more_keepEvent;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this event?'**
+  String get more_cancelEventConfirmTitle;
+
+  /// Dialog message.
+  ///
+  /// In en, this message translates to:
+  /// **'The forecast will stop considering it and the affected hours will be recalculated.'**
+  String get more_cancelEventConfirmMessage;
+
+  /// Detail note.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling it regenerates the forecast of the affected hours.'**
+  String get more_cancelEventNote;
+
+  /// Confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled.'**
+  String get more_eventCancelled;
+
+  /// Card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Institutional domains'**
+  String get more_domainsTitle;
+
+  /// Opens the add domain sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get more_addDomain;
+
+  /// Domains missing.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the domains.'**
+  String get more_domainsUnavailable;
+
+  /// Empty domains.
+  ///
+  /// In en, this message translates to:
+  /// **'No email domains enabled yet.'**
+  String get more_noDomains;
+
+  /// Domain status.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get more_domainVerified;
+
+  /// Domain status.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get more_domainPending;
+
+  /// Remove button tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {domain}'**
+  String more_removeDomain(String domain);
+
+  /// Operator note.
+  ///
+  /// In en, this message translates to:
+  /// **'Only an administrator manages the domains.'**
+  String get more_adminOnlyDomains;
+
+  /// Sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add domain'**
+  String get more_addDomainTitle;
+
+  /// Sheet subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emails from this domain will be able to sign in and join your university.'**
+  String get more_addDomainSubtitle;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Domain *'**
+  String get more_domainField;
+
+  /// Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'graduate.university.edu'**
+  String get more_domainHint;
+
+  /// Helper.
+  ///
+  /// In en, this message translates to:
+  /// **'No @. Example: students.university.edu'**
+  String get more_domainHelper;
+
+  /// Pending note.
+  ///
+  /// In en, this message translates to:
+  /// **'It will stay Pending until it\'s verified. Meanwhile nobody can sign in with that domain.'**
+  String get more_domainPendingNote;
+
+  /// Submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add domain'**
+  String get more_addDomainSubmit;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a domain like alumnos.universidad.edu.'**
+  String get more_domainInvalid;
+
+  /// US30 sc. 3.
+  ///
+  /// In en, this message translates to:
+  /// **'That domain belongs to another institution.'**
+  String get more_domainTaken;
+
+  /// Duplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your university already has that domain.'**
+  String get more_domainDuplicate;
+
+  /// Confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Domain added. It will stay pending until verified.'**
+  String get more_domainAdded;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this domain?'**
+  String get more_removeDomainTitle;
+
+  /// US30 sc. 2.
+  ///
+  /// In en, this message translates to:
+  /// **'No new accounts will be able to sign up with it. Accounts already verified are kept.'**
+  String get more_removeDomainMessage;
+
+  /// Dialog confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get more_removeDomainConfirm;
+
+  /// Confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Domain removed.'**
+  String get more_domainRemoved;
+
+  /// Card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Team and invitations'**
+  String get more_teamTitle;
+
+  /// Team missing.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the team.'**
+  String get more_teamUnavailable;
+
+  /// Team summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{members, plural, =1{1 member} other{{members} members}} · {pending, plural, =0{no pending invitations} =1{1 pending invitation} other{{pending} pending invitations}}'**
+  String more_teamSummary(int members, int pending);
+
+  /// Marks the signed-in person.
+  ///
+  /// In en, this message translates to:
+  /// **'you'**
+  String get more_you;
+
+  /// Role.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrator'**
+  String get more_roleAdmin;
+
+  /// Role.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator'**
+  String get more_roleOperator;
+
+  /// Role help.
+  ///
+  /// In en, this message translates to:
+  /// **'Manages layout, gates, domains and team.'**
+  String get more_roleAdminHelp;
+
+  /// Role help.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs the shift and handles the alerts.'**
+  String get more_roleOperatorHelp;
+
+  /// Member status.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation pending'**
+  String get more_invitationPending;
+
+  /// US31 sc. 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation expired'**
+  String get more_invitationExpired;
+
+  /// Operator note.
+  ///
+  /// In en, this message translates to:
+  /// **'Only an administrator invites people.'**
+  String get more_adminOnlyTeam;
+
+  /// Opens the invite sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite administrator or operator'**
+  String get more_invite;
+
+  /// Sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite to the team'**
+  String get more_inviteTitle;
+
+  /// Sheet subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'ll get a link at their institutional email.'**
+  String get more_inviteSubtitle;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Institutional email *'**
+  String get more_inviteEmail;
+
+  /// Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'person@university.edu'**
+  String get more_inviteEmailHint;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get more_inviteRole;
+
+  /// Invite note.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'ll show as «Invitation pending» until they accept.'**
+  String get more_inviteNote;
+
+  /// Submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send invitation'**
+  String get more_inviteSend;
+
+  /// Loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending invitation…'**
+  String get more_inviteSending;
+
+  /// Confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent.'**
+  String get more_inviteSent;
+
+  /// Validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a valid email.'**
+  String get more_inviteEmailInvalid;
+
+  /// Invite 400.
+  ///
+  /// In en, this message translates to:
+  /// **'Use an email from a verified domain of your university.'**
+  String get more_inviteEmailDomain;
+
+  /// Invite 409.
+  ///
+  /// In en, this message translates to:
+  /// **'That person already has an account or a current invitation.'**
+  String get more_inviteEmailTaken;
 }
 
 class _AppLocalizationsDelegate
