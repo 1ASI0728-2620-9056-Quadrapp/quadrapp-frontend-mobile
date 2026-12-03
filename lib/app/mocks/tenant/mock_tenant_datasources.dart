@@ -26,9 +26,10 @@ Never _forbidden() => throw mockHttpError(
   detail: 'Solo un administrador de la universidad hace esta acción.',
 );
 
-/// `/tenant/*` desde [MockWorld] (US30, US31). Leer lo atiende cualquier rol
-/// de Operación; agregar o retirar dominios e invitar, solo `ADMIN` (403 al
-/// operador). Un conductor recibe 403 en todo.
+/// Los endpoints de dominios y equipo de `/iam` desde [MockWorld] (US30,
+/// US31). Leer lo atiende cualquier rol de Operación; agregar o retirar
+/// dominios e invitar, solo `ADMIN` (403 al operador). Un conductor recibe
+/// 403 en todo.
 class MockTenantRemoteDataSource implements TenantRemoteDataSource {
   const MockTenantRemoteDataSource(this._world, this._callerRole);
 

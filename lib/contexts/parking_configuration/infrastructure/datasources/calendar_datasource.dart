@@ -5,7 +5,7 @@ import 'package:quadrapp_mobile/core/network/parse_exception.dart';
 
 /// Origen remoto del calendario del campus (HTTP o mock).
 abstract interface class CalendarRemoteDataSource {
-  /// `GET /calendar-events?from=&to=`.
+  /// `GET /calendar-events?from=&to=` (sin los eventos cancelados).
   Future<List<CalendarEventDto>> list({
     required DateTime from,
     required DateTime to,
@@ -14,15 +14,46 @@ abstract interface class CalendarRemoteDataSource {
   /// `POST /calendar-events`.
   Future<CalendarEventDto> create(NewCalendarEventDto request);
 
-  /// `DELETE /calendar-events/{id}`.
+  /// `PATCH /calendar-events/{id}` con `status: CANCELLED`.
   Future<void> cancel(CalendarEventId id);
 }
 
-/// `/calendar-events` (docs/07).
+/// `/calendar-events` (contrato REST canónico). Traduce los campos del
+/// servidor (`startAt`, `endAt`, `parkingLotId`, `cancelledAt`) a los DTO de
+/// la app.
 class CalendarHttpDataSource implements CalendarRemoteDataSource {
   const CalendarHttpDataSource(this._dio);
 
   final Dio _dio;
+
+  static CalendarEventDto _event(Object? item) {
+    if (item is! Map<String, dynamic>) {
+      throw const ParseException('Un evento no es un objeto.');
+    }
+    final id = item['id'];
+    final type = item['type'];
+    final name = item['name'];
+    final startAt = item['startAt'];
+    final endAt = item['endAt'];
+    if (id is! int ||
+        type is! String ||
+        name is! String ||
+        startAt is! String ||
+        endAt is! String) {
+      throw const ParseException('Un evento está incompleto.');
+    }
+    return CalendarEventDto(
+      id: id,
+      type: type,
+      name: name,
+      // Sin impacto, el mapper aplica su valor por omisión.
+      impact: item['impact'] as String? ?? '',
+      startsAt: DateTime.parse(startAt),
+      endsAt: DateTime.parse(endAt),
+      lotId: item['parkingLotId'] as int?,
+      zoneId: item['zoneId'] as int?,
+    );
+  }
 
   @override
   Future<List<CalendarEventDto>> list({
@@ -42,10 +73,8 @@ class CalendarHttpDataSource implements CalendarRemoteDataSource {
     }
     return [
       for (final item in data)
-        if (item is Map<String, dynamic>)
-          CalendarEventDto.fromJson(item)
-        else
-          throw const ParseException('Un evento no es un objeto.'),
+        if (item is! Map<String, dynamic> || item['cancelledAt'] == null)
+          _event(item),
     ];
   }
 
@@ -53,17 +82,24 @@ class CalendarHttpDataSource implements CalendarRemoteDataSource {
   Future<CalendarEventDto> create(NewCalendarEventDto request) async {
     final response = await _dio.post<Object?>(
       '/calendar-events',
-      data: request.toJson(),
+      data: {
+        if (request.lotId != null) 'parkingLotId': request.lotId,
+        if (request.zoneId != null) 'zoneId': request.zoneId,
+        'name': request.name,
+        'startAt': request.startsAt.toUtc().toIso8601String(),
+        'endAt': request.endsAt.toUtc().toIso8601String(),
+        'type': request.type,
+        'impact': request.impact,
+      },
     );
-    final data = response.data;
-    if (data is! Map<String, dynamic>) {
-      throw const ParseException('El evento creado no es un objeto.');
-    }
-    return CalendarEventDto.fromJson(data);
+    return _event(response.data);
   }
 
   @override
   Future<void> cancel(CalendarEventId id) async {
-    await _dio.delete<Object?>('/calendar-events/${id.value}');
+    await _dio.patch<Object?>(
+      '/calendar-events/${id.value}',
+      data: const {'status': 'CANCELLED'},
+    );
   }
 }

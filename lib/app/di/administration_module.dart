@@ -12,6 +12,7 @@ import 'package:quadrapp_mobile/contexts/iam/domain/repositories/tenant_director
 import 'package:quadrapp_mobile/contexts/iam/infrastructure/datasources/tenant_remote_datasource.dart';
 import 'package:quadrapp_mobile/contexts/iam/infrastructure/mappers/tenant_mapper.dart';
 import 'package:quadrapp_mobile/contexts/iam/infrastructure/repositories/tenant_repositories.dart';
+import 'package:quadrapp_mobile/contexts/iam/presentation/cubit/auth_cubit.dart';
 import 'package:quadrapp_mobile/contexts/parking_configuration/application/usecases/calendar_usecases.dart';
 import 'package:quadrapp_mobile/contexts/parking_configuration/domain/repositories/campus_calendar.dart';
 import 'package:quadrapp_mobile/contexts/parking_configuration/infrastructure/datasources/calendar_datasource.dart';
@@ -44,7 +45,13 @@ void registerAdministrationModule(GetIt locator, AppConfig config) {
     ..addLazy<TenantRemoteDataSource>(
       () => config.useMocks
           ? MockTenantRemoteDataSource(locator<MockWorld>(), callerRole)
-          : TenantHttpDataSource(locator<Dio>()),
+          : TenantHttpDataSource(
+              locator<Dio>(),
+              institutionId: () => switch (locator<AuthCubit>().state) {
+                Authenticated(:final session) => session.institution.id,
+                _ => null,
+              },
+            ),
     )
     ..addLazy<DomainRegistry>(
       () => DomainRegistryImpl(remote: locator(), mapper: locator()),

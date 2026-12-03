@@ -2,7 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'publish_layout_dto.g.dart';
 
-/// `POST /parking-lots/{lotId}/layout/publish` (docs/07, US17): el efecto
+/// `POST /parking-lots/{lotId}/layout/publications` (docs/07, US17): el efecto
 /// neto del borrador sobre la versión [baseVersion].
 @JsonSerializable(explicitToJson: true)
 class PublishLayoutRequestDto {

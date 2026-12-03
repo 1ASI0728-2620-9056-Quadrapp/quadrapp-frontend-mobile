@@ -2,7 +2,7 @@ import 'package:quadrapp_mobile/contexts/parking_configuration/domain/entities/l
 import 'package:quadrapp_mobile/core/result/result.dart';
 
 /// Publica los cambios de un borrador como una nueva versión de la
-/// distribución (`POST /parking-lots/{lotId}/layout/publish`, US17).
+/// distribución (`POST /parking-lots/{lotId}/layout/publications`, US17).
 // ignore: one_member_abstracts
 abstract interface class LayoutPublisher {
   /// La versión publicada. `ValidationFailure` si otra persona publicó antes

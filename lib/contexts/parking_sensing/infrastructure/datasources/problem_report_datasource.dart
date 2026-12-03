@@ -9,7 +9,8 @@ abstract interface class ProblemReportRemoteDataSource {
   Future<ProblemReceiptDto> report(ProblemReportRequestDto request);
 }
 
-/// `POST /device-incidents` (docs/07).
+/// `POST /device-incidents` (contrato REST canónico): envía `parkingLotId` y
+/// `details`, y lee el incidente creado (`id`, `occurredAt`).
 class ProblemReportHttpDataSource implements ProblemReportRemoteDataSource {
   const ProblemReportHttpDataSource(this._dio);
 
@@ -19,12 +20,22 @@ class ProblemReportHttpDataSource implements ProblemReportRemoteDataSource {
   Future<ProblemReceiptDto> report(ProblemReportRequestDto request) async {
     final response = await _dio.post<Object?>(
       '/device-incidents',
-      data: request.toJson(),
+      data: {
+        'parkingLotId': request.lotId,
+        if (request.deviceId != null) 'deviceId': request.deviceId,
+        'category': request.category,
+        if (request.detail != null) 'details': request.detail,
+      },
     );
     final data = response.data;
     if (data is! Map<String, dynamic>) {
       throw const ParseException('El reporte registrado no es un objeto.');
     }
-    return ProblemReceiptDto.fromJson(data);
+    final id = data['id'];
+    final occurredAt = data['occurredAt'];
+    if (id is! int || occurredAt is! String) {
+      throw const ParseException('El reporte registrado está incompleto.');
+    }
+    return ProblemReceiptDto(id: id, detectedAt: DateTime.parse(occurredAt));
   }
 }

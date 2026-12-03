@@ -23,7 +23,7 @@ class TenantMapper {
     for (final dto in dtos) ?_domainOrNull(dto),
   ];
 
-  /// La respuesta de `POST /tenant/domains`: ilegible es `ParseFailure`.
+  /// La respuesta de `POST /iam/institutions/{institutionId}/domains`: ilegible es `ParseFailure`.
   InstitutionDomain toDomain(InstitutionDomainDto dto) =>
       _domainOrNull(dto) ??
       (throw const ParseException('El dominio no es válido.'));
@@ -46,7 +46,7 @@ class TenantMapper {
     members: [for (final member in dto.members) ?_memberOrNull(member)],
   );
 
-  /// La respuesta de `POST /tenant/invitations`.
+  /// La respuesta de `POST /iam/invitations`.
   TeamMember toMember(TeamMemberDto dto) =>
       _memberOrNull(dto) ??
       (throw const ParseException('La persona invitada no es válida.'));

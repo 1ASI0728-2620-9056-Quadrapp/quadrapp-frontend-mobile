@@ -2,7 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'tenant_dtos.g.dart';
 
-/// Un dominio de `GET/POST /tenant/domains` (docs/07).
+/// Un dominio de `GET/POST /iam/institutions/{institutionId}/domains`.
 @JsonSerializable()
 class InstitutionDomainDto {
   const InstitutionDomainDto({
@@ -23,7 +23,7 @@ class InstitutionDomainDto {
   Map<String, dynamic> toJson() => _$InstitutionDomainDtoToJson(this);
 }
 
-/// El cuerpo de `POST /tenant/domains`.
+/// El cuerpo de `POST /iam/institutions/{institutionId}/domains`.
 @JsonSerializable()
 class AddDomainRequestDto {
   const AddDomainRequestDto({required this.domain});
@@ -36,8 +36,8 @@ class AddDomainRequestDto {
   Map<String, dynamic> toJson() => _$AddDomainRequestDtoToJson(this);
 }
 
-/// Una persona del equipo: cada elemento de `GET /tenant/team` y la
-/// respuesta de `POST /tenant/invitations`.
+/// Una persona del equipo: cada elemento de `GET /iam/institutions/{institutionId}/users` y la
+/// respuesta de `POST /iam/invitations`.
 @JsonSerializable()
 class TeamMemberDto {
   const TeamMemberDto({
@@ -66,7 +66,7 @@ class TeamMemberDto {
   Map<String, dynamic> toJson() => _$TeamMemberDtoToJson(this);
 }
 
-/// `GET /tenant/team`.
+/// `GET /iam/institutions/{institutionId}/users`.
 @JsonSerializable(explicitToJson: true)
 class TeamDto {
   const TeamDto({required this.serverTime, required this.members});
@@ -80,7 +80,7 @@ class TeamDto {
   Map<String, dynamic> toJson() => _$TeamDtoToJson(this);
 }
 
-/// El cuerpo de `POST /tenant/invitations`.
+/// El cuerpo de `POST /iam/invitations`.
 @JsonSerializable()
 class InvitationRequestDto {
   const InvitationRequestDto({required this.email, required this.role});
