@@ -21,7 +21,7 @@ import 'package:quadrapp_mobile/core/view_state/view_state.dart';
 ///   salen como `ViewError(failure)`; el formulario se conserva en `previous`.
 /// - "Reenviar código" tiene una cuenta regresiva (`resendCooldown` tras cada
 ///   envío; en un 429, el `retryAfter` del servidor).
-/// - `onSignedIn` recibe la sesión nueva (cualquier rol; US01 esc. 2).
+/// - `onSignedIn` recibe la sesión nueva (conductor, operador o administrador; US01 esc. 2).
 class VerifyCodeCubit extends Cubit<ViewState<VerifyForm>> {
   VerifyCodeCubit({
     required OtpChallenge challenge,
