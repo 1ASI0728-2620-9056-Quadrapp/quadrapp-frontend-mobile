@@ -3,8 +3,8 @@ import 'package:json_annotation/json_annotation.dart';
 part 'lot_settings_dto.g.dart';
 
 /// La configuración propia de un estacionamiento (docs/07): el cuerpo y la
-/// respuesta de `PATCH /parking-lots/{lotId}` y el bloque `settings` de
-/// `GET /console/accesses`. Las horas van como `HH:mm` (hora de Lima).
+/// respuesta de `PATCH /parking-lots/{lotId}` y los campos de horario y umbral de
+/// `GET /parking-lots/{id}`. Las horas van como `HH:mm` (hora de Lima).
 @JsonSerializable(includeIfNull: true)
 class LotSettingsDto {
   const LotSettingsDto({
