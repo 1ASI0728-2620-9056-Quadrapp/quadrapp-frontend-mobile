@@ -208,6 +208,53 @@ void main() {
       }
     });
 
+    test(
+      'una cuenta sin acceso a la app (PLATFORM_ADMIN) es ForbiddenFailure y '
+      'su sesión se cierra en el servidor',
+      () async {
+        final adapter = FakeHttpAdapter(
+          (options) => options.path == '/iam/auth/sign-in'
+              ? jsonResponse(
+                  authenticatedUserJson(
+                    role: 'PLATFORM_ADMIN',
+                    institutionId: null,
+                  ),
+                )
+              : emptyResponse(204),
+        );
+
+        final result = await repositoryOn(adapter).login(email(), code());
+
+        expect(result.failureOrNull, isA<ForbiddenFailure>());
+        expect(adapter.requests.map((r) => r.path), [
+          '/iam/auth/sign-in',
+          '/iam/auth/sign-out',
+        ]);
+        expect(adapter.requests.last.data, {'refreshToken': 'refresh-1'});
+      },
+    );
+
+    test(
+      'si el cierre en el servidor falla, la cuenta sin acceso sigue siendo '
+      'ForbiddenFailure',
+      () async {
+        final adapter = FakeHttpAdapter(
+          (options) => options.path == '/iam/auth/sign-in'
+              ? jsonResponse(
+                  authenticatedUserJson(
+                    role: 'PLATFORM_ADMIN',
+                    institutionId: null,
+                  ),
+                )
+              : jsonResponse({'title': 'x'}, status: 500),
+        );
+
+        final result = await repositoryOn(adapter).login(email(), code());
+
+        expect(result.failureOrNull, isA<ForbiddenFailure>());
+      },
+    );
+
     test('refresh y sign-out envían el refresh token en el cuerpo', () async {
       final adapter = FakeHttpAdapter((options) {
         return options.path == '/iam/auth/refresh'

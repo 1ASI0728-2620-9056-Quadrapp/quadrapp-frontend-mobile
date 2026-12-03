@@ -239,6 +239,8 @@
   "@iam_errorNetwork": {"description": "No network."},
   "iam_errorGeneric": "Something went wrong on our side. Try again in a moment.",
   "@iam_errorGeneric": {"description": "Any other failure."},
+  "iam_errorAccountNotSupported": "This account doesn't have access to the mobile app.",
+  "@iam_errorAccountNotSupported": {"description": "Sign-in succeeded for a role the app does not serve (platform team). Never name the internal console."},
   "iam_retry": "Try again",
   "@iam_retry": {"description": "Action of a recoverable error."},
   "iam_sessionExpired": "Your session expired. Sign in again to continue.",
