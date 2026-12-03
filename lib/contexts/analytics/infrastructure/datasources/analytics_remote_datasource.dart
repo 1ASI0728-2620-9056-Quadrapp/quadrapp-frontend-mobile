@@ -12,14 +12,14 @@ abstract interface class AnalyticsRemoteDataSource {
     ZoneId? zoneId,
   });
 
-  /// `GET /analytics/peaks`.
+  /// `GET /analytics/peak-hours`.
   Future<PeakHoursDto> peaks({
     required LotId lotId,
     required DateTime from,
     required DateTime to,
   });
 
-  /// `GET /analytics/accuracy`.
+  /// `GET /analytics/prediction-accuracy`.
   Future<List<AccuracyResultDto>> accuracy({
     required LotId lotId,
     required DateTime from,
