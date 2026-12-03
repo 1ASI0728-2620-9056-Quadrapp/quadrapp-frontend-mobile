@@ -6,12 +6,15 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quadrapp_mobile/contexts/iam/infrastructure/datasources/tenant_remote_datasource.dart';
 import 'package:quadrapp_mobile/contexts/iam/infrastructure/dto/tenant_dtos.dart';
+import 'package:quadrapp_mobile/contexts/parking_configuration/domain/entities/layout_draft.dart';
 import 'package:quadrapp_mobile/contexts/parking_configuration/infrastructure/datasources/calendar_datasource.dart';
 import 'package:quadrapp_mobile/contexts/parking_configuration/infrastructure/datasources/layout_publish_datasource.dart';
 import 'package:quadrapp_mobile/contexts/parking_configuration/infrastructure/dto/calendar_event_dto.dart';
 import 'package:quadrapp_mobile/contexts/parking_configuration/infrastructure/dto/publish_layout_dto.dart';
+import 'package:quadrapp_mobile/contexts/parking_configuration/infrastructure/repositories/layout_draft_repositories.dart';
 import 'package:quadrapp_mobile/contexts/parking_sensing/infrastructure/datasources/problem_report_datasource.dart';
 import 'package:quadrapp_mobile/contexts/parking_sensing/infrastructure/dto/problem_report_dto.dart';
+import 'package:quadrapp_mobile/core/error/failure.dart';
 import 'package:quadrapp_mobile/core/identifiers/identifiers.dart';
 
 import '../helpers/fake_http_adapter.dart';
@@ -317,10 +320,15 @@ void main() {
   });
 
   group('LayoutPublishHttpDataSource', () {
-    test('publish creates the new zone, its level and the new spaces, then '
-        'sends POST /parking-lots/{id}/layout/publications', () async {
+    /// Answers `GET /parking-lots/7` with [layoutVersion], creations with
+    /// increasing ids, PATCHes with the space and the publication with
+    /// version 4.
+    FakeHttpAdapter publishAdapter({int layoutVersion = 3}) {
       var nextId = 100;
-      final adapter = FakeHttpAdapter((options) {
+      return FakeHttpAdapter((options) {
+        if (options.method == 'GET' && options.path == '/parking-lots/7') {
+          return jsonResponse({'id': 7, 'layoutVersion': layoutVersion});
+        }
         if (options.path.endsWith('/layout/publications')) {
           return jsonResponse({
             'parkingLotId': 7,
@@ -329,8 +337,17 @@ void main() {
             'accesses': <Object>[],
           }, status: 201);
         }
+        if (options.method == 'PATCH') {
+          return jsonResponse({'id': 1, 'label': 'A-05', 'active': true});
+        }
         return jsonResponse({'id': nextId++}, status: 201);
       });
+    }
+
+    test('publish checks the version, creates the new zone, its level and '
+        'the new spaces, then sends POST /parking-lots/{id}/layout/publications '
+        'with the baseVersion', () async {
+      final adapter = publishAdapter();
 
       final response = await LayoutPublishHttpDataSource(dioWith(adapter))
           .publish(
@@ -362,6 +379,7 @@ void main() {
       expect(
         [for (final r in adapter.requests) '${r.method} ${r.path}'],
         [
+          'GET /parking-lots/7',
           'POST /parking-lots/7/zones',
           'POST /zones/100/levels',
           'POST /levels/101/spaces',
@@ -372,26 +390,79 @@ void main() {
       expect(
         [for (final r in adapter.requests) _body(r)],
         [
+          null,
           {'name': 'Zona D'},
           {'name': 'S1'},
           {'label': 'D-01', 'type': 'STANDARD'},
           {'label': 'A-20', 'type': 'ACCESSIBLE'},
-          null,
+          {'baseVersion': 3},
         ],
       );
       expect(response.version, 4);
     });
 
-    test('publish rejects edits the backend cannot apply before sending '
-        'anything', () async {
-      final adapter = FakeHttpAdapter((_) => jsonResponse({'id': 1}));
+    test('publish sends PATCH /spaces/{id} for edited and disabled spaces, '
+        'and disables a new inactive space after creating it', () async {
+      final adapter = publishAdapter();
+
+      final response = await LayoutPublishHttpDataSource(dioWith(adapter))
+          .publish(
+            const LotId(7),
+            const PublishLayoutRequestDto(
+              baseVersion: 3,
+              newZones: [],
+              newSpaces: [
+                PublishSpaceDto(
+                  label: 'A-21',
+                  type: 'STANDARD',
+                  active: false,
+                  levelId: 2,
+                ),
+              ],
+              updatedSpaces: [
+                UpdatedSpaceDto(spaceId: 5, label: 'A-05', type: 'ACCESSIBLE'),
+              ],
+              disabledSpaceIds: [6],
+            ),
+          );
+
+      expect(
+        [for (final r in adapter.requests) '${r.method} ${r.path}'],
+        [
+          'GET /parking-lots/7',
+          'POST /levels/2/spaces',
+          'PATCH /spaces/100',
+          'PATCH /spaces/5',
+          'PATCH /spaces/6',
+          'POST /parking-lots/7/layout/publications',
+        ],
+      );
+      expect(
+        [for (final r in adapter.requests) _body(r)],
+        [
+          null,
+          {'label': 'A-21', 'type': 'STANDARD'},
+          {'active': false},
+          {'label': 'A-05', 'type': 'ACCESSIBLE'},
+          {'active': false},
+          {'baseVersion': 3},
+        ],
+      );
+      expect(response.version, 4);
+    });
+
+    test('publish stops with a version conflict before creating anything '
+        'when the layout changed since the draft started', () async {
+      final adapter = publishAdapter(layoutVersion: 5);
 
       await expectLater(
         LayoutPublishHttpDataSource(dioWith(adapter)).publish(
           const LotId(7),
           const PublishLayoutRequestDto(
             baseVersion: 3,
-            newZones: [],
+            newZones: [
+              NewZoneDto(key: 'z1', name: 'Zona D', levelName: 'S1'),
+            ],
             newSpaces: [],
             updatedSpaces: [
               UpdatedSpaceDto(spaceId: 5, label: 'A-05', type: 'STANDARD'),
@@ -399,9 +470,82 @@ void main() {
             disabledSpaceIds: [6],
           ),
         ),
-        throwsA(isA<UnsupportedLayoutChangeException>()),
+        throwsA(isA<LayoutVersionConflictException>()),
       );
-      expect(adapter.requests, isEmpty);
+      expect(
+        [for (final r in adapter.requests) '${r.method} ${r.path}'],
+        ['GET /parking-lots/7'],
+      );
+    });
+
+    test('publish sends the backend version when the lot was never '
+        'published (layoutVersion 0 is shown as version 1)', () async {
+      final adapter = publishAdapter(layoutVersion: 0);
+
+      await LayoutPublishHttpDataSource(dioWith(adapter)).publish(
+        const LotId(7),
+        const PublishLayoutRequestDto(
+          baseVersion: 1,
+          newZones: [],
+          newSpaces: [],
+          updatedSpaces: [],
+          disabledSpaceIds: [6],
+        ),
+      );
+
+      expect(_body(adapter.requests.last), {'baseVersion': 0});
+    });
+  });
+
+  group('LayoutPublisherImpl', () {
+    const plan = PublishPlan(
+      lotId: LotId(7),
+      baseVersion: 3,
+      newZones: [],
+      newSpaces: [],
+      editedSpaces: [],
+      disabledSpaceIds: [SpaceId(6)],
+    );
+
+    test('a 409 from the publication is a version conflict', () async {
+      final adapter = FakeHttpAdapter((options) {
+        if (options.method == 'GET') {
+          return jsonResponse({'id': 7, 'layoutVersion': 3});
+        }
+        if (options.path.endsWith('/layout/publications')) {
+          return jsonResponse({
+            'title': 'Conflict',
+            'status': 409,
+            'detail': 'The layout version changed.',
+          }, status: 409);
+        }
+        return jsonResponse({'id': 6, 'active': false});
+      });
+
+      final result = await LayoutPublisherImpl(
+        remote: LayoutPublishHttpDataSource(dioWith(adapter)),
+      ).publish(plan);
+
+      expect(result.failureOrNull, isA<ValidationFailure>());
+    });
+
+    test('a stale draft is a version conflict with a clear message', () async {
+      final adapter = FakeHttpAdapter(
+        (_) => jsonResponse({'id': 7, 'layoutVersion': 4}),
+      );
+
+      final result = await LayoutPublisherImpl(
+        remote: LayoutPublishHttpDataSource(dioWith(adapter)),
+      ).publish(plan);
+
+      expect(
+        result.failureOrNull,
+        const ValidationFailure(
+          'El layout cambió desde que empezaste a editarlo. Recarga para ver '
+          'la versión actual.',
+        ),
+      );
+      expect(adapter.requests, hasLength(1));
     });
   });
 }

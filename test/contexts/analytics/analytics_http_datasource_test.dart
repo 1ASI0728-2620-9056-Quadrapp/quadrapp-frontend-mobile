@@ -1,8 +1,13 @@
 // US21, US22, US34, TS11: the analytics HTTP datasource calls the canonical
 // `/analytics/*?parkingLotId=` routes and adapts the backend resources.
+import 'dart:convert';
+
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quadrapp_mobile/contexts/analytics/infrastructure/datasources/analytics_http_datasource.dart';
+import 'package:quadrapp_mobile/contexts/analytics/infrastructure/dto/analytics_dtos.dart';
 import 'package:quadrapp_mobile/core/identifiers/identifiers.dart';
+import 'package:quadrapp_mobile/core/network/parse_exception.dart';
 
 import '../../helpers/fake_http_adapter.dart';
 
@@ -14,6 +19,11 @@ Map<String, Object> _range() => {
   'from': '2026-12-01T05:00:00.000Z',
   'to': '2026-12-02T05:00:00.000Z',
 };
+
+Object? _body(RequestOptions request) {
+  final data = request.data;
+  return data is String ? jsonDecode(data) : data;
+}
 
 void main() {
   group('AnalyticsHttpDataSource', () {
@@ -63,7 +73,10 @@ void main() {
       expect(request.data, isNull);
       expect(dto.granularity, 'HOUR');
       expect(dto.serverTime, DateTime.utc(2026, 12, 1, 18, 30));
-      expect(dto.points.single.at, DateTime(2026, 12, 1, 10));
+      // S6: `start` is Lima wall time (UTC-5): 10:00 in Lima is 15:00 UTC,
+      // whatever the phone's time zone.
+      expect(dto.points.single.at, DateTime.utc(2026, 12, 1, 15));
+      expect(dto.points.single.at.isUtc, isTrue);
       expect(dto.points.single.occupancyPct, 62.5);
     });
 
@@ -158,6 +171,90 @@ void main() {
       expect(results.first.withinMarginPct, 84.5);
       expect(results.last.horizon, 60);
       expect(results.last.computable, isFalse);
+    });
+
+    test('occupancy reads bucket starts as Lima wall time across days, '
+        'independent of the device time zone', () async {
+      final adapter = FakeHttpAdapter(
+        (_) => jsonResponse({
+          'granularity': 'DAY',
+          'timeZone': 'America/Lima',
+          'buckets': [
+            {'start': '2026-12-01T00:00:00', 'averageOccupancyPct': 40},
+            {'start': '2026-12-01T21:30:00', 'averageOccupancyPct': 50},
+          ],
+        }),
+      );
+
+      final dto = await AnalyticsHttpDataSource(dioWith(adapter)).occupancy(
+        lotId: const LotId(7),
+        from: _from,
+        to: _to,
+        granularity: 'DAY',
+      );
+
+      expect(
+        [for (final p in dto.points) p.at],
+        [
+          DateTime.utc(2026, 12, 1, 5),
+          DateTime.utc(2026, 12, 2, 2, 30),
+        ],
+      );
+    });
+
+    test(
+      'occupancy rejects buckets in a time zone other than America/Lima',
+      () async {
+        final adapter = FakeHttpAdapter(
+          (_) => jsonResponse({
+            'granularity': 'HOUR',
+            'timeZone': 'Europe/Madrid',
+            'buckets': [
+              {'start': '2026-12-01T10:00:00', 'averageOccupancyPct': 40},
+            ],
+          }),
+        );
+
+        await expectLater(
+          AnalyticsHttpDataSource(dioWith(adapter)).occupancy(
+            lotId: const LotId(7),
+            from: _from,
+            to: _to,
+            granularity: 'HOUR',
+          ),
+          throwsA(isA<ParseException>()),
+        );
+      },
+    );
+
+    test('exportReport sends POST /analytics/reports with parkingLotId and '
+        'UTC instants, and reads the 202 sentTo', () async {
+      final adapter = FakeHttpAdapter(
+        (_) => jsonResponse({'sentTo': 'p***@upc.edu.pe'}, status: 202),
+      );
+
+      final delivery = await AnalyticsHttpDataSource(dioWith(adapter))
+          .exportReport(
+            ReportRequestDto(
+              lotId: 7,
+              from: DateTime.utc(2026, 11, 1, 5),
+              to: DateTime.utc(2026, 12, 1, 5),
+              sections: const ['OCCUPANCY', 'ALERTS'],
+              format: 'CSV',
+            ),
+          );
+
+      final request = adapter.requests.single;
+      expect(request.method, 'POST');
+      expect(request.path, '/analytics/reports');
+      expect(_body(request), {
+        'parkingLotId': 7,
+        'from': '2026-11-01T05:00:00.000Z',
+        'to': '2026-12-01T05:00:00.000Z',
+        'sections': ['OCCUPANCY', 'ALERTS'],
+        'format': 'CSV',
+      });
+      expect(delivery.sentTo, 'p***@upc.edu.pe');
     });
   });
 }

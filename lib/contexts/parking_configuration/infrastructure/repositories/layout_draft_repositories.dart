@@ -6,6 +6,7 @@ import 'package:quadrapp_mobile/contexts/parking_configuration/domain/repositori
 import 'package:quadrapp_mobile/contexts/parking_configuration/infrastructure/datasources/layout_publish_datasource.dart';
 import 'package:quadrapp_mobile/contexts/parking_configuration/infrastructure/dto/layout_draft_dto.dart';
 import 'package:quadrapp_mobile/contexts/parking_configuration/infrastructure/mappers/layout_draft_mapper.dart';
+import 'package:quadrapp_mobile/core/error/failure.dart';
 import 'package:quadrapp_mobile/core/identifiers/identifiers.dart';
 import 'package:quadrapp_mobile/core/network/failure_mapper.dart';
 import 'package:quadrapp_mobile/core/result/result.dart';
@@ -49,6 +50,8 @@ class LayoutDraftStoreImpl implements LayoutDraftStore {
 }
 
 /// Publica con el origen remoto y convierte cualquier falla en una `Failure`.
+/// Un borrador sobre una versión vieja es un `ValidationFailure`, igual que
+/// el 409 del servidor.
 class LayoutPublisherImpl implements LayoutPublisher {
   const LayoutPublisherImpl({
     required this._remote,
@@ -59,11 +62,17 @@ class LayoutPublisherImpl implements LayoutPublisher {
   final LayoutDraftMapper _mapper;
 
   @override
-  Future<Result<int>> publish(PublishPlan plan) => guardResult(() async {
-    final response = await _remote.publish(
-      plan.lotId,
-      _mapper.toRequest(plan),
-    );
-    return response.version;
-  });
+  Future<Result<int>> publish(PublishPlan plan) async {
+    try {
+      final response = await _remote.publish(
+        plan.lotId,
+        _mapper.toRequest(plan),
+      );
+      return Success(response.version);
+    } on LayoutVersionConflictException catch (conflict) {
+      return Err(ValidationFailure(conflict.toString()));
+    } on Object catch (error) {
+      return Err(failureFromError(error));
+    }
+  }
 }

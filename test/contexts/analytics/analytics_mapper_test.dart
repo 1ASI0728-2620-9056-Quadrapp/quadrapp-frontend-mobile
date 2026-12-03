@@ -127,7 +127,11 @@ void main() {
     final json = mapper.toRequest(request).toJson();
     expect(json['sections'], ['OCCUPANCY', 'ALERTS']);
     expect(json['format'], 'CSV');
-    expect(json['lotId'], 1);
+    expect(json['parkingLotId'], 1);
+    expect(json.containsKey('lotId'), isFalse);
+    expect(json['from'], _range.from.toUtc().toIso8601String());
+    expect(json['from'], endsWith('Z'));
+    expect(json['to'], endsWith('Z'));
   });
 
   test('un error de red llega como NetworkFailure', () async {
