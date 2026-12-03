@@ -91,8 +91,8 @@ class AnalyticsMapper {
 
   ReportRequestDto toRequest(ReportRequest request) => ReportRequestDto(
     lotId: request.lotId.value,
-    from: request.range.from,
-    to: request.range.to,
+    from: request.range.from.toUtc(),
+    to: request.range.to.toUtc(),
     format: switch (request.format) {
       ReportFormat.pdf => 'PDF',
       ReportFormat.csv => 'CSV',

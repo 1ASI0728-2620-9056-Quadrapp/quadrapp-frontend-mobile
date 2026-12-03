@@ -15,8 +15,10 @@ abstract interface class AccessesOverviewRemoteDataSource {
 /// `GET /parking-lots/{id}` (horario y umbral), `GET /parking-lots/{id}/accesses`
 /// (los accesos) y `GET /parking-lots/{id}/overview` (flujo y frescura).
 ///
-/// El servidor no da conteos por acceso ni la serie por minuto: un acceso que
-/// cuenta flujo se muestra operativo, uno que no, sin conteo.
+/// Los conteos por acceso salen de `flow.accesses` (`[{accessId, entries,
+/// exits}]`, la misma ventana que el total): un acceso que cuenta flujo y no
+/// figura ahí tuvo 0; uno que no cuenta flujo queda sin conteo. El servidor
+/// no da la serie por minuto.
 class AccessesOverviewHttpDataSource
     implements AccessesOverviewRemoteDataSource {
   const AccessesOverviewHttpDataSource(this._dio);
@@ -48,7 +50,30 @@ class AccessesOverviewHttpDataSource
     return DateTime.parse(value);
   }
 
-  static VehicleAccessDto _access(Object? item) {
+  /// Entradas y salidas por id de acceso, o `null` si el servidor no las da.
+  static Map<int, (int, int)>? _perAccess(Object? flow) {
+    if (flow is! Map<String, dynamic>) return null;
+    final items = flow['accesses'];
+    if (items == null) return null;
+    if (items is! List) {
+      throw const ParseException('Los conteos por acceso no son una lista.');
+    }
+    const what = 'Un conteo por acceso';
+    final counts = <int, (int, int)>{};
+    for (final item in items) {
+      final count = _object(item, what);
+      counts[_int(count, 'accessId', what)] = (
+        _int(count, 'entries', what),
+        _int(count, 'exits', what),
+      );
+    }
+    return counts;
+  }
+
+  static VehicleAccessDto _access(
+    Object? item,
+    Map<int, (int, int)>? perAccess,
+  ) {
     final json = _object(item, 'Un acceso');
     final name = json['name'];
     final type = json['type'];
@@ -56,12 +81,18 @@ class AccessesOverviewHttpDataSource
       throw const ParseException('Un acceso está incompleto.');
     }
     final counting = json['flowCountingEnabled'] == true;
+    final id = _int(json, 'id', 'Un acceso');
+    final counts = counting && perAccess != null
+        ? perAccess[id] ?? (0, 0)
+        : null;
     return VehicleAccessDto(
-      id: _int(json, 'id', 'Un acceso'),
+      id: id,
       name: name,
       type: type,
       flowCountingEnabled: counting,
       status: counting ? 'OPERATIONAL' : 'NOT_COUNTING',
+      entries: counts?.$1,
+      exits: counts?.$2,
     );
   }
 
@@ -85,6 +116,7 @@ class AccessesOverviewHttpDataSource
         _flowSection,
     ];
     final flow = overview['flow'];
+    final perAccess = _perAccess(flow);
     return AccessesOverviewDto(
       lotId: _int(lot, 'id', 'El estacionamiento'),
       settings: AccessSettingsDto(
@@ -103,7 +135,9 @@ class AccessesOverviewHttpDataSource
               windowMin: _int(flow, 'windowMin', 'El flujo'),
             )
           : null,
-      accesses: [for (final item in accesses) _access(item)],
+      accesses: [
+        for (final item in accesses) _access(item, perAccess),
+      ],
       consolidatedAt: _instant(overview, 'consolidatedAt'),
       serverTime: _instant(overview, 'serverTime'),
       staleAfterSeconds: _int(overview, 'staleAfterSeconds', 'La consola'),

@@ -95,7 +95,8 @@ class AccuracyResultDto {
   Map<String, dynamic> toJson() => _$AccuracyResultDtoToJson(this);
 }
 
-/// El cuerpo de `POST /analytics/reports`.
+/// El cuerpo de `POST /analytics/reports`. [from] y [to] viajan como
+/// instantes UTC (ISO 8601 con `Z`).
 @JsonSerializable()
 class ReportRequestDto {
   const ReportRequestDto({
@@ -109,6 +110,8 @@ class ReportRequestDto {
   factory ReportRequestDto.fromJson(Map<String, dynamic> json) =>
       _$ReportRequestDtoFromJson(json);
 
+  /// Viaja como `parkingLotId`, el nombre del contrato REST.
+  @JsonKey(name: 'parkingLotId')
   final int lotId;
   final DateTime from;
   final DateTime to;
@@ -116,7 +119,7 @@ class ReportRequestDto {
   /// `OCCUPANCY`, `ACCURACY` y `ALERTS`.
   final List<String> sections;
 
-  /// `PDF` o `CSV`.
+  /// `CSV` (el servidor responde 422 a `PDF`, que aún no genera).
   final String format;
 
   Map<String, dynamic> toJson() => _$ReportRequestDtoToJson(this);

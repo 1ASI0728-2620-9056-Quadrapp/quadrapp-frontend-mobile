@@ -66,7 +66,10 @@ class _ExportReportSheetState extends State<_ExportReportSheet> {
     ReportSection.occupancy,
     ReportSection.accuracy,
   };
-  ReportFormat _format = ReportFormat.pdf;
+
+  /// El servidor solo genera CSV (a `PDF` responde 422), así que es el único
+  /// formato que se ofrece.
+  static const ReportFormat _format = ReportFormat.csv;
   bool _busy = false;
   bool _missingSections = false;
   Failure? _failure;
@@ -275,14 +278,7 @@ class _ExportReportSheetState extends State<_ExportReportSheet> {
           ],
           const SizedBox(height: QaSpacing.lg),
           heading(l10n.analytics_exportFormat),
-          QaSegmentedToggle<ReportFormat>(
-            segments: [
-              QaSegment(value: ReportFormat.pdf, label: l10n.analytics_pdf),
-              QaSegment(value: ReportFormat.csv, label: l10n.analytics_csv),
-            ],
-            selected: _format,
-            onChanged: _busy ? (_) {} : (f) => setState(() => _format = f),
-          ),
+          Text(l10n.analytics_csv, style: theme.textTheme.bodyMedium),
           const SizedBox(height: QaSpacing.md),
           Text(
             l10n.analytics_exportNote,

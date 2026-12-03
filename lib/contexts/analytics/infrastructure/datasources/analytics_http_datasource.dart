@@ -5,6 +5,7 @@ import 'package:quadrapp_mobile/contexts/analytics/infrastructure/datasources/an
 import 'package:quadrapp_mobile/contexts/analytics/infrastructure/dto/analytics_dtos.dart';
 import 'package:quadrapp_mobile/core/identifiers/identifiers.dart';
 import 'package:quadrapp_mobile/core/network/parse_exception.dart';
+import 'package:quadrapp_mobile/core/time/app_time_formatter.dart';
 
 /// `GET /analytics/occupancy`, `/analytics/peak-hours` y
 /// `/analytics/prediction-accuracy` con `parkingLotId` (contrato REST
@@ -57,6 +58,9 @@ class AnalyticsHttpDataSource implements AnalyticsRemoteDataSource {
     return DateTime.now().toUtc();
   }
 
+  /// La única zona horaria de la analítica que la app sabe leer.
+  static const String _limaTimeZone = 'America/Lima';
+
   static String _clock(int hour) => '${hour.toString().padLeft(2, '0')}:00';
 
   @override
@@ -73,6 +77,12 @@ class AnalyticsHttpDataSource implements AnalyticsRemoteDataSource {
       if (zoneId != null) 'zoneId': zoneId.value,
     });
     final data = _object(response.data, 'El historial de ocupación');
+    final timeZone = data['timeZone'];
+    if (timeZone != null && timeZone != _limaTimeZone) {
+      throw const ParseException(
+        'Zona horaria de la analítica no soportada.',
+      );
+    }
     final points = <OccupancyPointDto>[];
     for (final bucket in _objects(data['buckets'], 'los cubos')) {
       final start = bucket['start'];
@@ -80,10 +90,13 @@ class AnalyticsHttpDataSource implements AnalyticsRemoteDataSource {
       if (start is! String || pct == null) {
         throw const ParseException('Un cubo de ocupación está incompleto.');
       }
-      // El servidor da la hora local de la zona horaria de la analítica
-      // (la del campus) sin desfase.
+      // El servidor da la hora de pared de Lima (`timeZone`) sin desfase:
+      // se convierte a UTC sin pasar por la zona del teléfono.
       points.add(
-        OccupancyPointDto(at: DateTime.parse(start), occupancyPct: pct),
+        OccupancyPointDto(
+          at: AppTimeFormatter.parseLimaWallTime(start),
+          occupancyPct: pct,
+        ),
       );
     }
     return OccupancyHistoryDto(

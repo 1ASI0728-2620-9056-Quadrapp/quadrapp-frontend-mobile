@@ -16,6 +16,24 @@ class AppTimeFormatter {
   /// para que `intl` no lo vuelva a convertir).
   DateTime toLima(DateTime instant) => instant.toUtc().add(limaOffset);
 
+  /// El instante (UTC) de una hora de pared de Lima sin desfase, por ejemplo
+  /// `2026-12-01T10:00:00` (las 15:00 UTC). Se leen sus campos, no la zona
+  /// del teléfono. Un texto con desfase o `Z` ya es un instante y se respeta.
+  static DateTime parseLimaWallTime(String raw) {
+    final parsed = DateTime.parse(raw);
+    if (parsed.isUtc) return parsed;
+    return DateTime.utc(
+      parsed.year,
+      parsed.month,
+      parsed.day,
+      parsed.hour,
+      parsed.minute,
+      parsed.second,
+      parsed.millisecond,
+      parsed.microsecond,
+    ).subtract(limaOffset);
+  }
+
   /// Hora del día, por ejemplo "8:42 AM" o "8:42".
   String formatTime(DateTime instant, String locale) =>
       DateFormat.jm(locale).format(toLima(instant));
