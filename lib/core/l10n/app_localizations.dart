@@ -764,6 +764,12 @@ abstract class AppLocalizations {
   /// **'Something went wrong on our side. Try again in a moment.'**
   String get iam_errorGeneric;
 
+  /// Sign-in succeeded for a role the app does not serve (platform team). Never name the internal console.
+  ///
+  /// In en, this message translates to:
+  /// **'This account doesn\'t have access to the mobile app.'**
+  String get iam_errorAccountNotSupported;
+
   /// Action of a recoverable error.
   ///
   /// In en, this message translates to:

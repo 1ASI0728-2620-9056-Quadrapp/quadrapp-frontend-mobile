@@ -405,6 +405,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento.';
 
   @override
+  String get iam_errorAccountNotSupported =>
+      'Esta cuenta no tiene acceso a la aplicación móvil.';
+
+  @override
   String get iam_retry => 'Reintentar';
 
   @override

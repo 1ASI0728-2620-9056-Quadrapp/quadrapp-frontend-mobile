@@ -403,6 +403,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Something went wrong on our side. Try again in a moment.';
 
   @override
+  String get iam_errorAccountNotSupported =>
+      'This account doesn\'t have access to the mobile app.';
+
+  @override
   String get iam_retry => 'Try again';
 
   @override

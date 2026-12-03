@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:quadrapp_mobile/contexts/iam/infrastructure/datasources/auth_remote_datasource.dart';
 import 'package:quadrapp_mobile/contexts/iam/infrastructure/dto/auth_dtos.dart';
+import 'package:quadrapp_mobile/core/network/forbidden_exception.dart';
 import 'package:quadrapp_mobile/core/network/parse_exception.dart';
 
 Map<String, dynamic> _asObject(Object? data, String what) {
@@ -49,6 +50,13 @@ class AuthHttpDataSource implements AuthRemoteDataSource {
     final accessToken = body['accessToken'];
     final refreshToken = body['refreshToken'];
     final user = _asObject(body['user'], 'El usuario');
+    final role = user['role'];
+    if (role is String && !_appRoles.contains(role.toUpperCase())) {
+      // A role this app does not serve (PLATFORM_ADMIN uses the platform
+      // console): end the session the server just issued and refuse it.
+      if (refreshToken is String) await _signOutQuietly(refreshToken);
+      throw const ForbiddenException('This role does not use the mobile app.');
+    }
     final id = user['id'];
     final institutionId = user['institutionId'];
     if (accessToken is! String ||
@@ -72,6 +80,22 @@ class AuthHttpDataSource implements AuthRemoteDataSource {
         ),
       ),
     );
+  }
+
+  /// Roles served by this app.
+  static const Set<String> _appRoles = {'DRIVER', 'OPERATOR', 'ADMIN'};
+
+  /// Best-effort sign-out: the refusal stands even if the server cannot be
+  /// reached.
+  Future<void> _signOutQuietly(String refreshToken) async {
+    try {
+      await _dio.post<Object?>(
+        '/iam/auth/sign-out',
+        data: RefreshTokenRequestDto(refreshToken: refreshToken).toJson(),
+      );
+    } on DioException {
+      // The token still expires on its own.
+    }
   }
 
   /// El nombre de la institución; vacío si no se pudo leer.
