@@ -8,6 +8,9 @@ on:
       tag:
         description: Release tag to create (for example v0.2.0)
         required: true
+      channel:
+        description: Flutter channel (stable 3.50 crashes the AOT compiler on this code)
+        default: beta
   push:
     tags: ["v*"]
 
@@ -28,7 +31,7 @@ jobs:
           java-version: "21"
       - uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          channel: ${{ github.event.inputs.channel || 'beta' }}
           cache: true
       - run: flutter pub get
       - run: flutter test
