@@ -14,7 +14,7 @@ class DeviceHttpDataSource implements DeviceRemoteDataSource {
   Future<DeviceHealthDto> health(LotId lotId) async {
     final response = await _dio.get<Object?>(
       '/devices/health',
-      queryParameters: {'lotId': lotId.value},
+      queryParameters: {'parkingLotId': lotId.value},
     );
     final data = response.data;
     if (data is! Map<String, dynamic>) {

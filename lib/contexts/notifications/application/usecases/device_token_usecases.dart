@@ -31,7 +31,7 @@ class UnregisterDeviceTokenParams extends Equatable {
 }
 
 /// Da de baja el token del dispositivo en el servidor
-/// (`POST /device-tokens/unregister`, 404 cuenta como éxito) para que el
+/// (`DELETE /device-tokens/{token}`, 404 cuenta como éxito) para que el
 /// siguiente usuario del teléfono no reciba las alertas del anterior. Lo usa
 /// `composition/sign_out` antes de cerrar la sesión.
 ///

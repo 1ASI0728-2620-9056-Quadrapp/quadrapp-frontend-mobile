@@ -71,8 +71,6 @@ class _AlertsTabPageState extends State<AlertsTabPage> {
         false,
       ),
       AlertsNotice.saveFailed => (l10n.alerts_noticeSaveFailed, false),
-      AlertsNotice.slotFailed => (l10n.alerts_noticeSlotFailed, false),
-      AlertsNotice.slotDuplicate => (l10n.alerts_noticeSlotDuplicate, false),
       AlertsNotice.deleteFailed => (l10n.alerts_noticeDeleteFailed, false),
       AlertsNotice.deleted => (l10n.alerts_noticeDeleted, true),
       AlertsNotice.created => (l10n.alerts_noticeCreated, true),
@@ -391,9 +389,6 @@ class _AlertsTabPageState extends State<AlertsTabPage> {
               SubscriptionCard(
                 subscription: subscriptions[i],
                 lotName: lotName(subscriptions[i]),
-                onActiveChanged: (active) => unawaited(
-                  cubit.setSubscriptionActive(subscriptions[i], active: active),
-                ),
                 onDelete: () => unawaited(confirmDelete(subscriptions[i])),
               ),
             ],

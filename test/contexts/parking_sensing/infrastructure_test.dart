@@ -3,6 +3,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quadrapp_mobile/app/mocks/mock_errors.dart';
+import 'package:quadrapp_mobile/contexts/parking_sensing/infrastructure/datasources/device_http_datasource.dart';
 import 'package:quadrapp_mobile/contexts/parking_sensing/infrastructure/datasources/device_remote_datasource.dart';
 import 'package:quadrapp_mobile/contexts/parking_sensing/infrastructure/dto/device_dtos.dart';
 import 'package:quadrapp_mobile/contexts/parking_sensing/infrastructure/mappers/device_mapper.dart';
@@ -13,6 +14,7 @@ import 'package:quadrapp_mobile/core/error/failure.dart';
 import 'package:quadrapp_mobile/core/identifiers/identifiers.dart';
 
 import '../../helpers/fake_clock.dart';
+import '../../helpers/fake_http_adapter.dart';
 import '../../helpers/recording_logger.dart';
 import 'support.dart';
 
@@ -255,6 +257,22 @@ void main() {
         (await registry().decommission(const DeviceId(1))).failureOrNull,
         isA<ForbiddenFailure>(),
       );
+    });
+  });
+
+  group('DeviceHttpDataSource', () {
+    test('health reads GET /devices/health filtered by parkingLotId', () async {
+      final adapter = FakeHttpAdapter((_) => jsonResponse(healthJson()));
+
+      final dto = await DeviceHttpDataSource(
+        dioWith(adapter),
+      ).health(const LotId(4));
+
+      final request = adapter.requests.single;
+      expect(request.method, 'GET');
+      expect(request.path, '/devices/health');
+      expect(request.queryParameters, {'parkingLotId': 4});
+      expect(dto.devices, hasLength(3));
     });
   });
 }

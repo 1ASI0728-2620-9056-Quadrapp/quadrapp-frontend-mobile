@@ -1529,11 +1529,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get alerts_slotPaused => 'Pausada';
 
   @override
-  String alerts_slotSwitchLabel(String lot, String days, String time) {
-    return 'Alertas de $lot, $days, $time';
-  }
-
-  @override
   String alerts_slotDeleteTooltip(String lot, String days, String time) {
     return 'Eliminar la franja de $lot, $days, $time';
   }
@@ -1585,14 +1580,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get alerts_noticeSaveFailed =>
       'No pudimos guardar tus preferencias. Inténtalo de nuevo.';
-
-  @override
-  String get alerts_noticeSlotFailed =>
-      'No pudimos actualizar la franja. Inténtalo de nuevo.';
-
-  @override
-  String get alerts_noticeSlotDuplicate =>
-      'Ya sigues esa franja, así que esta queda pausada.';
 
   @override
   String get alerts_noticeDeleteFailed =>

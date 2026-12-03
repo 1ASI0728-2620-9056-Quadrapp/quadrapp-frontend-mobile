@@ -45,20 +45,6 @@ class AlertSubscriptionHttpDataSource
   }
 
   @override
-  Future<AlertSubscriptionDto> setActive(
-    AlertSubscriptionId id,
-    AlertSubscriptionActiveRequestDto request,
-  ) async {
-    final response = await _dio.patch<Object?>(
-      '/notification-subscriptions/${id.value}',
-      data: request.toJson(),
-    );
-    return AlertSubscriptionDto.fromJson(
-      _asObject(response.data, 'La suscripción'),
-    );
-  }
-
-  @override
   Future<void> remove(AlertSubscriptionId id) async {
     await _dio.delete<Object?>('/notification-subscriptions/${id.value}');
   }
@@ -104,13 +90,14 @@ class DeviceTokenHttpDataSource implements DeviceTokenRemoteDataSource {
     await _dio.post<Object?>('/device-tokens', data: request.toJson());
   }
 
-  /// El token va en el cuerpo, nunca en la URL. La ruta es pública (sin sesión)
-  /// para poder reintentar la baja pendiente después de cerrar sesión.
+  /// `DELETE /device-tokens/{token}`, con el token codificado para la URL. La
+  /// ruta es pública (sin sesión): el token es el secreto, y así se puede
+  /// reintentar la baja pendiente después de cerrar sesión. El registro de
+  /// peticiones oculta ese segmento (`SafeLogInterceptor`).
   @override
-  Future<void> unregister(DeviceTokenUnregisterRequestDto request) async {
-    await _dio.post<Object?>(
-      '/device-tokens/unregister',
-      data: request.toJson(),
+  Future<void> unregister(String token) async {
+    await _dio.delete<Object?>(
+      '/device-tokens/${Uri.encodeComponent(token)}',
     );
   }
 }

@@ -52,21 +52,6 @@ class AlertSubscriptionRequestDto {
   Map<String, dynamic> toJson() => _$AlertSubscriptionRequestDtoToJson(this);
 }
 
-/// El cuerpo de `PATCH /notification-subscriptions/{id}`.
-@JsonSerializable()
-class AlertSubscriptionActiveRequestDto {
-  const AlertSubscriptionActiveRequestDto({required this.active});
-
-  factory AlertSubscriptionActiveRequestDto.fromJson(
-    Map<String, dynamic> json,
-  ) => _$AlertSubscriptionActiveRequestDtoFromJson(json);
-
-  final bool active;
-
-  Map<String, dynamic> toJson() =>
-      _$AlertSubscriptionActiveRequestDtoToJson(this);
-}
-
 /// `GET` y `PUT /notification-preferences`.
 @JsonSerializable()
 class NotificationPreferencesDto {
@@ -97,21 +82,6 @@ class NotificationPreferencesDto {
   final String locale;
 
   Map<String, dynamic> toJson() => _$NotificationPreferencesDtoToJson(this);
-}
-
-/// El cuerpo de `POST /device-tokens/unregister`: solo el token, que no viaja
-/// en la URL.
-@JsonSerializable()
-class DeviceTokenUnregisterRequestDto {
-  const DeviceTokenUnregisterRequestDto({required this.token});
-
-  factory DeviceTokenUnregisterRequestDto.fromJson(Map<String, dynamic> json) =>
-      _$DeviceTokenUnregisterRequestDtoFromJson(json);
-
-  final String token;
-
-  Map<String, dynamic> toJson() =>
-      _$DeviceTokenUnregisterRequestDtoToJson(this);
 }
 
 /// El cuerpo de `POST /device-tokens`.

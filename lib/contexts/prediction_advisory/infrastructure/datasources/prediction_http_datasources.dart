@@ -14,8 +14,8 @@ Map<String, dynamic> _asObject(Object? data, String what) {
 }
 
 /// Pronóstico de un horizonte con la última corrida del backend:
-/// `GET /parking-lots/{lotId}/forecasts` devuelve una `ForecastResource` por
-/// horizonte (15, 30, 45 y 60 min) y aquí se elige la pedida. Sin ella, la
+/// `GET /parking-lots/{parkingLotId}/forecasts` devuelve una `ForecastResource`
+/// por horizonte (15, 30, 45 y 60 min) y aquí se elige la pedida. Sin ella, la
 /// respuesta es un 404 como el de un horizonte sin pronóstico.
 ///
 /// Lo que el backend no trae se deriva:
@@ -23,7 +23,7 @@ Map<String, dynamic> _asObject(Object? data, String what) {
 ///   [validity]; el backend genera una corrida cada 5 minutos.
 /// - `serverTime`: la cabecera `Date` de la respuesta (o `generatedAt`).
 /// - `saturation.pct`: el umbral de saturación del estacionamiento
-///   (`GET /parking-lots/{lotId}`), solo si hay `saturationExpectedAt`.
+///   (`GET /parking-lots/{parkingLotId}`), solo si hay `saturationExpectedAt`.
 class ForecastHttpDataSource implements ForecastRemoteDataSource {
   const ForecastHttpDataSource(this._dio);
 
@@ -129,8 +129,8 @@ class ArrivalAdviceHttpDataSource implements ArrivalAdviceRemoteDataSource {
   }
 }
 
-/// La próxima liberación. El backend todavía no la calcula (no hay una ruta
-/// equivalente a `GET /forecasts/{lotId}/next-availability`): responde
+/// La próxima liberación. El backend todavía no la calcula (aún no responde
+/// `GET /parking-lots/{parkingLotId}/forecasts/next-availability`): responde
 /// siempre «sin estimación», sin llamar a la red.
 class UnavailableNextAvailabilityDataSource
     implements NextAvailabilityRemoteDataSource {

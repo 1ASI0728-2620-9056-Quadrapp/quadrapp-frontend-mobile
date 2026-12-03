@@ -3,7 +3,8 @@ import 'package:quadrapp_mobile/app/mocks/prediction_advisory/mock_prediction_js
 
 String _iso(DateTime value) => value.toUtc().toIso8601String();
 
-/// `GET /console/overview?lotId=` con el formato de docs/07 (TS17).
+/// `GET /parking-lots/{parkingLotId}/overview` con el formato de docs/07
+/// (TS17).
 ///
 /// - La saturación sale del primer horizonte (15, 30, 45 o 60) que la prevé;
 ///   sin ninguno, `null` ("no se prevé saturación").
@@ -80,7 +81,7 @@ Map<String, Object?> mockDeviceJson(
   };
 }
 
-/// `GET /devices/health?lotId=` con el formato de docs/07 (TS10).
+/// `GET /devices/health?parkingLotId=` con el formato de docs/07 (TS10).
 Map<String, Object?> mockDevicesHealthJson(MockWorld world, MockLot lot) => {
   'serverTime': _iso(world.clock.now()),
   'devices': [

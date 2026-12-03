@@ -32,7 +32,7 @@ class SaturationDto {
   Map<String, dynamic> toJson() => _$SaturationDtoToJson(this);
 }
 
-/// `GET /forecasts` y cada elemento de `forecasts` del BFF.
+/// Cada elemento de `GET /parking-lots/{parkingLotId}/forecasts`.
 @JsonSerializable(explicitToJson: true)
 class ForecastDto {
   const ForecastDto({
@@ -66,7 +66,7 @@ class ForecastDto {
   Map<String, dynamic> toJson() => _$ForecastDtoToJson(this);
 }
 
-/// `POST /arrival-advices` y la sección `advice` del BFF.
+/// `POST /arrival-advices`.
 @JsonSerializable(explicitToJson: true)
 class ArrivalAdviceDto {
   const ArrivalAdviceDto({
@@ -96,7 +96,7 @@ class ArrivalAdviceDto {
   Map<String, dynamic> toJson() => _$ArrivalAdviceDtoToJson(this);
 }
 
-/// `GET /forecasts/{lotId}/next-availability` y `nextAvailability` del BFF.
+/// `GET /parking-lots/{parkingLotId}/forecasts/next-availability`.
 @JsonSerializable(explicitToJson: true)
 class NextAvailabilityDto {
   const NextAvailabilityDto({

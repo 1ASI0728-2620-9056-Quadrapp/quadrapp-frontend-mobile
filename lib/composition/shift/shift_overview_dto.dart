@@ -2,7 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'shift_overview_dto.g.dart';
 
-/// `GET /console/overview?lotId=` (docs/07, TS17).
+/// `GET /parking-lots/{parkingLotId}/overview` (docs/07, TS17).
 @JsonSerializable(explicitToJson: true)
 class ShiftOverviewDto {
   const ShiftOverviewDto({
