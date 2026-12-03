@@ -8,8 +8,9 @@ import 'package:quadrapp_mobile/core/identifiers/identifiers.dart';
 /// minutos). Un horizonte que falla simplemente no tiene asesoría.
 ///
 /// Lo usan Inicio («Cómo puede cambiar») y Predicción, para mostrar las mismas
-/// cifras. Deuda técnica: son cuatro llamadas por pantalla; con el backend,
-/// una sola del BFF (docs/07).
+/// cifras. Son cuatro llamadas por pantalla: el contrato no tiene un modelo de
+/// lectura de Inicio y la app compone la ocupación, los pronósticos y la
+/// asesoría.
 Future<List<HorizonAdvice>> loadHorizonAdvices(
   RequestArrivalAdvice request,
   LotId lotId,

@@ -57,15 +57,20 @@ class AuthInterceptor extends Interceptor {
        _onSessionExpired = onSessionExpired,
        _publicPaths = publicPaths;
 
-  /// Rutas que no llevan token ni disparan un refresh. `/device-tokens/
-  /// unregister` es la única mutación pública además de `/auth/*` (docs/07):
-  /// permite dar de baja el token push después de cerrar sesión.
+  /// Rutas que no llevan token ni disparan un refresh: las de
+  /// `/iam/auth/*` del backend (también `sign-out`: el servidor rechaza un
+  /// token vencido aunque la ruta sea pública). La baja del token push
+  /// (`DELETE /device-tokens/{token}`) también es pública, ver
+  /// [_isTokenRemoval].
   static const Set<String> defaultPublicPaths = {
-    '/auth/otp',
-    '/auth/login',
-    '/auth/refresh',
-    '/device-tokens/unregister',
+    '/iam/auth/request-otp',
+    '/iam/auth/sign-in',
+    '/iam/auth/refresh',
+    '/iam/auth/sign-out',
   };
+
+  /// `/device-tokens/{token}`: exactamente un segmento después del prefijo.
+  static final RegExp _tokenRemovalPath = RegExp(r'^/device-tokens/[^/?#]+$');
 
   static const _retriedKey = 'quadrapp.auth.retried';
 
@@ -76,7 +81,15 @@ class AuthInterceptor extends Interceptor {
 
   Future<TokenRefresh>? _refreshing;
 
-  bool _isPublic(RequestOptions options) => _publicPaths.contains(options.path);
+  bool _isPublic(RequestOptions options) =>
+      _publicPaths.contains(options.path) || _isTokenRemoval(options);
+
+  /// `DELETE /device-tokens/{token}` permite dar de baja el token push después
+  /// de cerrar sesión: el token es el secreto. Las demás rutas de
+  /// `/device-tokens` (el registro, por ejemplo) sí llevan la sesión.
+  static bool _isTokenRemoval(RequestOptions options) =>
+      options.method.toUpperCase() == 'DELETE' &&
+      _tokenRemovalPath.hasMatch(options.path);
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {

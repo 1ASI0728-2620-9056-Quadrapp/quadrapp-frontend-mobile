@@ -10,13 +10,8 @@ abstract interface class AlertSubscriptionRemoteDataSource {
   /// `POST /notification-subscriptions`.
   Future<AlertSubscriptionDto> create(AlertSubscriptionRequestDto request);
 
-  /// `PATCH /notification-subscriptions/{id}` con `{ active }`.
-  Future<AlertSubscriptionDto> setActive(
-    AlertSubscriptionId id,
-    AlertSubscriptionActiveRequestDto request,
-  );
-
-  /// `DELETE /notification-subscriptions/{id}`: la baja definitiva.
+  /// `DELETE /notification-subscriptions/{id}`: la baja definitiva. No hay
+  /// `PATCH`: para cambiar una franja se elimina y se crea de nuevo.
   Future<void> remove(AlertSubscriptionId id);
 }
 
@@ -34,7 +29,7 @@ abstract interface class DeviceTokenRemoteDataSource {
   /// `POST /device-tokens`.
   Future<void> register(DeviceTokenRequestDto request);
 
-  /// `POST /device-tokens/unregister` con `{ token }` en el cuerpo. No
-  /// requiere sesión (docs/07).
-  Future<void> unregister(DeviceTokenUnregisterRequestDto request);
+  /// `DELETE /device-tokens/{token}`, sin cuerpo. No requiere sesión: el
+  /// token es el secreto (docs/07).
+  Future<void> unregister(String token);
 }

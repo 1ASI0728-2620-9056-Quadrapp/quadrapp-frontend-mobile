@@ -175,7 +175,8 @@ class MockWorld {
     }
   }
 
-  /// Como [gate], para las rutas de consola (`/console/overview`, `/devices*`):
+  /// Como [gate], para las rutas de consola
+  /// (`/parking-lots/{parkingLotId}/overview`, `/devices*`):
   /// solo las atiende un rol de Operación (`ADMIN` u `OPERATOR`); un conductor
   /// recibe 403 y no se le entrega nada (TS17 esc. 2). [callerRole] es el rol
   /// de quien llama (los mocks no pasan por el interceptor de red, así que el

@@ -13,7 +13,6 @@ import 'package:quadrapp_mobile/contexts/notifications/application/usecases/list
 import 'package:quadrapp_mobile/contexts/notifications/application/usecases/notification_preferences_usecases.dart';
 import 'package:quadrapp_mobile/contexts/notifications/application/usecases/pending_token_removal_usecases.dart';
 import 'package:quadrapp_mobile/contexts/notifications/application/usecases/remove_alert_subscription.dart';
-import 'package:quadrapp_mobile/contexts/notifications/application/usecases/set_alert_subscription_active.dart';
 import 'package:quadrapp_mobile/contexts/notifications/application/usecases/watch_push_messages.dart';
 import 'package:quadrapp_mobile/contexts/notifications/domain/repositories/alert_subscription_repository.dart';
 import 'package:quadrapp_mobile/contexts/notifications/domain/repositories/device_token_repository.dart';
@@ -89,9 +88,6 @@ void registerNotificationsModule(GetIt locator, AppConfig config) {
     )
     // --- casos de uso ---
     ..addLazy<ListAlertSubscriptions>(() => ListAlertSubscriptions(locator()))
-    ..addLazy<SetAlertSubscriptionActive>(
-      () => SetAlertSubscriptionActive(locator()),
-    )
     ..addLazy<RemoveAlertSubscription>(
       () => RemoveAlertSubscription(locator()),
     )

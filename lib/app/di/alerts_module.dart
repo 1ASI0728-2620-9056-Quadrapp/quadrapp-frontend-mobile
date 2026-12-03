@@ -17,7 +17,6 @@ void registerAlertsModule(GetIt locator) {
       savePreferences: locator(),
       listSubscriptions: locator(),
       createSubscription: locator(),
-      setActive: locator(),
       removeSubscription: locator(),
       activateDevice: locator(),
       languageCode: () => locator<LanguageCubit>().state.code,

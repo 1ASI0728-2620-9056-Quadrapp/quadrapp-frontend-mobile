@@ -138,7 +138,8 @@ class MockLot {
   /// Flujo de entradas y salidas del periodo; `null` sin conteo habilitado.
   final MockFlow? flow;
 
-  /// Secciones de `GET /console/overview` que no pudieron obtenerse
+  /// Secciones de `GET /parking-lots/{parkingLotId}/overview` que no pudieron
+  /// obtenerse
   /// (`saturation`, `flow`): la respuesta parcial de TS17 esc. 3.
   final List<String> consoleUnavailable;
 

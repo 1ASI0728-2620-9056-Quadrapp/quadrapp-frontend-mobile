@@ -2,8 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'lot_occupancy_dto.g.dart';
 
-/// `GET /parking-lots/{lotId}/occupancy` y la sección `occupancy` de
-/// `GET /mobile/home` (docs/07).
+/// `GET /parking-lots/{parkingLotId}/occupancy` (docs/07).
 @JsonSerializable(explicitToJson: true)
 class LotOccupancyDto {
   const LotOccupancyDto({

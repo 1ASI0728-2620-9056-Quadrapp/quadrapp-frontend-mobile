@@ -20,23 +20,22 @@ class MockControls {
   /// decir, la sesión expiró (US03).
   bool sessionExpired = false;
 
-  /// `GET /mobile/home` responde 200 pero sin una sección (`unavailable`).
-  bool forcePartial = false;
-
-  /// Horizontes (15, 30, 45, 60) sin pronóstico: `GET /forecasts` responde
-  /// 404 para ellos (US10 esc. 2).
+  /// Horizontes (15, 30, 45, 60) sin pronóstico:
+  /// `GET /parking-lots/{parkingLotId}/forecasts` responde 404 para ellos
+  /// (US10 esc. 2).
   Set<int> missingForecastHorizons = {};
 
   /// La próxima liberación responde `NO_EXITS` aunque haya historial (US36
   /// esc. 2).
   bool nextAvailabilityNoExits = false;
 
-  /// Las rutas de consola (`/console/overview`, `/devices*`) responden 403
-  /// aunque la sesión sea de Operación (TS17 esc. 2).
+  /// Las rutas de consola (`/parking-lots/{parkingLotId}/overview`,
+  /// `/devices*`) responden 403 aunque la sesión sea de Operación (TS17
+  /// esc. 2).
   bool forceConsole403 = false;
 
-  /// `GET /console/overview` responde 200 pero sin la saturación prevista
-  /// (`unavailable: ["saturation"]`, TS17 esc. 3).
+  /// `GET /parking-lots/{parkingLotId}/overview` responde 200 pero sin la
+  /// saturación prevista (`unavailable: ["saturation"]`, TS17 esc. 3).
   bool forceConsolePartial = false;
 
   /// `POST /devices` falla con un error del servidor (500).

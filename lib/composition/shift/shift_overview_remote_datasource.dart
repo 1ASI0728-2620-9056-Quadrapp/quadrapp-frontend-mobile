@@ -7,11 +7,12 @@ import 'package:quadrapp_mobile/core/network/parse_exception.dart';
 /// Origen remoto del estado de operación (HTTP o mock).
 // ignore: one_member_abstracts
 abstract interface class ShiftOverviewRemoteDataSource {
-  /// `GET /console/overview?lotId=`.
+  /// `GET /parking-lots/{parkingLotId}/overview`.
   Future<ShiftOverviewDto> fetch(LotId lotId);
 }
 
-/// `GET /console/overview`.
+/// `GET /parking-lots/{parkingLotId}/overview`: el modelo de lectura del BFF
+/// para el panel de ADMIN y OPERATOR (TS02).
 class ShiftOverviewHttpDataSource implements ShiftOverviewRemoteDataSource {
   const ShiftOverviewHttpDataSource(this._dio);
 
@@ -20,8 +21,7 @@ class ShiftOverviewHttpDataSource implements ShiftOverviewRemoteDataSource {
   @override
   Future<ShiftOverviewDto> fetch(LotId lotId) async {
     final response = await _dio.get<Object?>(
-      '/console/overview',
-      queryParameters: {'lotId': lotId.value},
+      '/parking-lots/${lotId.value}/overview',
     );
     final data = response.data;
     if (data is! Map<String, dynamic>) {

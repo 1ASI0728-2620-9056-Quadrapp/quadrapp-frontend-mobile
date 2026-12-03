@@ -70,13 +70,13 @@ void main() {
       final dio = dioWith(adapter, interceptors: [SafeLogInterceptor(logger)]);
 
       await dio.post<dynamic>(
-        '/auth/login',
+        '/iam/auth/sign-in',
         data: {'email': 'a@upc.edu.pe', 'code': '123456'},
         options: Options(headers: {'Authorization': 'Bearer SECRET'}),
       );
 
       final log = logger.lines.join('\n');
-      expect(log, contains('POST /api/v1/auth/login → 200'));
+      expect(log, contains('POST /api/v1/iam/auth/sign-in → 200'));
       for (final secret in ['SECRET', '123456', 'a@upc.edu.pe', 'Bearer']) {
         expect(log, isNot(contains(secret)));
       }
@@ -129,7 +129,7 @@ void main() {
       final dio = build(adapter, _FakeTokens('T1'));
 
       await dio.get<dynamic>('/parking-lots');
-      await dio.post<dynamic>('/auth/otp');
+      await dio.post<dynamic>('/iam/auth/request-otp');
 
       expect(adapter.requests[0].headers['Authorization'], 'Bearer T1');
       expect(adapter.requests[1].headers.containsKey('Authorization'), isFalse);
@@ -204,7 +204,8 @@ void main() {
     );
 
     test(
-      'la baja del token push es pública: sin Authorization y sin refresh',
+      'DELETE /device-tokens/{token} is public: no Authorization and no '
+      'refresh',
       () async {
         final tokens = _FakeTokens('T1')..nextToken = 'NEW';
         final adapter = FakeHttpAdapter(
@@ -213,7 +214,7 @@ void main() {
         final dio = build(adapter, tokens);
 
         await expectLater(
-          dio.post<dynamic>('/device-tokens/unregister', data: {'token': 'x'}),
+          dio.delete<dynamic>('/device-tokens/abc%3Adef'),
           throwsA(isA<DioException>()),
         );
 
@@ -222,6 +223,27 @@ void main() {
           isFalse,
         );
         expect(tokens.refreshCalls, 0);
+      },
+    );
+
+    test(
+      'other device-token routes keep the session: POST /device-tokens, '
+      'GET /device-tokens/{token} and nested paths carry Authorization',
+      () async {
+        final adapter = FakeHttpAdapter((_) => jsonResponse({}));
+        final dio = build(adapter, _FakeTokens('T1'));
+
+        await dio.post<dynamic>('/device-tokens', data: {'token': 'x'});
+        await dio.get<dynamic>('/device-tokens/abc');
+        await dio.delete<dynamic>('/device-tokens/abc/extra');
+        await dio.delete<dynamic>('/device-tokens/');
+        await dio.delete<dynamic>('/notification-subscriptions/3');
+
+        expect(
+          adapter.requests.map((r) => r.headers['Authorization']),
+          everyElement('Bearer T1'),
+        );
+        expect(adapter.requests, hasLength(5));
       },
     );
 
@@ -249,7 +271,7 @@ void main() {
       final dio = build(adapter, tokens);
 
       await expectLater(
-        dio.post<dynamic>('/auth/login'),
+        dio.post<dynamic>('/iam/auth/sign-in'),
         throwsA(isA<DioException>()),
       );
 

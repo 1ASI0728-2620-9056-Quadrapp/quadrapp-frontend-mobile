@@ -29,7 +29,6 @@ class AlertsCubit extends Cubit<ViewState<AlertsOverview>> {
     required this._savePreferences,
     required this._listSubscriptions,
     required this._createSubscription,
-    required this._setActive,
     required this._removeSubscription,
     required this._activateDevice,
     this._languageCode,
@@ -39,7 +38,6 @@ class AlertsCubit extends Cubit<ViewState<AlertsOverview>> {
   final SaveNotificationPreferences _savePreferences;
   final ListAlertSubscriptions _listSubscriptions;
   final CreateAlertSubscription _createSubscription;
-  final SetAlertSubscriptionActive _setActive;
   final RemoveAlertSubscription _removeSubscription;
   final ActivateDeviceNotifications _activateDevice;
 
@@ -229,31 +227,6 @@ class AlertsCubit extends Cubit<ViewState<AlertsOverview>> {
     return result;
   }
 
-  /// Activa o desactiva una franja sin perderla (US33 esc. 3). Cambia al
-  /// instante; si el servidor no lo acepta, vuelve atrás.
-  Future<void> setSubscriptionActive(
-    AlertSubscription subscription, {
-    required bool active,
-  }) async {
-    if (subscription.active == active) return;
-    _replaceSubscription(subscription.copyWith(active: active));
-    final result = await _setActive(
-      SetAlertSubscriptionActiveParams(id: subscription.id, active: active),
-    );
-    if (isClosed) return;
-    switch (result) {
-      case Success(value: final updated):
-        _replaceSubscription(updated);
-      case Err(:final failure):
-        _replaceSubscription(subscription);
-        _notify(
-          failure is ValidationFailure && failure.errors.containsKey('slot')
-              ? AlertsNotice.slotDuplicate
-              : AlertsNotice.slotFailed,
-        );
-    }
-  }
-
   /// Da de baja una franja definitivamente; las demás no cambian.
   Future<void> removeSubscription(AlertSubscription subscription) async {
     final result = await _removeSubscription(subscription.id);
@@ -273,16 +246,6 @@ class AlertsCubit extends Cubit<ViewState<AlertsOverview>> {
       _notify(AlertsNotice.deleteFailed);
     }
   }
-
-  void _replaceSubscription(AlertSubscription updated) => _update(
-    (overview) => overview.copyWith(
-      subscriptions: [
-        for (final item
-            in overview.subscriptions ?? const <AlertSubscription>[])
-          if (item.id == updated.id) updated else item,
-      ],
-    ),
-  );
 
   // ------------------------------------------------------------------ estado
 

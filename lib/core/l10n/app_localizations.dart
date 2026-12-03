@@ -2556,12 +2556,6 @@ abstract class AppLocalizations {
   /// **'Paused'**
   String get alerts_slotPaused;
 
-  /// Screen reader label of the switch of a time slot.
-  ///
-  /// In en, this message translates to:
-  /// **'Alerts for {lot}, {days}, {time}'**
-  String alerts_slotSwitchLabel(String lot, String days, String time);
-
   /// Tooltip of the delete button of a time slot.
   ///
   /// In en, this message translates to:
@@ -2645,18 +2639,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We couldn\'t save your preferences. Try again.'**
   String get alerts_noticeSaveFailed;
-
-  /// Snackbar: switching a slot failed.
-  ///
-  /// In en, this message translates to:
-  /// **'We couldn\'t update the time slot. Try again.'**
-  String get alerts_noticeSlotFailed;
-
-  /// Snackbar: reactivating a slot that duplicates an active one.
-  ///
-  /// In en, this message translates to:
-  /// **'You already follow that time slot, so this one stays paused.'**
-  String get alerts_noticeSlotDuplicate;
 
   /// Snackbar: deleting a slot failed.
   ///
